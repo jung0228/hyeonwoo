@@ -811,16 +811,6 @@
     }
   });
 
-  const trajNodes = document.querySelectorAll('[data-traj]');
-  function setActiveTraj(key) {
-    trajNodes.forEach((node) => node.classList.toggle('is-active', Boolean(key) && node.dataset.traj === key));
-  }
-  trajNodes.forEach((node) => {
-    node.addEventListener('mouseenter', () => setActiveTraj(node.dataset.traj));
-    node.addEventListener('mouseleave', () => setActiveTraj(''));
-    node.addEventListener('click', () => setActiveTraj(node.dataset.traj));
-  });
-
   // =========================================================================
   // 8. INIT
   // =========================================================================

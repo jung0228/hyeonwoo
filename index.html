@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <link rel="stylesheet" href="assets/home/style.css?v=16" />
+  <link rel="stylesheet" href="assets/home/style.css?v=17" />
 </head>
 <body class="intro-locked">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -422,9 +422,9 @@
     <!-- =====================================================================
          5. SECTION 03 — EXPERIENCE, EDUCATION & HONORS
          ===================================================================== -->
-    <section id="experience" class="experience-section reveal-block">
+    <section id="experience" class="page-section reveal-block">
       <div class="container">
-        <div class="section-head" style="margin-bottom:1.5rem;">
+        <div class="section-head" style="margin-bottom:2rem;">
           <div>
             <div class="section-index">03 — Experience &amp; Education</div>
             <h2 class="section-title">Academic &amp; Industry Trajectory</h2>
@@ -438,68 +438,83 @@
             </a>
           </div>
         </div>
-      </div>
 
-      <!-- Full-Bleed Full-Width Trajectory Band -->
-      <div class="trajectory-band">
-        <div class="trajectory-inner">
-          <!-- Connected 5-Stage Horizontal Rail -->
-          <div class="rail-grid">
-            <article class="rail-card" data-traj="ssu">
-              <div class="timeline-top">
-                <div class="timeline-date">Mar 2021 – Feb 2026</div>
-                <span class="case-tag">#2 / 94</span>
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/kaist.svg" alt="KAIST logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://ic.kaist.ac.kr/members" target="_blank" rel="noopener noreferrer" class="exp-org">KAIST AI Computing</a>
+              <div class="exp-role">Incoming MS Student · Interactive Computing Lab (ICLab)</div>
+              <div class="exp-desc">
+                <p>Incoming graduate research in human-centered &amp; interactive multimodal AI systems.</p>
+                <p>Advised by <a href="https://pure.kaist.ac.kr/en/persons/uichin-lee/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Uichin Lee</a></p>
               </div>
-              <div class="timeline-org">Soongsil University</div>
-              <div class="timeline-role">BS in AI Convergence · Salutatorian</div>
-              <p class="timeline-note">Graduated #2 out of 94; completed BoostCamp AI Tech 7th (CV).</p>
-            </article>
+            </div>
+            <div class="exp-date">Mar 2027 – Incoming</div>
+          </article>
 
-            <article class="rail-card" data-traj="humane">
-              <div class="timeline-top">
-                <div class="timeline-date">Mar 2023 – Apr 2024</div>
-                <span class="case-tag">3 Papers</span>
+          <article class="exp-item">
+            <div class="exp-logo">
+              <img src="assets/home/logos/naver.svg" alt="NAVER Cloud logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://www.navercorp.com" target="_blank" rel="noopener noreferrer" class="exp-org">NAVER Cloud</a>
+              <div class="exp-role">Research Intern · Multimodal Foundation Team</div>
+              <div class="exp-desc">
+                <p>Building video evaluation suites and large-scale benchmark pipelines for HyperCLOVA X Omni.</p>
               </div>
-              <div class="timeline-org">Soongsil HUMANE Lab</div>
-              <div class="timeline-role">Undergrad Researcher · Prof. Kunwoo Park</div>
-              <p class="timeline-note">Published LLM primality CoT audit (Journal of KIISE, KSC Best Paper) &amp; KCC CLIP paper.</p>
-            </article>
+            </div>
+            <div class="exp-date">Sep 2026 – Present</div>
+          </article>
 
-            <article class="rail-card" data-traj="davian">
-              <div class="timeline-top">
-                <div class="timeline-date">Apr 2025 – Jun 2026</div>
-                <span class="case-tag">1st Author</span>
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/kaist.svg" alt="KAIST DAVIAN Lab logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-org">KAIST DAVIAN Lab</a>
+              <div class="exp-role">Undergraduate Research Intern</div>
+              <div class="exp-desc">
+                <p>Designed TCVP, a timestamped-comment-guided multimodal Video Moment Retrieval benchmark (1st Author, EMNLP Under Review).</p>
+                <p>Advised by <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Jaegul Choo</a></p>
               </div>
-              <div class="timeline-org">KAIST DAVIAN Lab</div>
-              <div class="timeline-role">Undergrad Intern · Prof. Jaegul Choo</div>
-              <p class="timeline-note">Designed TCVP, a comment-guided multimodal VMR benchmark (EMNLP Review).</p>
-            </article>
+            </div>
+            <div class="exp-date">Apr 2025 – Jun 2026</div>
+          </article>
 
-            <article class="rail-card is-current" data-traj="naver">
-              <div class="timeline-top">
-                <div class="timeline-date">Sep 2026 – Present</div>
-                <span class="case-tag" style="color:var(--accent);">Current</span>
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/ssu.png" alt="Soongsil University HUMANE Lab logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil HUMANE Lab</a>
+              <div class="exp-role">Undergraduate Researcher</div>
+              <div class="exp-desc">
+                <p>Published an in-depth audit of LLM primality testing &amp; CoT faithfulness (Journal of KIISE 2024, KSC 2023 Best Paper) and a multilingual CLIP news image representativeness framework (KCC 2023).</p>
+                <p>Advised by <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Kunwoo Park</a></p>
               </div>
-              <div class="timeline-org">NAVER Cloud</div>
-              <div class="timeline-role">Research Intern · Multimodal Foundation</div>
-              <p class="timeline-note">Building video evaluation suites &amp; large-scale datasets for HyperCLOVA X Omni.</p>
-            </article>
+            </div>
+            <div class="exp-date">Mar 2023 – Apr 2024</div>
+          </article>
 
-            <article class="rail-card is-upcoming" data-traj="kaist">
-              <div class="timeline-top">
-                <div class="timeline-date">Mar 2027 – Incoming</div>
-                <span class="case-tag" style="color:var(--accent-2);">Incoming MS</span>
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/ssu.png" alt="Soongsil University logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil University</a>
+              <div class="exp-role">B.S. in AI Convergence · Salutatorian (#2 / 94)</div>
+              <div class="exp-desc">
+                <p>Graduated #2 out of 94; completed BoostCamp AI Tech 7th (CV).</p>
               </div>
-              <div class="timeline-org">KAIST AI Computing</div>
-              <div class="timeline-role">MS Student · Prof. Uichin Lee</div>
-              <p class="timeline-note">Incoming graduate research in human-centered &amp; interactive multimodal AI systems.</p>
-            </article>
-          </div>
+            </div>
+            <div class="exp-date">Mar 2021 – Feb 2026</div>
+          </article>
         </div>
-      </div>
 
-      <div class="container">
-      <div id="honors" style="padding-top: 0.25rem;">
+      <div id="honors" style="margin-top: 2.5rem; padding-top: 2.15rem; border-top: 1px solid var(--line);">
         <div class="sub-strip-head">
           <span>Honors &amp; Recognition (5)</span>
           <span>Click any certificate thumbnail to inspect</span>
@@ -817,6 +832,6 @@
     </div>
   </div>
 
-  <script src="assets/home/main.js?v=11"></script>
+  <script src="assets/home/main.js?v=12"></script>
 </body>
 </html>
