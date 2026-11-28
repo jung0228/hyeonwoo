@@ -565,34 +565,31 @@ img, video { display: block; max-width: 100%; }
 }
 body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
 
-/* Interactive Stack */
+/* Hero Portrait Stage */
 .stack-column { display: flex; flex-direction: column; align-items: center; }
 
 .stack-stage {
   position: relative;
   width: 100%;
   max-width: 350px;
-  height: 410px;
-  perspective: 1200px;
-  touch-action: pan-y;
+  height: 430px;
 }
 
 .stack-card {
-  position: absolute;
-  inset: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 16px;
   padding: 10px 10px 0;
   background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-stack);
-  cursor: grab;
-  user-select: none;
+  cursor: zoom-in;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  transition: transform 0.62s var(--ease-expo), opacity 0.45s var(--ease-smooth);
-  will-change: transform, opacity;
+  transition: transform 0.35s var(--ease-expo), border-color 0.2s, box-shadow 0.3s;
 }
-.stack-card:active { cursor: grabbing; }
+.stack-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
 
 .stack-card-media {
   position: relative;
@@ -604,8 +601,7 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
   align-items: center;
   justify-content: center;
 }
-.stack-card-media img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.stack-card-media.is-contain img { object-fit: contain; padding: 10px; background: #ffffff; }
+.stack-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; pointer-events: none; }
 
 .stack-card-foot {
   height: 56px;
@@ -619,19 +615,6 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
 .stack-card-title { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stack-card-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); flex-shrink: 0; }
 
-.stack-controls {
-  width: 100%;
-  max-width: 350px;
-  margin-top: 1.05rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.stack-dots { display: flex; align-items: center; gap: 0.4rem; }
-.stack-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--line-strong); transition: width 0.3s var(--ease-expo), background-color 0.25s; }
-.stack-dot.active { width: 20px; background: var(--accent); }
 .stack-nav-group { display: flex; align-items: center; gap: 0.4rem; }
 
 .stack-btn {

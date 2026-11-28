@@ -335,106 +335,38 @@
   document.getElementById('replay-intro-btn').addEventListener('click', () => playStudioEntrance(true));
 
   // =========================================================================
-  // 3. HERO RESEARCHER CARD STACK
+  // 3. HERO PORTRAIT CARD
   // =========================================================================
-  const STACK_ITEMS = [
-    { src: 'assets/home/grad-solo.jpg', title: 'Graduation · #2 / 94', meta: 'Soongsil Univ. 2026', contain: false },
-    { src: 'blog/posts/img/tcvp/fig2_overview.jpg', title: 'TCVP Architecture', meta: 'KAIST DAVIAN Lab', contain: true },
-    { src: 'assets/home/portfolio/msit-detection.webp', title: 'Co-DINO · 0.7362 mAP50', meta: 'MSIT Excellence', contain: false },
-    { src: 'assets/home/art-sisyphus.jpg', title: 'Off Clock · Sisyphus', meta: 'Acrylic on canvas', contain: false }
-  ];
+  const HERO_PORTRAIT = {
+    id: 'grad-solo',
+    src: 'assets/home/grad-solo.jpg',
+    title: 'Graduation · #2 / 94',
+    medium: 'Soongsil Univ. 2026',
+    note: 'BS in AI Convergence, graduating #2 out of 94 (Salutatorian).',
+    palette: ['#1e3a8a', '#16a34a', '#f472b6', '#f8fafc']
+  };
 
-  let stackOrder = [0, 1, 2, 3];
   const stackStage = document.getElementById('hero-stack');
-  const stackDotsEl = document.getElementById('stack-dots');
-  const stackCards = [];
-
-  STACK_ITEMS.forEach((item, idx) => {
-    const card = document.createElement('div');
+  if (stackStage) {
+    const card = document.createElement('button');
+    card.type = 'button';
     card.className = 'stack-card';
+    card.setAttribute('aria-label', `Inspect ${HERO_PORTRAIT.title}`);
     card.innerHTML = `
-      <div class="stack-card-media ${item.contain ? 'is-contain' : ''}">
-        <img src="${item.src}" alt="${item.title}" />
+      <div class="stack-card-media">
+        <img src="${HERO_PORTRAIT.src}" alt="${HERO_PORTRAIT.title}" />
       </div>
       <div class="stack-card-foot">
-        <span class="stack-card-title">${item.title}</span>
-        <span class="stack-card-meta">${item.meta}</span>
+        <span class="stack-card-title">${HERO_PORTRAIT.title}</span>
+        <span class="stack-card-meta">${HERO_PORTRAIT.medium}</span>
       </div>
     `;
-
-    let startX = 0, deltaX = 0, dragging = false;
-    card.addEventListener('pointerdown', (e) => {
-      if (stackOrder[0] !== idx) return;
-      dragging = true;
-      startX = e.clientX;
-      deltaX = 0;
-      card.style.transition = 'none';
-      card.setPointerCapture(e.pointerId);
-    });
-    card.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      deltaX = e.clientX - startX;
-      card.style.transform = `translate(${deltaX}px, ${Math.abs(deltaX) * -0.06}px) rotate(${(deltaX * 0.045).toFixed(2)}deg)`;
-    });
-    card.addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false;
-      card.style.transition = '';
-      if (Math.abs(deltaX) > 48) stepStack(deltaX < 0 ? 1 : -1);
-      else if (Math.abs(deltaX) < 6) stepStack(1);
-      else layoutStack();
-    });
-    card.addEventListener('pointercancel', () => {
-      if (!dragging) return;
-      dragging = false;
-      card.style.transition = '';
-      layoutStack();
-    });
-
+    card.addEventListener('click', () => openArtModal(0, [HERO_PORTRAIT]));
     stackStage.appendChild(card);
-    stackCards.push(card);
-
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'stack-dot';
-    dot.setAttribute('aria-label', `Show slide ${idx + 1}`);
-    dot.addEventListener('click', () => {
-      while (stackOrder[0] !== idx) stackOrder.push(stackOrder.shift());
-      layoutStack();
-    });
-    stackDotsEl.appendChild(dot);
-  });
-
-  function layoutStack() {
-    stackOrder.forEach((itemIdx, pos) => {
-      const card = stackCards[itemIdx];
-      card.style.zIndex = String(STACK_ITEMS.length - pos);
-      const rot = pos === 0 ? 0 : (pos % 2 === 1 ? -2.2 * pos : 1.9 * pos);
-      const tx = pos * 8;
-      const ty = pos * 6;
-      const sc = 1 - pos * 0.045;
-      const op = pos > 3 ? 0 : 1 - pos * 0.15;
-      card.style.transform = `translate(${tx}px, ${ty}px) scale(${sc}) rotate(${rot}deg)`;
-      card.style.opacity = String(op);
-      card.style.pointerEvents = pos === 0 ? 'auto' : 'none';
-    });
-
-    const activeIdx = stackOrder[0];
-    stackDotsEl.querySelectorAll('.stack-dot').forEach((d, i) => d.classList.toggle('active', i === activeIdx));
-    document.getElementById('stack-counter').textContent = `${String(activeIdx + 1).padStart(2, '0')} / 04`;
   }
-
-  function stepStack(dir) {
-    if (dir > 0) stackOrder.push(stackOrder.shift());
-    else stackOrder.unshift(stackOrder.pop());
-    layoutStack();
-  }
-
-  document.getElementById('stack-prev-btn').addEventListener('click', () => stepStack(-1));
-  document.getElementById('stack-next-btn').addEventListener('click', () => stepStack(1));
 
   // =========================================================================
-  // 4. PORTFOLIO FILTER & CERTIFICATES + GRADUATION STRIP
+  // 4. PORTFOLIO FILTER & CERTIFICATES
   // =========================================================================
   document.querySelectorAll('.portfolio-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -801,7 +733,6 @@
   // =========================================================================
   // 8. INIT
   // =========================================================================
-  layoutStack();
   renderAtelier();
   playStudioEntrance(false);
 })();
