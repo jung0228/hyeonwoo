@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <link rel="stylesheet" href="assets/home/style.css?v=9" />
+  <link rel="stylesheet" href="assets/home/style.css?v=10" />
 </head>
 <body class="intro-locked">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -142,11 +142,12 @@
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top">
     <!-- =====================================================================
          2. HERO SECTION (RESEARCHER-FIRST)
          ===================================================================== -->
     <section class="hero-section">
+      <div class="container">
       <div class="hero-grid">
         <div>
           <div class="hero-status" data-hero-stagger style="transition-delay: 0ms;">
@@ -227,12 +228,14 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- =====================================================================
          3. SECTION 01 — RESEARCH FOCUS & PUBLICATIONS
          ===================================================================== -->
     <section id="research" class="page-section reveal-block">
+      <div class="container">
       <div class="section-head">
         <div>
           <div class="section-index">01 — Research &amp; Publications</div>
@@ -323,12 +326,14 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
     <!-- =====================================================================
          4. SECTION 02 — SELECTED PORTFOLIO (INDIVIDUAL CASE STUDY PAGES)
          ===================================================================== -->
     <section id="portfolio" class="page-section reveal-block">
+      <div class="container">
       <div class="section-head">
         <div>
           <div class="section-index">02 — Selected Works</div>
@@ -483,58 +488,147 @@
           </div>
         </a>
       </div>
+      </div>
     </section>
 
     <!-- =====================================================================
          5. SECTION 03 — EXPERIENCE, EDUCATION & HONORS
          ===================================================================== -->
-    <section id="experience" class="page-section reveal-block">
-      <div class="section-head">
-        <div>
-          <div class="section-index">03 — Experience &amp; Education</div>
-          <h2 class="section-title">Academic &amp; Industry Trajectory</h2>
-        </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <span class="mono" style="font-size:0.74rem;">CV (PDF) ↗</span>
-          </a>
-          <a href="https://drive.google.com/file/d/1VmHXfVPNmmqK_spvw3m3g0x4TVdqsApm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <span class="mono" style="font-size:0.74rem;">Drive Archive ↗</span>
-          </a>
+    <section id="experience" class="experience-section reveal-block">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:1.5rem;">
+          <div>
+            <div class="section-index">03 — Experience &amp; Education</div>
+            <h2 class="section-title">Academic &amp; Industry Trajectory</h2>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span class="mono" style="font-size:0.74rem;">CV (PDF) ↗</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1VmHXfVPNmmqK_spvw3m3g0x4TVdqsApm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span class="mono" style="font-size:0.74rem;">Drive Archive ↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="timeline-grid">
-        <article class="timeline-card is-upcoming">
-          <div class="timeline-date">Mar 2027 – Incoming</div>
-          <div class="timeline-org">KAIST AI Computing</div>
-          <div class="timeline-role">MS Student · Prof. Uichin Lee</div>
-          <p class="timeline-note">Incoming graduate research in human-centered and interactive multimodal AI systems.</p>
-        </article>
+      <!-- Full-Bleed Full-Width Trajectory Band -->
+      <div class="trajectory-band">
+        <div class="trajectory-inner">
+          <div class="gantt-scroll">
+            <div class="gantt-board">
+              <div class="gantt-ruler">
+                <span class="mono" style="font-size:0.62rem; letter-spacing:0.1em; color:var(--muted);">TIMELINE</span>
+                <span class="gantt-year">2021</span>
+                <span class="gantt-year">2022</span>
+                <span class="gantt-year">2023</span>
+                <span class="gantt-year">2024</span>
+                <span class="gantt-year">2025</span>
+                <span class="gantt-year is-now">2026 · NOW</span>
+                <span class="gantt-year is-next">2027+</span>
+              </div>
 
-        <article class="timeline-card is-current">
-          <div class="timeline-date">Sep 2026 – Present</div>
-          <div class="timeline-org">NAVER Cloud</div>
-          <div class="timeline-role">Research Intern · Multimodal Foundation</div>
-          <p class="timeline-note">Developing video evaluation benchmarks and large-scale dataset pipelines for HyperCLOVA X Omni.</p>
-        </article>
+              <div class="gantt-tracks">
+                <div class="gantt-row">
+                  <div class="gantt-track-label">Degree</div>
+                  <div class="gantt-lane">
+                    <button type="button" class="gantt-bar tone-degree" data-traj="ssu" style="left:2%; width:69%;">
+                      <span>Soongsil Univ. · BS AI Convergence</span>
+                      <span class="mono" style="font-size:0.64rem; opacity:0.78;">#2/94 · 4.32</span>
+                    </button>
+                    <button type="button" class="gantt-bar tone-upcoming" data-traj="kaist" style="left:86%; width:13.5%;">
+                      <span>KAIST MS</span>
+                    </button>
+                  </div>
+                </div>
 
-        <article class="timeline-card">
-          <div class="timeline-date">Apr 2025 – Jun 2026</div>
-          <div class="timeline-org">KAIST DAVIAN Lab</div>
-          <div class="timeline-role">Undergrad Intern · Prof. Jaegul Choo</div>
-          <p class="timeline-note">First-authored TCVP, a timestamped comment-guided video moment retrieval benchmark.</p>
-        </article>
+                <div class="gantt-row">
+                  <div class="gantt-track-label">Research Labs</div>
+                  <div class="gantt-lane">
+                    <button type="button" class="gantt-bar tone-lab" data-traj="humane" style="left:29.5%; width:19.5%;">
+                      <span>HUMANE NLP Lab</span>
+                      <span class="mono" style="font-size:0.62rem;">LLM · CLIP</span>
+                    </button>
+                    <button type="button" class="gantt-bar tone-lab" data-traj="davian" style="left:58.5%; width:20.5%;">
+                      <span>KAIST DAVIAN Lab</span>
+                      <span class="mono" style="font-size:0.62rem;">TCVP 1st</span>
+                    </button>
+                  </div>
+                </div>
 
-        <article class="timeline-card">
-          <div class="timeline-date">Mar 2021 – Feb 2026</div>
-          <div class="timeline-org">Soongsil Univ. · HUMANE Lab</div>
-          <div class="timeline-role">BS AI Convergence (4.32/4.5, #2/94)</div>
-          <p class="timeline-note">Undergraduate research on LLM reasoning (Prof. Kunwoo Park); BoostCamp AI Tech 7th (CV).</p>
-        </article>
+                <div class="gantt-row">
+                  <div class="gantt-track-label">Industry / AI</div>
+                  <div class="gantt-lane">
+                    <button type="button" class="gantt-bar tone-muted" data-traj="ssu" style="left:49.5%; width:11.5%;">
+                      <span>BoostCamp CV</span>
+                    </button>
+                    <button type="button" class="gantt-bar tone-industry" data-traj="naver" style="left:77.5%; width:18%;">
+                      <span>NAVER Cloud</span>
+                      <span class="mono" style="font-size:0.62rem;">Active</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connected 5-Stage Horizontal Rail -->
+          <div class="rail-grid">
+            <article class="rail-card" data-traj="ssu">
+              <div class="timeline-top">
+                <div class="timeline-date">Mar 2021 – Feb 2026</div>
+                <span class="case-tag">#2 / 94</span>
+              </div>
+              <div class="timeline-org">Soongsil University</div>
+              <div class="timeline-role">BS AI Convergence · GPA 4.32 / 4.50</div>
+              <p class="timeline-note">Graduated #2 of 94 (95.9 / 100.0); completed BoostCamp AI Tech 7th (CV).</p>
+            </article>
+
+            <article class="rail-card" data-traj="humane">
+              <div class="timeline-top">
+                <div class="timeline-date">Mar 2023 – Apr 2024</div>
+                <span class="case-tag">3 Papers</span>
+              </div>
+              <div class="timeline-org">Soongsil HUMANE Lab</div>
+              <div class="timeline-role">Undergrad Researcher · Prof. Kunwoo Park</div>
+              <p class="timeline-note">Published LLM primality CoT audit (Journal of KIISE, KSC Best Paper) &amp; KCC CLIP paper.</p>
+            </article>
+
+            <article class="rail-card" data-traj="davian">
+              <div class="timeline-top">
+                <div class="timeline-date">Apr 2025 – Jun 2026</div>
+                <span class="case-tag">1st Author</span>
+              </div>
+              <div class="timeline-org">KAIST DAVIAN Lab</div>
+              <div class="timeline-role">Undergrad Intern · Prof. Jaegul Choo</div>
+              <p class="timeline-note">Designed TCVP, a comment-guided multimodal VMR benchmark (EMNLP Review).</p>
+            </article>
+
+            <article class="rail-card is-current" data-traj="naver">
+              <div class="timeline-top">
+                <div class="timeline-date">Sep 2026 – Present</div>
+                <span class="case-tag" style="color:var(--accent);">Current</span>
+              </div>
+              <div class="timeline-org">NAVER Cloud</div>
+              <div class="timeline-role">Research Intern · Multimodal Foundation</div>
+              <p class="timeline-note">Building video evaluation suites &amp; large-scale datasets for HyperCLOVA X Omni.</p>
+            </article>
+
+            <article class="rail-card is-upcoming" data-traj="kaist">
+              <div class="timeline-top">
+                <div class="timeline-date">Mar 2027 – Incoming</div>
+                <span class="case-tag" style="color:var(--accent-2);">Incoming MS</span>
+              </div>
+              <div class="timeline-org">KAIST AI Computing</div>
+              <div class="timeline-role">MS Student · Prof. Uichin Lee</div>
+              <p class="timeline-note">Incoming graduate research in human-centered &amp; interactive multimodal AI systems.</p>
+            </article>
+          </div>
+        </div>
       </div>
 
-      <div id="honors" style="padding-top: 0.75rem;">
+      <div class="container">
+      <div id="honors" style="padding-top: 0.25rem;">
         <div class="sub-strip-head">
           <span>Honors &amp; Recognition (5)</span>
           <span>Click any certificate thumbnail to inspect</span>
@@ -616,12 +710,14 @@
         </div>
         <div id="grad-strip" class="grad-grid"></div>
       </div>
+      </div>
     </section>
 
     <!-- =====================================================================
          6. SECTION 04 — BEYOND RESEARCH (UNIFIED COMPACT ARCHIVE)
          ===================================================================== -->
     <section id="beyond" class="page-section reveal-block">
+      <div class="container">
       <div class="section-head">
         <div>
           <div class="section-index">04 — Beyond Research</div>
@@ -794,12 +890,13 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- =====================================================================
          7. FOOTER
          ===================================================================== -->
-    <footer class="site-footer">
+    <footer class="container site-footer">
       <div class="mono">© 2026 Hyeonwoo Jung · junghw3333@gmail.com</div>
       <div class="footer-links">
         <a href="work/tcvp.html">TCVP Case Study</a>
@@ -842,6 +939,6 @@
     </div>
   </div>
 
-  <script src="assets/home/main.js?v=7"></script>
+  <script src="assets/home/main.js?v=8"></script>
 </body>
 </html>
