@@ -16,7 +16,7 @@
       src: 'assets/home/grad-solo.jpg',
       title: 'Graduation Day',
       medium: 'Soongsil Univ. · Feb 2026',
-      note: 'BS in AI Convergence, graduating #2 out of 94 (GPA 4.32 / 4.5).',
+      note: 'BS in AI Convergence, graduating #2 out of 94 (Salutatorian).',
       palette: ['#1e3a8a', '#16a34a', '#f472b6', '#f8fafc']
     },
     {

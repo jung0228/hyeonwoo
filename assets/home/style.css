@@ -524,7 +524,7 @@ img, video { display: block; max-width: 100%; }
   flex-wrap: wrap;
   align-items: center;
   gap: 0.48rem;
-  margin-bottom: 2rem;
+  margin-bottom: 0.25rem;
 }
 
 .btn-primary {
