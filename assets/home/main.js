@@ -112,10 +112,10 @@
     {
       id: 'crayon-dad',
       src: 'assets/home/art-crayon-dad.webp',
-      title: 'The Adult Empire Strikes Back',
+      title: 'Adult Empire · Ink',
       medium: 'Pen drawing · 2023.06.20',
       cat: 'concept',
-      note: 'Ink study of Hiroshi pedaling uphill with Shinnosuke on the back.',
+      note: 'Ink study inspired by The Adult Empire Strikes Back — Hiroshi pedaling uphill with Shinnosuke on the back.',
       palette: ['#1c1917', '#e7e5e4', '#78716c', '#a8a29e']
     },
     {
@@ -160,7 +160,7 @@
     {
       id: 'pasta-garlic-egg',
       src: 'assets/home/pasta-garlic-egg.webp',
-      title: 'Roasted Garlic & Egg Oil Pasta',
+      title: 'Garlic & Egg Oil Pasta',
       medium: 'Whole garlic · Soft egg',
       note: 'Golden roasted garlic cloves and soft egg folded into emulsified olive oil.',
       palette: ['#eab308', '#fef08a', '#92400e', '#15803d']
@@ -184,7 +184,7 @@
     {
       id: 'pasta-chili-oil',
       src: 'assets/home/pasta-chili-oil.webp',
-      title: 'Extra-Spicy Chili Oil Pasta',
+      title: 'Spicy Chili Oil Pasta',
       medium: 'Crushed red pepper · EVOO',
       note: 'Heavy on chili heat, slow-infused garlic, and toasted pasta water.',
       palette: ['#b91c1c', '#facc15', '#15803d', '#fef08a']
@@ -192,7 +192,7 @@
     {
       id: 'pasta-chicken-dev',
       src: 'assets/home/pasta-chicken-dev.webp',
-      title: 'Pan-Seared Chicken Pasta',
+      title: 'Seared Chicken Pasta',
       medium: 'Chicken breast · Garlic',
       note: 'Crispy seared chicken pieces plated right in front of the keyboard.',
       palette: ['#b45309', '#fde68a', '#166534', '#475569']
@@ -366,10 +366,10 @@
   // 3. HERO RESEARCHER CARD STACK
   // =========================================================================
   const STACK_ITEMS = [
-    { src: 'assets/home/grad-solo.jpg', title: 'Graduation · #2 / 94', meta: 'Soongsil Univ. 2026', contain: false, href: '#experience' },
-    { src: 'blog/posts/img/tcvp/fig2_overview.jpg', title: 'TCVP Architecture', meta: 'KAIST DAVIAN Lab', contain: true, href: 'work/tcvp.html' },
-    { src: 'blog/posts/img/tcvp/fig4_modality_stat.jpg', title: '45.9% Audio Findings', meta: 'EMNLP Under Review', contain: true, href: 'work/tcvp.html' },
-    { src: 'assets/home/art-sisyphus.jpg', title: 'Off Clock · Sisyphus', meta: 'Acrylic on canvas', contain: false, href: '#beyond' }
+    { src: 'assets/home/grad-solo.jpg', title: 'Graduation · #2 / 94', meta: 'Soongsil Univ. 2026', contain: false },
+    { src: 'blog/posts/img/tcvp/fig2_overview.jpg', title: 'TCVP Architecture', meta: 'KAIST DAVIAN Lab', contain: true },
+    { src: 'assets/home/portfolio/msit-detection.webp', title: 'Co-DINO · 0.7362 mAP50', meta: 'MSIT Excellence', contain: false },
+    { src: 'assets/home/art-sisyphus.jpg', title: 'Off Clock · Sisyphus', meta: 'Acrylic on canvas', contain: false }
   ];
 
   let stackOrder = [0, 1, 2, 3];
@@ -493,7 +493,7 @@
     card.className = 'grad-card';
     card.innerHTML = `
       <div class="grad-thumb">
-        <img src="${g.src}" alt="${g.title}" loading="lazy" decoding="async" />
+        <img src="${g.src}" alt="${g.title}" decoding="async" />
       </div>
       <div class="grad-cap">
         <div class="grad-cap-title">${g.title}</div>
@@ -535,7 +535,7 @@
 
       card.innerHTML = `
         <div class="museum-frame">
-          <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" />
+          <img src="${item.src}" alt="${item.title}" decoding="async" />
         </div>
         <div class="museum-meta">
           <div class="museum-top">
@@ -589,7 +589,7 @@
         tile.className = 'wall-tile' + (idx === activeSpotIdx ? ' active' : '');
         tile.innerHTML = `
           <div class="wall-thumb">
-            <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" />
+            <img src="${item.src}" alt="${item.title}" decoding="async" />
           </div>
           <div class="wall-cap">
             <span class="wall-num">${String(idx + 1).padStart(2, '0')}</span>
@@ -648,7 +648,7 @@
     card.type = 'button';
     card.className = 'bjj-card' + (b.hero ? ' is-hero-bjj' : '');
     card.innerHTML = `
-      <div class="bjj-thumb"><img src="${b.src}" alt="${b.title}" loading="lazy" decoding="async" /></div>
+      <div class="bjj-thumb"><img src="${b.src}" alt="${b.title}" decoding="async" /></div>
       <div class="bjj-cap"><span class="bjj-cap-title">${b.title}</span><span class="bjj-cap-tag">${b.medium}</span></div>
     `;
     card.addEventListener('click', () => openArtModal(idx, BJJ_PHOTOS));
@@ -792,7 +792,7 @@
         revealObserver.unobserve(entry.target);
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.04, rootMargin: '0px 0px 90px 0px' }
   );
   document.querySelectorAll('.reveal-block').forEach((el) => revealObserver.observe(el));
 
