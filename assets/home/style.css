@@ -999,12 +999,49 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
   font-variant-numeric: tabular-nums;
 }
 
+.honor-list .exp-item {
+  grid-template-columns: 124px minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  padding: 0.95rem 1rem;
+}
+.honor-list .exp-body { padding-top: 0.25rem; }
+.honor-list .exp-date { padding-top: 0.35rem; }
+
+.cert-thumb-btn {
+  width: 124px;
+  height: 174px;
+  border-radius: 10px;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  cursor: zoom-in;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s var(--ease-expo), border-color 0.2s, box-shadow 0.2s;
+}
+.cert-thumb-btn:hover {
+  transform: translateY(-2px) scale(1.025);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+.cert-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 @media (max-width: 680px) {
   .exp-item {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 0.2rem 0.95rem;
     padding: 0.65rem 0;
     margin: 0;
+  }
+  .honor-list .exp-item {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 0.2rem 1rem;
+    padding: 0.75rem 0;
   }
   .exp-item:hover { background: transparent; }
   .exp-logo {
@@ -1013,8 +1050,9 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
     grid-row: 1 / span 2;
   }
   .cert-thumb-btn {
-    width: 44px;
-    height: 58px;
+    width: 84px;
+    height: 118px;
+    padding: 3px;
     grid-row: 1 / span 2;
   }
   .exp-date {
@@ -1024,31 +1062,6 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
     font-size: 0.76rem;
     margin-top: 0.28rem;
   }
-}
-
-.cert-thumb-btn {
-  width: 50px;
-  height: 64px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  cursor: zoom-in;
-  box-shadow: 0 1px 2px rgba(23, 22, 20, 0.05);
-  margin-top: 2px;
-  transition: transform 0.2s var(--ease-expo), border-color 0.2s, box-shadow 0.2s;
-}
-.cert-thumb-btn:hover {
-  transform: scale(1.05);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-sm);
-}
-.cert-thumb-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
 }
 
 .honor-links-line {

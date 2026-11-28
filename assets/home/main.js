@@ -242,6 +242,13 @@
   ];
 
   const CERTIFICATES = {
+    grad: {
+      src: 'assets/home/awards/award-ssu-honors.webp',
+      title: 'Department Honor Award — Graduation Honors (#2 / 94)',
+      medium: 'President of Soongsil University · Feb 2026',
+      note: 'Department Honor Award (학과(부) 우등상, No. 2025-384) recognizing top academic distinction across the full B.S. in AI Convergence curriculum.',
+      palette: ['#0284c7', '#1e3a8a', '#dc2626', '#f8fafc']
+    },
     gyeonggi: {
       src: 'assets/home/awards/award-gyeonggi-grand.webp',
       title: 'Grand Award — Autonomous Driving Data Competition',
