@@ -887,160 +887,7 @@
   });
 
   // =========================================================================
-  // 6. WARM WEB AUDIO CHORD SYNTH & LIVE CHORD STRIP
-  // =========================================================================
-  const PROGRESSIONS = [
-    {
-      name: 'Royal Road · IV–V–iii–vi',
-      chords: [
-        { label: 'Fmaj7', notes: [174.61, 220.00, 261.63, 329.63] },
-        { label: 'G7', notes: [196.00, 246.94, 293.66, 349.23] },
-        { label: 'Em7', notes: [164.81, 196.00, 246.94, 293.66] },
-        { label: 'Am7', notes: [220.00, 261.63, 329.63, 392.00] }
-      ]
-    },
-    {
-      name: 'Canon · I–V–vi–iii',
-      chords: [
-        { label: 'Cmaj7', notes: [130.81, 164.81, 196.00, 246.94] },
-        { label: 'G/B', notes: [123.47, 196.00, 246.94, 293.66] },
-        { label: 'Am7', notes: [110.00, 164.81, 196.00, 261.63] },
-        { label: 'Em7', notes: [164.81, 196.00, 246.94, 293.66] }
-      ]
-    }
-  ];
-
-  const eqWrap = document.getElementById('eq-bars');
-  const eqBars = [];
-  for (let i = 0; i < 16; i++) {
-    const bar = document.createElement('div');
-    bar.className = 'eq-bar';
-    eqWrap.appendChild(bar);
-    eqBars.push(bar);
-  }
-
-  const chordStrip = document.getElementById('chord-strip');
-  let progIdx = 0;
-  let stepIdx = 0;
-  let audioCtx = null;
-  let bgmTimer = null;
-  let bgmPlaying = false;
-
-  function ensureAudioCtx() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    return audioCtx;
-  }
-
-  function renderChordStrip(activeChordIdx) {
-    const prog = PROGRESSIONS[progIdx];
-    chordStrip.innerHTML = '';
-    prog.chords.forEach((chord, idx) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'chord-chip' + (idx === activeChordIdx ? ' is-playing' : '');
-      chip.textContent = chord.label;
-      chip.addEventListener('click', () => {
-        ensureAudioCtx();
-        playWarmChord(chord, idx);
-      });
-      chordStrip.appendChild(chip);
-    });
-  }
-
-  function playWarmChord(chord, chordIdx) {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1650, now);
-    filter.frequency.exponentialRampToValueAtTime(580, now + 1.25);
-
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.85, now);
-    filter.connect(masterGain);
-    masterGain.connect(audioCtx.destination);
-
-    chord.notes.forEach((freq, i) => {
-      const t = now + i * 0.042;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = i === 0 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.052, t + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.38);
-      osc.connect(gain);
-      gain.connect(filter);
-      osc.start(t);
-      osc.stop(t + 1.45);
-    });
-
-    document.getElementById('bgm-chord-badge').textContent = chord.label;
-    renderChordStrip(chordIdx);
-    animateEqBars();
-  }
-
-  function animateEqBars() {
-    eqBars.forEach((bar, i) => {
-      const centerDist = Math.abs(i - 7.5);
-      const maxH = Math.max(22, 56 - centerDist * 3.5);
-      bar.style.height = `${Math.round(14 + Math.random() * maxH)}px`;
-    });
-  }
-
-  function resetEqBars() {
-    eqBars.forEach((bar) => { bar.style.height = '10px'; });
-  }
-
-  function toggleBgm() {
-    const btnMain = document.getElementById('play-jpop-btn');
-    const btnHead = document.getElementById('bgm-header-btn');
-
-    if (!bgmPlaying) {
-      if (!ensureAudioCtx()) return;
-      bgmPlaying = true;
-      btnMain.textContent = '❚❚ Pause Loop';
-      btnHead.classList.add('is-active');
-
-      const tick = () => {
-        const prog = PROGRESSIONS[progIdx];
-        const idx = stepIdx % prog.chords.length;
-        playWarmChord(prog.chords[idx], idx);
-        stepIdx++;
-      };
-      tick();
-      bgmTimer = setInterval(tick, 1450);
-    } else {
-      bgmPlaying = false;
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-      btnMain.textContent = '▶ Play Loop';
-      btnHead.classList.remove('is-active');
-      document.getElementById('bgm-chord-badge').textContent = 'Paused';
-      renderChordStrip(-1);
-      resetEqBars();
-    }
-  }
-
-  document.getElementById('play-jpop-btn').addEventListener('click', toggleBgm);
-  document.getElementById('bgm-header-btn').addEventListener('click', toggleBgm);
-  document.getElementById('switch-prog-btn').addEventListener('click', () => {
-    progIdx = (progIdx + 1) % PROGRESSIONS.length;
-    stepIdx = 0;
-    document.getElementById('switch-prog-btn').textContent = PROGRESSIONS[progIdx].name;
-    renderChordStrip(bgmPlaying ? 0 : -1);
-    if (bgmPlaying) playWarmChord(PROGRESSIONS[progIdx].chords[0], 0);
-  });
-
-  document.getElementById('guitar-video').addEventListener('play', () => {
-    if (bgmPlaying) toggleBgm();
-  });
-
-  // =========================================================================
-  // 7. THEME, MOBILE MENU, KEYBOARD, SCROLL SPY & REVEAL
+  // 6. THEME, MOBILE MENU, KEYBOARD, SCROLL SPY & REVEAL
   // =========================================================================
   const themeBtn = document.getElementById('theme-toggle');
   const sunIcon = document.getElementById('icon-sun');
@@ -1126,11 +973,10 @@
   });
 
   // =========================================================================
-  // 8. INITIALIZE ON DOM READY
+  // 7. INITIALIZE ON DOM READY
   // =========================================================================
   layoutStack();
   renderCareerTab('pubs');
   renderAtelier();
-  renderChordStrip(-1);
   playStudioEntrance(false);
 })();

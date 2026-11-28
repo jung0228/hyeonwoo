@@ -617,30 +617,6 @@ img, video {
   justify-content: center;
 }
 
-.mini-eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 11px;
-}
-
-.mini-eq span {
-  width: 2px;
-  height: 4px;
-  border-radius: 999px;
-  background: currentColor;
-  transition: height 0.2s;
-}
-
-.icon-pill.is-active .mini-eq span:nth-child(1) { animation: miniEq 0.75s ease-in-out infinite alternate; }
-.icon-pill.is-active .mini-eq span:nth-child(2) { animation: miniEq 0.55s ease-in-out 0.15s infinite alternate; }
-.icon-pill.is-active .mini-eq span:nth-child(3) { animation: miniEq 0.85s ease-in-out 0.28s infinite alternate; }
-
-@keyframes miniEq {
-  from { height: 3px; }
-  to { height: 11px; }
-}
-
 .mobile-menu-btn {
   display: inline-flex;
 }
@@ -1747,13 +1723,16 @@ body.hero-ready [data-hero-stagger] {
   background: #0d0c0b;
 }
 
-.video-stage.is-wide video {
+.video-stage.is-wide video,
+.video-stage.is-wide iframe {
   width: 100%;
   max-height: none;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  border: 0;
   border-radius: 0;
   box-shadow: none;
+  display: block;
 }
 
 .bjj-showcase {
@@ -1823,78 +1802,7 @@ body.hero-ready [data-hero-stagger] {
 }
 
 /* ==========================================================================
-   7. Section 05 — Guitar & Studio Chord Synth
-   ========================================================================== */
-.synth-box {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.35rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1rem;
-}
-
-.eq-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 5px;
-  height: 62px;
-  width: 100%;
-}
-
-.eq-bar {
-  width: 5px;
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--accent), #d9822b);
-  transition: height 0.24s var(--ease-expo);
-}
-
-.chord-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.45rem;
-  width: 100%;
-}
-
-.chord-chip {
-  padding: 0.45rem 0.25rem;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted);
-  text-align: center;
-  transition: all 0.2s;
-}
-
-.chord-chip:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-
-.chord-chip.is-playing {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-  transform: translateY(-1px);
-}
-
-.synth-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-/* ==========================================================================
-   8. Footer
+   7. Footer
    ========================================================================== */
 .site-footer {
   padding: 2.4rem 0 3.5rem;
