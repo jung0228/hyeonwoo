@@ -16,6 +16,8 @@
   --accent-soft: rgba(200, 75, 49, 0.10);
   --accent-2: #2a4d7c;
   --accent-2-soft: rgba(42, 77, 124, 0.10);
+  --hobby: #9a5b13;
+  --hobby-soft: rgba(154, 91, 19, 0.10);
   --warm-glow: rgba(217, 130, 43, 0.10);
   --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.04), 0 8px 24px -10px rgba(23, 22, 20, 0.08);
   --shadow-md: 0 4px 12px rgba(23, 22, 20, 0.05), 0 20px 44px -16px rgba(23, 22, 20, 0.13);
@@ -40,6 +42,8 @@ html.dark-atelier {
   --accent-soft: rgba(229, 107, 80, 0.14);
   --accent-2: #7aa2d6;
   --accent-2-soft: rgba(122, 162, 214, 0.14);
+  --hobby: #dfb06a;
+  --hobby-soft: rgba(223, 176, 106, 0.14);
   --warm-glow: rgba(232, 156, 70, 0.08);
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.22), 0 12px 28px -10px rgba(0, 0, 0, 0.38);
   --shadow-md: 0 8px 18px rgba(0, 0, 0, 0.28), 0 24px 48px -14px rgba(0, 0, 0, 0.52);
@@ -1053,6 +1057,99 @@ html.dark-atelier .exp-org.is-naver { color: #03cf5d; }
 }
 .honor-links-line .exp-link { white-space: nowrap; }
 .honor-sep { margin: 0 0.35rem; opacity: 0.55; }
+
+/* ==========================================================================
+   Chapter II — Beyond the Lab (Work / Personal Seam)
+   ========================================================================== */
+.beyond-chapter {
+  margin-top: -1px;
+  padding: clamp(2.4rem, 4vw, 3.2rem) 0;
+  background: linear-gradient(180deg, var(--surface) 0%, transparent 100%);
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.beyond-chapter-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+@media (min-width: 820px) {
+  .beyond-chapter-inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.beyond-chapter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  background: var(--hobby-soft);
+  color: var(--hobby);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+.beyond-chapter-kicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hobby);
+}
+
+.beyond-chapter-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.beyond-chapter-desc {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  max-width: 38rem;
+}
+
+.beyond-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.beyond-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease-expo);
+}
+.beyond-pill:hover {
+  border-color: var(--hobby);
+  color: var(--hobby);
+  transform: translateY(-2px);
+}
+
+.beyond-section .section-index {
+  color: var(--hobby);
+}
 
 /* ==========================================================================
    7. Personal Archive Sections (Atelier, Pasta, Sports, Guitar)
