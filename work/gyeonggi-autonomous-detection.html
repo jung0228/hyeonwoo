@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adverse-Weather CCTV Detection — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <a href="https://www.kyeonggi.com/article/20241215580051" target="_blank" rel="noopener noreferrer" class="icon-pill">경기일보 인터뷰 ↗</a>
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker">GRAND AWARD (GOVERNOR OF GYEONGGI) · AICT AUTONOMOUS DRIVING COMPETITION 2024</div>
+      <h1 class="cs-title">Real-Time Adverse-Weather CCTV Road Object Detection</h1>
+      <p class="cs-dek">
+        Engineered a weather-resilient 2D CCTV traffic object detection pipeline for the 2nd Gyeonggi Autonomous Driving Data Utilization Competition—combining Multi-label Stratified K-Fold validation, label-ambiguity auditing, Albumentations weather simulation, and FP16 YOLO11 inference to win 1st Place (Governor of Gyeonggi Citation).
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val accent">Grand Award</div>
+          <div class="metric-lbl">1st · Governor of Gyeonggi</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">8 Classes</div>
+          <div class="metric-lbl">Road CCTV Taxonomy</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">FP16 YOLO</div>
+          <div class="metric-lbl">Quantized Inference</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">4× Weather</div>
+          <div class="metric-lbl">Rain · Snow · Fog · Shadow</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>Organizer:</strong> Gyeonggi Province &amp; AICT Autonomous Driving Center (Dec 2024)</span>
+        <span><strong>Coverage:</strong> 경기일보 (Kyeonggi Ilbo), 전자신문 (ETNews), 서울대 융기원 보도자료</span>
+        <span><strong>Stack:</strong> Ultralytics YOLO11 / YOLOv5 / RT-DETR, Albumentations, iterative-stratification</span>
+      </div>
+
+      <div class="cs-links">
+        <a href="https://github.com/Batwan01/Gyeonggi-Autonomous-Driving-Center-Data-Utilization-Competition" target="_blank" rel="noopener noreferrer" class="btn-solid">GitHub Repository ↗</a>
+        <a href="https://www.kyeonggi.com/article/20241215580051" target="_blank" rel="noopener noreferrer" class="btn-outline">경기일보 인터뷰 ↗</a>
+        <a href="https://www.snu.ac.kr/snunow/press?md=v&bbsidx=151465" target="_blank" rel="noopener noreferrer" class="btn-outline">서울대 융기원 보도 ↗</a>
+        <a href="https://www.etnews.com/20241215000088" target="_blank" rel="noopener noreferrer" class="btn-outline">전자신문 보도 ↗</a>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> Problem &amp; Pipeline Architecture</h2>
+        <p>
+          Fixed roadside CCTV cameras face steep domain shifts under heavy rain, snow, fog, and nighttime glare, while long-tail classes such as <code>special_vehicles</code> vs. <code>truck</code> suffer annotation overlap. We built an end-to-end data-centric and weather-augmented detection pipeline across 8 traffic classes (<code>bus</code>, <code>car</code>, <code>sign</code>, <code>truck</code>, <code>human</code>, <code>special_vehicles</code>, <code>taxi</code>, <code>motorcycle</code>).
+        </p>
+
+        <div class="fig-card">
+          <div class="fig-stage">
+            <svg viewBox="0 0 760 205" width="760" xmlns="http://www.w3.org/2000/svg" style="font-family:'Inter',sans-serif;">
+              <rect width="760" height="205" rx="8" fill="#171614"/>
+              <text x="24" y="28" fill="#928b7e" font-size="10" font-family="monospace">WEATHER-RESILIENT CCTV DETECTION PIPELINE (GYEONGGI AICT · GRAND AWARD)</text>
+
+              <rect x="24" y="48" width="160" height="84" rx="8" fill="#252320" stroke="#47433d"/>
+              <text x="104" y="72" text-anchor="middle" fill="#f3efe6" font-size="11.5" font-weight="700">1. Label Audit &amp; Split</text>
+              <text x="104" y="92" text-anchor="middle" fill="#cbc4b6" font-size="9.5">5-Fold MultilabelStratified</text>
+              <text x="104" y="108" text-anchor="middle" fill="#e56b50" font-size="9">truck ↔ special_vehicles</text>
+              <text x="104" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">Train/Val ID Cleaning</text>
+
+              <path d="M184 90 L214 90" stroke="#e56b50" stroke-width="1.6"/>
+
+              <rect x="216" y="48" width="168" height="84" rx="8" fill="#252320" stroke="#7aa2d6"/>
+              <text x="300" y="72" text-anchor="middle" fill="#7aa2d6" font-size="11.5" font-weight="700">2. Adverse Weather Aug</text>
+              <text x="300" y="92" text-anchor="middle" fill="#f3efe6" font-size="9.5">Albumentations Pipeline</text>
+              <text x="300" y="108" text-anchor="middle" fill="#7aa2d6" font-size="9">Rain · Snow · Fog · Shadow</text>
+              <text x="300" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">Online p=0.3 + Rain Stress Test</text>
+
+              <path d="M384 90 L414 90" stroke="#7aa2d6" stroke-width="1.6"/>
+
+              <rect x="416" y="48" width="154" height="84" rx="8" fill="#252320" stroke="#47433d"/>
+              <text x="493" y="72" text-anchor="middle" fill="#f3efe6" font-size="11.5" font-weight="700">3. Detector Suite</text>
+              <text x="493" y="92" text-anchor="middle" fill="#cbc4b6" font-size="9.5">YOLO11 / YOLOv5</text>
+              <text x="493" y="108" text-anchor="middle" fill="#cbc4b6" font-size="9.5">&amp; RT-DETR Benchmark</text>
+              <text x="493" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">8-Class Road Taxonomy</text>
+
+              <path d="M570 90 L600 90" stroke="#34d399" stroke-width="1.6"/>
+
+              <rect x="602" y="48" width="134" height="84" rx="8" fill="#252320" stroke="#34d399"/>
+              <text x="669" y="72" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">4. Real-Time Infer</text>
+              <text x="669" y="92" text-anchor="middle" fill="#f3efe6" font-size="9.5">CUDA FP16 (.half())</text>
+              <text x="669" y="108" text-anchor="middle" fill="#34d399" font-size="9">Quantized YOLO11s</text>
+              <text x="669" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">COCO Submission JSON</text>
+
+              <rect x="24" y="150" width="712" height="36" rx="6" fill="#201e1b" stroke="#33302b"/>
+              <text x="38" y="172" fill="#e56b50" font-size="9.5" font-weight="700" font-family="monospace">OUTCOME:</text>
+              <text x="104" y="172" fill="#f3efe6" font-size="9.5">1st Place / Governor of Gyeonggi Grand Award — Robust real-time detection verified under synthetic &amp; real bad-weather shifts</text>
+            </svg>
+          </div>
+          <div class="fig-cap"><strong>Figure 1 — Pipeline Overview.</strong> Combines label-confusion cleansing, stratified K-Fold splits, Albumentations adverse-weather synthesis, and half-precision YOLO11 inference.</div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> Engineering Implementation Details</h2>
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>Data Cleansing &amp; Stratified Splitting</h4>
+            <p>
+              Implemented <code>ml_stratified_k_fold_yolo.py</code> using <code>MultilabelStratifiedKFold</code> over frame-level annotations so rare classes stay balanced across all 5 folds. Audited semantic label overlap (<code>filtering_json.py</code>) between <code>truck</code> and <code>special_vehicles</code> prior to training.
+            </p>
+          </div>
+          <div class="card-panel">
+            <h4>Weather Augmentation &amp; Stress Testing</h4>
+            <p>
+              Built both an online custom dataset wrapper (<code>train_custom_aug.py</code> applying <code>RandomSnow</code>, <code>RandomFog</code>, <code>RandomRain</code>, <code>RandomShadow</code> at <code>p=0.3</code>) and an offline synthetic rain benchmark (<code>make_rainImage.py</code>) to validate detection stability under degraded visibility.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <ul>
+            <li><strong>Real-Time Edge Readiness:</strong> Exported and evaluated half-precision CUDA inference (<code>quantized_inference.py</code> with <code>YOLO(...).to('cuda').half()</code>) alongside standard Ultralytics YOLO11 / YOLOv5 and RT-DETR baselines.</li>
+            <li><strong>Recognition:</strong> Awarded the <strong>Grand Award (경기도지사 표창)</strong> at the 2nd Autonomous Driving Data Utilization Competition hosted by Gyeonggi Province and the Advanced Institute of Convergence Technology (AICT) on December 30, 2024.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="tcvp.html" class="pager-link">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">TCVP: Comment-Guided VMR</span>
+      </a>
+      <a href="msit-traffic-light.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">Traffic-Light Detection (Co-DINO)</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>

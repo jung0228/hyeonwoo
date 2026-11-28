@@ -825,10 +825,9 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
 .portfolio-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
-@media (min-width: 680px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .case-card {
   background: var(--card);

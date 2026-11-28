@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <link rel="stylesheet" href="assets/home/style.css?v=8" />
+  <link rel="stylesheet" href="assets/home/style.css?v=9" />
 </head>
 <body class="intro-locked">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -208,8 +208,8 @@
               <div class="ledger-lbl">GPA · #2/94</div>
             </div>
             <div>
-              <div class="ledger-val">-82.3%</div>
-              <div class="ledger-lbl">V2T Latency</div>
+              <div class="ledger-val">95%</div>
+              <div class="ledger-lbl">TCVP Pref.</div>
             </div>
           </div>
         </div>
@@ -337,9 +337,9 @@
         </div>
 
         <div class="filter-pills">
-          <button type="button" data-port-cat="all" class="portfolio-filter-btn filter-pill active">All · 6</button>
-          <button type="button" data-port-cat="research" class="portfolio-filter-btn filter-pill">Multimodal &amp; LLM · 3</button>
-          <button type="button" data-port-cat="vision" class="portfolio-filter-btn filter-pill">Computer Vision · 3</button>
+          <button type="button" data-port-cat="all" class="portfolio-filter-btn filter-pill active">All · 4</button>
+          <button type="button" data-port-cat="research" class="portfolio-filter-btn filter-pill">Multimodal &amp; LLM · 2</button>
+          <button type="button" data-port-cat="vision" class="portfolio-filter-btn filter-pill">Autonomous &amp; Vision · 2</button>
         </div>
       </div>
 
@@ -365,38 +365,37 @@
           </div>
         </a>
 
-        <!-- 2. Distributed Video Retrieval -->
-        <a href="work/video-retrieval.html" class="case-card" data-port-cat="research">
+        <!-- 2. Gyeonggi Autonomous Driving CCTV Detection -->
+        <a href="work/gyeonggi-autonomous-detection.html" class="case-card" data-port-cat="vision">
           <div class="case-visual">
             <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
               <rect width="320" height="190" fill="#171614"/>
-              <text x="18" y="28" fill="#928b7e" font-size="9" font-family="monospace">DISTRIBUTED V2T + FAISS RETRIEVAL</text>
-              <rect x="18" y="48" width="76" height="48" rx="6" fill="#252320" stroke="#47433d"/>
-              <text x="56" y="70" text-anchor="middle" fill="#f3efe6" font-size="10" font-weight="700">1,218 Clips</text>
-              <text x="56" y="84" text-anchor="middle" fill="#928b7e" font-size="8">3s+5s+7s</text>
-              <path d="M94 72 L114 72" stroke="#e56b50" stroke-width="1.5"/>
-              <rect x="116" y="42" width="92" height="60" rx="6" fill="#252320" stroke="#e56b50"/>
-              <text x="162" y="64" text-anchor="middle" fill="#e56b50" font-size="9.5" font-weight="700">4× Workers</text>
-              <text x="162" y="80" text-anchor="middle" fill="#f3efe6" font-size="9">Tarsier-7B</text>
-              <text x="162" y="93" text-anchor="middle" fill="#34d399" font-size="8">-82.27% Time</text>
-              <path d="M208 72 L226 72" stroke="#7aa2d6" stroke-width="1.5"/>
-              <rect x="228" y="48" width="74" height="48" rx="6" fill="#252320" stroke="#7aa2d6"/>
-              <text x="265" y="70" text-anchor="middle" fill="#f3efe6" font-size="9.5" font-weight="700">FAISS</text>
-              <text x="265" y="84" text-anchor="middle" fill="#7aa2d6" font-size="8">MPNet FT</text>
-              <rect x="18" y="122" width="284" height="44" rx="6" fill="#201e1b" stroke="#33302b"/>
-              <text x="30" y="141" fill="#928b7e" font-size="8.5" font-family="monospace">BENCHMARK (728 CLIPS): 2245.6s → 398.1s</text>
-              <text x="30" y="156" fill="#f3efe6" font-size="9.5" font-weight="600">Mean Cosine Sim 0.7696 · Recall@3 +6.41%p</text>
+              <text x="18" y="28" fill="#928b7e" font-size="9" font-family="monospace">WEATHER-RESILIENT CCTV DETECTION</text>
+              <rect x="18" y="48" width="84" height="58" rx="6" fill="#252320" stroke="#47433d"/>
+              <text x="60" y="72" text-anchor="middle" fill="#f3efe6" font-size="9.5" font-weight="700">Label Audit</text>
+              <text x="60" y="88" text-anchor="middle" fill="#928b7e" font-size="8">5-Fold Stratified</text>
+              <path d="M102 77 L116 77" stroke="#7aa2d6" stroke-width="1.5"/>
+              <rect x="118" y="48" width="90" height="58" rx="6" fill="#252320" stroke="#7aa2d6"/>
+              <text x="163" y="72" text-anchor="middle" fill="#7aa2d6" font-size="9.5" font-weight="700">Weather Aug</text>
+              <text x="163" y="88" text-anchor="middle" fill="#f3efe6" font-size="8">Rain·Snow·Fog</text>
+              <path d="M208 77 L222 77" stroke="#e56b50" stroke-width="1.5"/>
+              <rect x="224" y="48" width="78" height="58" rx="6" fill="#252320" stroke="#e56b50"/>
+              <text x="263" y="72" text-anchor="middle" fill="#e56b50" font-size="9.5" font-weight="700">FP16 YOLO</text>
+              <text x="263" y="88" text-anchor="middle" fill="#f3efe6" font-size="8">RT-DETR / 8 cls</text>
+              <rect x="18" y="124" width="284" height="42" rx="6" fill="#201e1b" stroke="#33302b"/>
+              <text x="30" y="142" fill="#e56b50" font-size="8.5" font-family="monospace">GOVERNOR OF GYEONGGI · GRAND AWARD (1ST)</text>
+              <text x="30" y="157" fill="#cbc4b6" font-size="8.5">Kyeonggi Ilbo · ETNews · SNU AICT Press</text>
             </svg>
-            <span class="case-metric-badge">-82.27% Latency</span>
+            <span class="case-metric-badge">Grand Award · 1st</span>
           </div>
           <div class="case-body">
-            <div class="case-kicker blue">BoostCamp Hackathon · TVING</div>
-            <h3 class="case-title">Video-to-Text / Text-to-Video Search</h3>
-            <p class="case-summary">Multi-server distributed Tarsier-7B captioning and fine-tuned MPNet + FAISS retrieval across 1,218 Movieclips videos.</p>
+            <div class="case-kicker">Gyeonggi AICT · Governor's Citation</div>
+            <h3 class="case-title">Adverse-Weather CCTV Object Detection</h3>
+            <p class="case-summary">Real-time 8-class YOLO11 &amp; RT-DETR CCTV pipeline with label-confusion auditing, synthetic rain/fog augmentation, and FP16 inference.</p>
             <div class="case-tags">
-              <span class="case-tag">Tarsier-7B</span>
-              <span class="case-tag">FAISS</span>
-              <span class="case-tag">Distributed</span>
+              <span class="case-tag">YOLO11 FP16</span>
+              <span class="case-tag">Albumentations</span>
+              <span class="case-tag">Grand Award</span>
             </div>
             <div class="case-foot">
               <span>Read Case Study</span><span>→</span>
@@ -404,44 +403,41 @@
           </div>
         </a>
 
-        <!-- 3. Co-DETR Object Detection -->
-        <a href="work/co-detr-detection.html" class="case-card" data-port-cat="vision">
+        <!-- 3. MSIT Traffic-Light Recognition -->
+        <a href="work/msit-traffic-light.html" class="case-card" data-port-cat="vision">
           <div class="case-visual">
             <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
               <rect width="320" height="190" fill="#171614"/>
-              <text x="18" y="28" fill="#928b7e" font-size="9" font-family="monospace">DETECTOR &amp; ENSEMBLE PROGRESSION (mAP50)</text>
+              <text x="18" y="28" fill="#928b7e" font-size="9" font-family="monospace">14-CLASS TRAFFIC-LIGHT mAP50 PROGRESSION</text>
               <g font-family="monospace" font-size="8.5">
-                <text x="18" y="56" fill="#928b7e">YOLOv10s</text>
-                <rect x="108" y="46" width="84" height="12" rx="3" fill="#3a3630"/>
-                <text x="198" y="56" fill="#cbc4b6">0.395</text>
+                <text x="18" y="58" fill="#928b7e">YOLO11x</text>
+                <rect x="108" y="48" width="114" height="12" rx="3" fill="#3a3630"/>
+                <text x="228" y="58" fill="#cbc4b6">0.6010</text>
 
-                <text x="18" y="80" fill="#928b7e">YOLO11x</text>
-                <rect x="108" y="70" width="99" height="12" rx="3" fill="#4f4a42"/>
-                <text x="213" y="80" fill="#cbc4b6">0.462</text>
+                <text x="18" y="84" fill="#928b7e">Cascade-RCNN</text>
+                <rect x="108" y="74" width="132" height="12" rx="3" fill="#5e574d"/>
+                <text x="246" y="84" fill="#cbc4b6">0.6875</text>
 
-                <text x="18" y="104" fill="#928b7e">DETR++</text>
-                <rect x="108" y="94" width="108" height="12" rx="3" fill="#5e574d"/>
-                <text x="222" y="104" fill="#cbc4b6">0.503</text>
+                <text x="18" y="110" fill="#7aa2d6">Co-DINO+Over</text>
+                <rect x="108" y="100" width="138" height="12" rx="3" fill="#7aa2d6"/>
+                <text x="252" y="110" fill="#7aa2d6">0.6990</text>
 
-                <text x="18" y="128" fill="#7aa2d6">Co-DETR</text>
-                <rect x="108" y="118" width="152" height="12" rx="3" fill="#7aa2d6"/>
-                <text x="266" y="128" fill="#7aa2d6">0.714</text>
-
-                <text x="18" y="154" fill="#e56b50" font-weight="700">+ NMW Ens.</text>
-                <rect x="108" y="144" width="166" height="13" rx="3" fill="#e56b50"/>
-                <text x="280" y="154" fill="#e56b50" font-weight="700">0.742</text>
+                <text x="18" y="138" fill="#e56b50" font-weight="700">Classwise Ens.</text>
+                <rect x="108" y="128" width="152" height="13" rx="3" fill="#e56b50"/>
+                <text x="266" y="138" fill="#e56b50" font-weight="700">0.7362</text>
               </g>
+              <text x="18" y="168" fill="#928b7e" font-size="8" font-family="monospace">MSIT AI CHALLENGE · KAKAO MOBILITY CEO AWARD</text>
             </svg>
-            <span class="case-metric-badge">0.7422 mAP50</span>
+            <span class="case-metric-badge">0.7362 mAP50</span>
           </div>
           <div class="case-body">
-            <div class="case-kicker">BoostCamp CV-06 · 5th Place</div>
-            <h3 class="case-title">Co-DETR Waste Detection &amp; NMW</h3>
-            <p class="case-summary">Multi-label Stratified K-Fold, LSJ Copy-Paste, 1380² tuning, and Non-Maximum Weighted fusion on 10 imbalanced classes.</p>
+            <div class="case-kicker blue">MSIT AI Challenge · Excellence Award</div>
+            <h3 class="case-title">Vehicle Traffic-Light Detection (Co-DINO)</h3>
+            <p class="case-summary">14-class traffic-light recognition across 26,864 frames pairing MMDetection Co-DINO Swin-L oversampling with Classwise AP fusion.</p>
             <div class="case-tags">
-              <span class="case-tag">Co-DETR Swin-L</span>
-              <span class="case-tag">MMDetection</span>
-              <span class="case-tag">NMW</span>
+              <span class="case-tag">Co-DINO Swin-L</span>
+              <span class="case-tag">Classwise Ens.</span>
+              <span class="case-tag">26.8K Frames</span>
             </div>
             <div class="case-foot">
               <span>Read Case Study</span><span>→</span>
@@ -449,79 +445,7 @@
           </div>
         </a>
 
-        <!-- 4. Sketch Diffusion -->
-        <a href="work/sketch-diffusion.html" class="case-card" data-port-cat="vision">
-          <div class="case-visual">
-            <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="190" fill="#171614"/>
-              <text x="18" y="28" fill="#928b7e" font-size="9" font-family="monospace">500-CLASS SKETCH AUGMENTATION ABLATION</text>
-              <rect x="28" y="102" width="48" height="44" rx="4" fill="#3a3630"/>
-              <text x="52" y="96" text-anchor="middle" fill="#cbc4b6" font-size="9" font-family="monospace">89.3%</text>
-              <text x="52" y="164" text-anchor="middle" fill="#928b7e" font-size="8">Base</text>
-
-              <rect x="98" y="88" width="48" height="58" rx="4" fill="#5e574d"/>
-              <text x="122" y="82" text-anchor="middle" fill="#cbc4b6" font-size="9" font-family="monospace">90.0%</text>
-              <text x="122" y="164" text-anchor="middle" fill="#928b7e" font-size="8">AugMix</text>
-
-              <rect x="168" y="76" width="48" height="70" rx="4" fill="#7aa2d6"/>
-              <text x="192" y="70" text-anchor="middle" fill="#7aa2d6" font-size="9" font-family="monospace">90.3%</text>
-              <text x="192" y="164" text-anchor="middle" fill="#928b7e" font-size="8">+15K Diff</text>
-
-              <rect x="238" y="54" width="54" height="92" rx="4" fill="#e56b50"/>
-              <text x="265" y="48" text-anchor="middle" fill="#e56b50" font-size="10" font-weight="700" font-family="monospace">91.8%</text>
-              <text x="265" y="164" text-anchor="middle" fill="#f3efe6" font-size="8" font-weight="700">Combined</text>
-            </svg>
-            <span class="case-metric-badge">91.8% Val Acc</span>
-          </div>
-          <div class="case-body">
-            <div class="case-kicker blue">BoostCamp CV-06 · Data Augmentation</div>
-            <h3 class="case-title">Sketch Classification + Diffusion</h3>
-            <p class="case-summary">Fixed ConvNeXtV2 convergence, sped up training 5× via AMP + grad accumulation, and generated +15,000 img2img sketches.</p>
-            <div class="case-tags">
-              <span class="case-tag">ConvNeXt</span>
-              <span class="case-tag">Diffusion Aug</span>
-              <span class="case-tag">5× Speedup</span>
-            </div>
-            <div class="case-foot">
-              <span>Read Case Study</span><span>→</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 5. Hand Bone Segmentation -->
-        <a href="work/hand-bone-segmentation.html" class="case-card" data-port-cat="vision">
-          <div class="case-visual">
-            <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="190" fill="#171614"/>
-              <text x="18" y="28" fill="#928b7e" font-size="9" font-family="monospace">MEDICAL X-RAY SEGMENTATION (29 BONES)</text>
-              <rect x="22" y="50" width="128" height="62" rx="8" fill="#252320" stroke="#47433d"/>
-              <text x="86" y="76" text-anchor="middle" fill="#f3efe6" font-size="10.5" font-weight="700">UNet++ (smp)</text>
-              <text x="86" y="94" text-anchor="middle" fill="#928b7e" font-size="8.5">Val Mask Audit</text>
-              <path d="M150 81 L172 81" stroke="#34d399" stroke-width="1.6"/>
-              <rect x="174" y="50" width="124" height="62" rx="8" fill="#252320" stroke="#34d399"/>
-              <text x="236" y="78" text-anchor="middle" fill="#34d399" font-size="16" font-weight="800">0.9733</text>
-              <text x="236" y="96" text-anchor="middle" fill="#f3efe6" font-size="9">Dice Score</text>
-              <rect x="22" y="130" width="276" height="36" rx="6" fill="#201e1b" stroke="#33302b"/>
-              <text x="34" y="152" fill="#cbc4b6" font-size="8.5" font-family="monospace">MS-SSIM OOM → Memory-Safe BCE + IoU Loss</text>
-            </svg>
-            <span class="case-metric-badge">0.9733 Dice</span>
-          </div>
-          <div class="case-body">
-            <div class="case-kicker">BoostCamp CV-06 · Medical CV</div>
-            <h3 class="case-title">Hand Bone Segmentation (UNet++)</h3>
-            <p class="case-summary">Audited mislabeled validation masks and eliminated composite-loss VRAM bottlenecks with memory-safe BCE + IoU optimization.</p>
-            <div class="case-tags">
-              <span class="case-tag">UNet++</span>
-              <span class="case-tag">BCE + IoU</span>
-              <span class="case-tag">Data Audit</span>
-            </div>
-            <div class="case-foot">
-              <span>Read Case Study</span><span>→</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 6. LLM Primality Testing -->
+        <!-- 4. LLM Primality Testing -->
         <a href="work/llm-primality.html" class="case-card" data-port-cat="research">
           <div class="case-visual">
             <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
@@ -604,9 +528,9 @@
 
         <article class="timeline-card">
           <div class="timeline-date">Mar 2021 – Feb 2026</div>
-          <div class="timeline-org">Soongsil Univ. · BoostCamp</div>
+          <div class="timeline-org">Soongsil Univ. · HUMANE Lab</div>
           <div class="timeline-role">BS AI Convergence (4.32/4.5, #2/94)</div>
-          <p class="timeline-note">HUMANE NLP Lab intern (Prof. Kunwoo Park) &amp; Naver BoostCamp AI Tech 7th (CV).</p>
+          <p class="timeline-note">Undergraduate research on LLM reasoning (Prof. Kunwoo Park); BoostCamp AI Tech 7th (CV).</p>
         </article>
       </div>
 
