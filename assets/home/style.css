@@ -922,6 +922,8 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.exp-org.is-naver { color: #027d38; }
+html.dark-atelier .exp-org.is-naver { color: #03cf5d; }
 
 .exp-role {
   font-size: 0.96rem;
