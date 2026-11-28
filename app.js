@@ -69,10 +69,11 @@ function getNodeCluster(node) {
   if (NODE_CLUSTER_OVERRIDE[node.id]) return NODE_CLUSTER_OVERRIDE[node.id];
   if (node.category && node.category.startsWith('MML')) return '선형대수';
   if (node.id && (node.id.startsWith('linear_algebra_ch') || node.id.startsWith('probability_ch') || node.id.startsWith('matrix_decomp_ch') || node.id.startsWith('vector_calculus_ch') || node.id.startsWith('mml_ch'))) return '선형대수';
-  if (node.id && (node.id.startsWith('rq_') || node.id.startsWith('paper_'))) return '연구';
-  if (node.tags && (node.tags.includes('Paper') || node.tags.includes('ResearchAgenda') || node.tags.includes('Agenda'))) return '연구';
-  if (['streamkv', 'hcx_omni', 'clip'].includes(node.id)) return '연구';
-  return CLUSTER_MAP[node.category] || 'AI';
+  if (node.id && (node.id.startsWith('rq_') || node.id.startsWith('paper_'))) return CLUSTER_CONFIG['연구'] ? '연구' : (CLUSTER_MAP[node.category] || 'AI');
+  if (node.tags && (node.tags.includes('Paper') || node.tags.includes('ResearchAgenda') || node.tags.includes('Agenda'))) return CLUSTER_CONFIG['연구'] ? '연구' : (CLUSTER_MAP[node.category] || 'AI');
+  if (['streamkv', 'hcx_omni', 'clip'].includes(node.id)) return CLUSTER_CONFIG['연구'] ? '연구' : (CLUSTER_MAP[node.category] || 'AI');
+  const mapped = CLUSTER_MAP[node.category] || 'AI';
+  return CLUSTER_CONFIG[mapped] ? mapped : 'AI';
 }
 
 // 6개 주요 클러스터 좌표 설정 (수평 배치: 시스템 ➔ 알고리즘 ➔ 선형대수 ➔ 머신러닝 ➔ 딥러닝 ➔ 연구)
@@ -1286,6 +1287,8 @@ function initProgress() {
 }
 
 function buildReviewStats() {
+  const dueEl = document.getElementById('stat-due');
+  if (!dueEl) return;
   const today = todayStr();
   let due = 0, learning = 0, mastered = 0;
   knowledgeData.nodes.forEach(n => {
@@ -1429,9 +1432,11 @@ function buildClusterGroups() {
 }
 
 function buildWeakSpots() {
+  const container = document.getElementById('weak-spots-list');
+  if (!container) return;
   const weak = knowledgeData.nodes.filter(n => n.confidence <= 1)
     .sort((a, b) => a.confidence - b.confidence);
-  document.getElementById('weak-spots-list').innerHTML = weak.map(n => {
+  container.innerHTML = weak.map(n => {
     const color = knowledgeData.categories[n.category]?.color || '#888';
     return `<div class="spot-card weak animate-in" onclick="focusNode('${n.id}');switchView('graph');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('btn-graph').classList.add('active')">
       <div class="spot-name">${n.label}</div>
@@ -1442,9 +1447,11 @@ function buildWeakSpots() {
 }
 
 function buildStrongList() {
+  const container = document.getElementById('strong-list');
+  if (!container) return;
   const strong = knowledgeData.nodes.filter(n => n.confidence >= 3)
     .sort((a, b) => b.confidence - a.confidence || b.studyCount - a.studyCount);
-  document.getElementById('strong-list').innerHTML = strong.map(n => {
+  container.innerHTML = strong.map(n => {
     const color = knowledgeData.categories[n.category]?.color || '#888';
     return `<div class="spot-card strong animate-in" onclick="focusNode('${n.id}');switchView('graph');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('btn-graph').classList.add('active')">
       <div class="spot-name">${n.label}</div>
