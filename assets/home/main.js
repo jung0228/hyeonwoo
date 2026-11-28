@@ -633,11 +633,23 @@
   });
 
   // =========================================================================
-  // 5. MUSEUM GALLERIES (PAINTINGS, PASTA, BJJ) & LIGHTBOX
+  // 5. MUSEUM GALLERIES (PAINTINGS SPOTLIGHT + WALL/GRID, PASTA, BJJ) & LIGHTBOX
   // =========================================================================
   let activeArtCat = 'all';
   let artOrder = ARTWORKS.map((_, i) => i);
+  let activeSpotIdx = 0;
+  let artViewMode = 'spotlight'; // 'spotlight' | 'grid'
+
+  const atelierSpotlight = document.getElementById('atelier-spotlight');
+  const atelierWall = document.getElementById('atelier-wall');
   const atelierGrid = document.getElementById('atelier-grid');
+  const artViewToggle = document.getElementById('art-view-toggle');
+  const artViewLabel = document.getElementById('art-view-label');
+
+  function getFilteredArtworks() {
+    const ordered = artOrder.map((i) => ARTWORKS[i]);
+    return activeArtCat === 'all' ? ordered : ordered.filter((a) => a.cat === activeArtCat);
+  }
 
   function renderGalleryGrid(container, list, numberPrefix, onSelect) {
     container.innerHTML = '';
@@ -668,17 +680,98 @@
     });
   }
 
-  function renderAtelier() {
-    const ordered = artOrder.map((i) => ARTWORKS[i]);
-    const filtered = activeArtCat === 'all' ? ordered : ordered.filter((a) => a.cat === activeArtCat);
-    renderGalleryGrid(atelierGrid, filtered, 'NO.', (_, filteredIdx) => {
-      openArtModal(filteredIdx, filtered);
+  function updateSpotlight(filtered) {
+    if (!filtered.length) return;
+    activeSpotIdx = (activeSpotIdx + filtered.length) % filtered.length;
+    const item = filtered[activeSpotIdx];
+
+    const img = document.getElementById('spotlight-img');
+    img.src = item.src;
+    img.alt = item.title;
+    document.getElementById('spotlight-idx').textContent =
+      `NO. ${String(activeSpotIdx + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')} · ${item.medium}`;
+    document.getElementById('spotlight-title').textContent = item.title;
+    document.getElementById('spotlight-note').textContent = item.note;
+    document.getElementById('spotlight-swatches').innerHTML = (item.palette || [])
+      .map((c) => `<span class="swatch-dot" style="background-color:${c};"></span>`)
+      .join('');
+
+    atelierWall.querySelectorAll('.wall-tile').forEach((tile, i) => {
+      tile.classList.toggle('active', i === activeSpotIdx);
     });
   }
+
+  function renderAtelier() {
+    const filtered = getFilteredArtworks();
+    if (activeSpotIdx >= filtered.length) activeSpotIdx = 0;
+
+    if (artViewMode === 'spotlight') {
+      atelierSpotlight.style.display = '';
+      atelierGrid.style.display = 'none';
+      artViewLabel.textContent = 'Grid';
+
+      atelierWall.innerHTML = '';
+      filtered.forEach((item, idx) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'wall-tile' + (idx === activeSpotIdx ? ' active' : '');
+        tile.innerHTML = `
+          <div class="wall-thumb">
+            <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" />
+          </div>
+          <div class="wall-cap">
+            <span class="wall-num">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="wall-name">${item.title}</span>
+          </div>
+        `;
+        tile.addEventListener('click', () => {
+          if (activeSpotIdx === idx) {
+            openArtModal(idx, filtered);
+          } else {
+            activeSpotIdx = idx;
+            updateSpotlight(filtered);
+          }
+        });
+        atelierWall.appendChild(tile);
+      });
+
+      updateSpotlight(filtered);
+    } else {
+      atelierSpotlight.style.display = 'none';
+      atelierGrid.style.display = '';
+      artViewLabel.textContent = 'Spotlight';
+      renderGalleryGrid(atelierGrid, filtered, 'NO.', (_, filteredIdx) => {
+        openArtModal(filteredIdx, filtered);
+      });
+    }
+  }
+
+  document.getElementById('spotlight-inspect-btn').addEventListener('click', () => {
+    const filtered = getFilteredArtworks();
+    openArtModal(activeSpotIdx, filtered);
+  });
+  document.getElementById('spotlight-zoom-btn').addEventListener('click', () => {
+    const filtered = getFilteredArtworks();
+    openArtModal(activeSpotIdx, filtered);
+  });
+  document.getElementById('spotlight-prev-btn').addEventListener('click', () => {
+    activeSpotIdx--;
+    updateSpotlight(getFilteredArtworks());
+  });
+  document.getElementById('spotlight-next-btn').addEventListener('click', () => {
+    activeSpotIdx++;
+    updateSpotlight(getFilteredArtworks());
+  });
+
+  artViewToggle.addEventListener('click', () => {
+    artViewMode = artViewMode === 'spotlight' ? 'grid' : 'spotlight';
+    renderAtelier();
+  });
 
   document.querySelectorAll('.art-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeArtCat = btn.dataset.artCat;
+      activeSpotIdx = 0;
       document.querySelectorAll('.art-filter-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.artCat === activeArtCat);
       });
@@ -691,6 +784,7 @@
       const j = Math.floor(Math.random() * (i + 1));
       [artOrder[i], artOrder[j]] = [artOrder[j], artOrder[i]];
     }
+    activeSpotIdx = 0;
     renderAtelier();
   });
 
