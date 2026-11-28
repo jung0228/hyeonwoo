@@ -10,17 +10,6 @@
   // =========================================================================
   // 1. RESEARCH, PORTFOLIO, HONORS & PERSONAL ARCHIVE DATA
   // =========================================================================
-  const GRADUATIONS = [
-    {
-      id: 'grad-solo',
-      src: 'assets/home/grad-solo.jpg',
-      title: 'Graduation Day',
-      medium: 'Soongsil Univ. · Feb 2026',
-      note: 'BS in AI Convergence, graduating #2 out of 94 (Salutatorian).',
-      palette: ['#1e3a8a', '#16a34a', '#f472b6', '#f8fafc']
-    }
-  ];
-
   const ARTWORKS = [
     {
       id: 'sisyphus',
@@ -467,34 +456,6 @@
       const idx = Object.keys(CERTIFICATES).indexOf(key);
       if (idx >= 0) openArtModal(idx, certList);
     });
-  });
-
-  const gradStrip = document.getElementById('grad-strip');
-  GRADUATIONS.forEach((g, idx) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'grad-card';
-    card.innerHTML = `
-      <div class="grad-thumb">
-        <img src="${g.src}" alt="${g.title}" decoding="async" />
-      </div>
-      <div class="grad-cap">
-        <div class="grad-cap-main">
-          <div class="grad-cap-top">
-            <span class="grad-kicker">SOONGSIL UNIV. · FEB 2026</span>
-          </div>
-          <h3 class="grad-cap-title">${g.title}</h3>
-          <div class="grad-cap-sub">${g.medium}</div>
-          <p class="grad-cap-note">${g.note}</p>
-        </div>
-        <div class="grad-cap-foot">
-          <span class="grad-foot-meta">B.S. AI CONVERGENCE · SALUTATORIAN (#2 / 94)</span>
-          <span class="btn-secondary pasta-hero-cta">Inspect ↗</span>
-        </div>
-      </div>
-    `;
-    card.addEventListener('click', () => openArtModal(idx, GRADUATIONS));
-    gradStrip.appendChild(card);
   });
 
   // =========================================================================
