@@ -672,7 +672,11 @@
     applyTheme(nextDark);
     try { localStorage.setItem('hw_theme', nextDark ? 'dark' : 'light'); } catch (_) {}
   });
-  try { if (localStorage.getItem('hw_theme') === 'dark') applyTheme(true); } catch (_) {}
+  let initialDark = true;
+  try {
+    if (localStorage.getItem('hw_theme') === 'light') initialDark = false;
+  } catch (_) {}
+  applyTheme(initialDark);
 
   const mobileNavBtn = document.getElementById('mobile-nav-btn');
   const mobileDrawer = document.getElementById('mobile-nav');
