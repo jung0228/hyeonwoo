@@ -530,15 +530,19 @@
     return activeArtCat === 'all' ? ordered : ordered.filter((a) => a.cat === activeArtCat);
   }
 
-  function renderGalleryGrid(container, list, numberPrefix, onSelect) {
+  function renderSwatches(palette, limit = 3) {
+    return (palette || []).slice(0, limit)
+      .map((c) => `<span class="swatch-dot" style="background-color:${c};"></span>`)
+      .join('');
+  }
+
+  function renderGalleryGrid(container, list, numberPrefix, onSelect, indexOffset = 0) {
     container.innerHTML = '';
     list.forEach((item, idx) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'museum-card';
-      const swatches = (item.palette || []).slice(0, 3)
-        .map((c) => `<span class="swatch-dot" style="background-color:${c};"></span>`)
-        .join('');
+      const swatches = renderSwatches(item.palette, 3);
 
       card.innerHTML = `
         <div class="museum-frame">
@@ -546,7 +550,7 @@
         </div>
         <div class="museum-meta">
           <div class="museum-top">
-            <span class="museum-num">${numberPrefix} ${String(idx + 1).padStart(2, '0')}</span>
+            <span class="museum-num">${numberPrefix} ${String(idx + 1 + indexOffset).padStart(2, '0')}</span>
             <span class="swatch-row">${swatches}</span>
           </div>
           <h3 class="museum-title">${item.title}</h3>
@@ -646,7 +650,37 @@
     renderAtelier();
   });
 
-  renderGalleryGrid(document.getElementById('pasta-grid'), PASTAS, 'DISH', (_, idx) => openArtModal(idx, PASTAS));
+  const pastaFeatured = document.getElementById('pasta-featured');
+  const signatureDish = PASTAS[0];
+  if (pastaFeatured && signatureDish) {
+    const heroCard = document.createElement('button');
+    heroCard.type = 'button';
+    heroCard.className = 'pasta-hero-card';
+    heroCard.innerHTML = `
+      <div class="pasta-hero-frame">
+        <img src="${signatureDish.src}" alt="${signatureDish.title}" decoding="async" />
+      </div>
+      <div class="pasta-hero-body">
+        <div class="pasta-hero-main">
+          <div class="pasta-hero-top">
+            <span class="pasta-hero-kicker">SIGNATURE · DISH 01</span>
+            <span class="swatch-row">${renderSwatches(signatureDish.palette, 4)}</span>
+          </div>
+          <h3 class="pasta-hero-title">${signatureDish.title}</h3>
+          <div class="pasta-hero-medium">${signatureDish.medium}</div>
+          <p class="pasta-hero-note">${signatureDish.note}</p>
+        </div>
+        <div class="pasta-hero-foot">
+          <span class="pasta-hero-count">1 / ${PASTAS.length} IN KITCHEN LOG</span>
+          <span class="btn-secondary pasta-hero-cta">Inspect ↗</span>
+        </div>
+      </div>
+    `;
+    heroCard.addEventListener('click', () => openArtModal(0, PASTAS));
+    pastaFeatured.innerHTML = '';
+    pastaFeatured.appendChild(heroCard);
+  }
+  renderGalleryGrid(document.getElementById('pasta-grid'), PASTAS.slice(1), 'DISH', (_, idx) => openArtModal(idx + 1, PASTAS), 1);
   document.getElementById('tasting-pasta-btn').addEventListener('click', () => openArtModal(Math.floor(Math.random() * PASTAS.length), PASTAS));
 
   const bjjGrid = document.getElementById('bjj-grid');
