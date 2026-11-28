@@ -505,20 +505,8 @@
   });
 
   // =========================================================================
-  // 5. BEYOND RESEARCH — UNIFIED SHOWCASE TABS (ATELIER, PASTA, SPORTS, GUITAR)
+  // 5. HOBBY SHOWCASES (ATELIER, PASTA, SPORTS, GUITAR)
   // =========================================================================
-  document.querySelectorAll('.beyond-tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.beyondTab;
-      document.querySelectorAll('.beyond-tab-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.beyondTab === target);
-      });
-      document.querySelectorAll('.beyond-pane').forEach((pane) => {
-        pane.classList.toggle('active', pane.id === 'pane-' + target);
-      });
-    });
-  });
-
   let activeArtCat = 'all';
   let artOrder = ARTWORKS.map((_, i) => i);
   let activeSpotIdx = 0;

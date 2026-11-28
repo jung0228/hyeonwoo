@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <link rel="stylesheet" href="assets/home/style.css?v=10" />
+  <link rel="stylesheet" href="assets/home/style.css?v=11" />
 </head>
 <body class="intro-locked">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -714,31 +714,18 @@
     </section>
 
     <!-- =====================================================================
-         6. SECTION 04 — BEYOND RESEARCH (UNIFIED COMPACT ARCHIVE)
+         6. SECTION 04 — ATELIER (THINGS I PAINTED)
          ===================================================================== -->
     <section id="beyond" class="page-section reveal-block">
-      <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-index">04 — Beyond Research</div>
-          <h2 class="section-title">Atelier, Kitchen &amp; Off-Screen</h2>
-          <p class="section-desc">Outside of research, I paint on canvas, cook aglio e olio, snowboard, train Jiu-Jitsu, and play acoustic guitar.</p>
-        </div>
-      </div>
-
-      <div class="beyond-panel">
-        <div class="beyond-tabs">
-          <div class="filter-pills" role="tablist" aria-label="Personal archive tabs">
-            <button type="button" data-beyond-tab="paintings" class="beyond-tab-btn filter-pill active">Paintings · 12</button>
-            <button type="button" data-beyond-tab="pasta" class="beyond-tab-btn filter-pill">Pasta · 6</button>
-            <button type="button" data-beyond-tab="sports" class="beyond-tab-btn filter-pill">Board &amp; BJJ</button>
-            <button type="button" data-beyond-tab="guitar" class="beyond-tab-btn filter-pill">Guitar · 2</button>
+      <div id="atelier" class="container-wide">
+        <div class="section-head">
+          <div>
+            <div class="section-index">04 — Atelier</div>
+            <h2 class="section-title">Things I Painted</h2>
+            <p class="section-desc">Acrylic, palette-knife impasto, and ink studies. Click any piece to inspect brushwork and pigment palette.</p>
           </div>
-        </div>
 
-        <!-- TAB 1: PAINTINGS -->
-        <div id="pane-paintings" class="beyond-pane active">
-          <div class="atelier-toolbar">
+          <div class="atelier-controls">
             <div class="gallery-toolbar">
               <button type="button" data-art-cat="all" class="art-filter-btn filter-pill active">All · 12</button>
               <button type="button" data-art-cat="concept" class="art-filter-btn filter-pill">Figures &amp; Ink · 4</button>
@@ -749,147 +736,180 @@
               <button id="art-view-toggle" type="button" class="icon-pill"><span id="art-view-label">Grid</span></button>
             </div>
           </div>
-
-          <div id="atelier-spotlight" class="atelier-spotlight">
-            <div class="spotlight-card">
-              <button id="spotlight-inspect-btn" type="button" class="spotlight-canvas" aria-label="Inspect painting fullscreen">
-                <img id="spotlight-img" src="" alt="" />
-              </button>
-              <div class="spotlight-body">
-                <div class="spotlight-meta-row">
-                  <span id="spotlight-idx" class="mono" style="font-size:0.68rem; color:var(--muted);">NO. 01 / 12</span>
-                  <button id="spotlight-zoom-btn" type="button" class="icon-pill" style="height:26px; padding:0 0.6rem; font-size:0.65rem;">Inspect ↗</button>
-                </div>
-                <h3 id="spotlight-title" class="spotlight-title"></h3>
-                <p id="spotlight-note" class="spotlight-note"></p>
-                <div class="spotlight-foot">
-                  <div id="spotlight-swatches" class="swatch-row"></div>
-                  <div class="stack-nav-group">
-                    <button id="spotlight-prev-btn" type="button" class="stack-btn" aria-label="Previous painting">←</button>
-                    <button id="spotlight-next-btn" type="button" class="stack-btn" aria-label="Next painting">NEXT →</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div id="atelier-wall" class="atelier-wall" aria-label="Painting index"></div>
-          </div>
-
-          <div id="atelier-grid" class="gallery-grid" style="display:none;"></div>
         </div>
 
-        <!-- TAB 2: PASTA -->
-        <div id="pane-pasta" class="beyond-pane">
-          <div class="atelier-toolbar">
-            <span class="mono" style="font-size:0.72rem; color:var(--muted);">GARLIC · OLIVE OIL · STARCHY PASTA WATER</span>
-            <button id="tasting-pasta-btn" type="button" class="icon-pill">Chef's Pick</button>
+        <div id="atelier-spotlight" class="atelier-spotlight">
+          <div class="spotlight-card">
+            <button id="spotlight-inspect-btn" type="button" class="spotlight-canvas" aria-label="Inspect painting fullscreen">
+              <img id="spotlight-img" src="" alt="" />
+            </button>
+            <div class="spotlight-body">
+              <div class="spotlight-meta-row">
+                <span id="spotlight-idx" class="mono" style="font-size:0.68rem; color:var(--muted);">NO. 01 / 12</span>
+                <button id="spotlight-zoom-btn" type="button" class="icon-pill" style="height:26px; padding:0 0.6rem; font-size:0.65rem;">Inspect ↗</button>
+              </div>
+              <h3 id="spotlight-title" class="spotlight-title"></h3>
+              <p id="spotlight-note" class="spotlight-note"></p>
+              <div class="spotlight-foot">
+                <div id="spotlight-swatches" class="swatch-row"></div>
+                <div class="stack-nav-group">
+                  <button id="spotlight-prev-btn" type="button" class="stack-btn" aria-label="Previous painting">←</button>
+                  <button id="spotlight-next-btn" type="button" class="stack-btn" aria-label="Next painting">NEXT →</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div id="pasta-grid" class="gallery-grid"></div>
+          <div id="atelier-wall" class="atelier-wall" aria-label="Painting index"></div>
         </div>
 
-        <!-- TAB 3: SNOWBOARD & BJJ -->
-        <div id="pane-sports" class="beyond-pane">
-          <div class="split-12">
-            <div class="col-6 feature-panel">
-              <div class="panel-head">
-                <div>
-                  <div class="panel-kicker">Snowboarding</div>
-                  <h3 id="snow-title" class="panel-title">Carving Runs</h3>
-                </div>
-                <div class="mode-group">
-                  <button type="button" data-snow-idx="0" class="snow-btn mode-btn active">Carving</button>
-                  <button type="button" data-snow-idx="1" class="snow-btn mode-btn">Birch Run</button>
-                  <button type="button" data-snow-idx="2" class="snow-btn mode-btn">Deck POV</button>
-                </div>
-              </div>
-              <div class="video-stage">
-                <video id="snow-video" controls playsinline preload="metadata" poster="assets/home/snow-preview.webp">
-                  <source id="snow-source" src="assets/home/snow-carving.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <p id="snow-desc" style="margin:0; font-size:0.78rem; color:var(--muted);">Linking carved turns down early-morning groomers.</p>
-            </div>
+        <div id="atelier-grid" class="gallery-grid" style="display:none;"></div>
+      </div>
+    </section>
 
-            <div class="col-6 feature-panel">
-              <div class="panel-head">
-                <div>
-                  <div class="panel-kicker blue">Brazilian Jiu-Jitsu</div>
-                  <h3 class="panel-title">Time on the Mat</h3>
-                </div>
-                <span class="mono" style="font-size:0.66rem; color:var(--muted);">Gi · Sparring · Drills</span>
-              </div>
-              <div id="bjj-grid" class="bjj-showcase"></div>
-            </div>
+    <!-- =====================================================================
+         7. SECTION 05 — KITCHEN (HOMEMADE PASTA)
+         ===================================================================== -->
+    <section id="pasta" class="page-section reveal-block">
+      <div class="container-wide">
+        <div class="section-head">
+          <div>
+            <div class="section-index">05 — Kitchen</div>
+            <h2 class="section-title">Homemade Pasta</h2>
+            <p class="section-desc">Garlic, extra-virgin olive oil, starchy pasta water, and whatever protein is waiting in the fridge.</p>
+          </div>
+          <button id="tasting-pasta-btn" type="button" class="btn-secondary">
+            <span class="mono" style="font-size:0.74rem;">Chef's Pick ✦</span>
+          </button>
+        </div>
+
+        <div id="pasta-grid" class="gallery-grid pasta-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. SECTION 06 — OFF SCREEN (SNOWBOARDING & JIU-JITSU)
+         ===================================================================== -->
+    <section id="sports" class="page-section reveal-block">
+      <div class="container-wide">
+        <div class="section-head">
+          <div>
+            <div class="section-index">06 — Off Screen</div>
+            <h2 class="section-title">Snowboarding &amp; Jiu-Jitsu</h2>
+            <p class="section-desc">Winter carving lines on groomed runs and grip sequences on the mat.</p>
           </div>
         </div>
 
-        <!-- TAB 4: GUITAR CLIPS -->
-        <div id="pane-guitar" class="beyond-pane">
-          <div class="atelier-toolbar">
-            <span class="mono" style="font-size:0.72rem; color:var(--muted);">ACOUSTIC RECORDINGS</span>
-            <a href="https://drive.google.com/drive/folders/11MIwwnaVmnLgUizuceaQKJAgoWbFHrOw" target="_blank" rel="noopener noreferrer" class="icon-pill">All Clips (Drive) ↗</a>
+        <div class="split-12">
+          <div class="col-6 feature-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-kicker">Snowboarding</div>
+                <h3 id="snow-title" class="panel-title">Carving Runs</h3>
+              </div>
+              <div class="mode-group">
+                <button type="button" data-snow-idx="0" class="snow-btn mode-btn active">Carving</button>
+                <button type="button" data-snow-idx="1" class="snow-btn mode-btn">Birch Run</button>
+                <button type="button" data-snow-idx="2" class="snow-btn mode-btn">Deck POV</button>
+              </div>
+            </div>
+            <div class="video-stage">
+              <video id="snow-video" controls playsinline preload="metadata" poster="assets/home/snow-preview.webp">
+                <source id="snow-source" src="assets/home/snow-carving.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p id="snow-desc" style="margin:0; font-size:0.78rem; color:var(--muted);">Linking carved turns down early-morning groomers.</p>
           </div>
-          <div class="split-12">
-            <div class="col-6 feature-panel">
-              <div class="panel-head">
-                <div>
-                  <div class="panel-kicker">Clip 01 · Aug 2025</div>
-                  <h3 class="panel-title">Practice Take</h3>
-                </div>
-                <a href="https://drive.google.com/file/d/1A7ymJIlprCseY65XeGhIU5oaaql1pHkN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="micro-link">Drive ↗</a>
-              </div>
-              <div class="video-stage is-wide">
-                <video id="guitar-video" controls playsinline preload="metadata" poster="assets/home/guitar-preview.webp">
-                  <source src="assets/home/guitar-practice.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="mono" style="font-size:0.68rem; color:var(--muted); display:flex; justify-content:space-between;">
-                <span>Acoustic Practice</span><span>Aug 2025</span>
-              </div>
-            </div>
 
-            <div class="col-6 feature-panel">
-              <div class="panel-head">
-                <div>
-                  <div class="panel-kicker blue">Clip 02 · Jun 2026</div>
-                  <h3 class="panel-title">J-POP Cover</h3>
-                </div>
-                <a href="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="micro-link">Open in Drive ↗</a>
+          <div class="col-6 feature-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-kicker blue">Brazilian Jiu-Jitsu</div>
+                <h3 class="panel-title">Time on the Mat</h3>
               </div>
-              <div id="guitar-drive-stage" class="video-stage is-wide">
-                <div class="drive-poster">
-                  <div class="drive-poster-badge mono">GOOGLE DRIVE · ACOUSTIC COVER</div>
-                  <svg class="drive-wave" viewBox="0 0 280 42" fill="none" aria-hidden="true">
-                    <line x1="0" y1="21" x2="280" y2="21" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                    <rect x="28" y="14" width="4" height="14" rx="2" fill="#E87B5E" opacity="0.55"/>
-                    <rect x="42" y="9" width="4" height="24" rx="2" fill="#E87B5E" opacity="0.7"/>
-                    <rect x="56" y="4" width="4" height="34" rx="2" fill="#E87B5E" opacity="0.85"/>
-                    <rect x="70" y="11" width="4" height="20" rx="2" fill="#E87B5E" opacity="0.6"/>
-                    <rect x="84" y="6" width="4" height="30" rx="2" fill="#5A9CF8" opacity="0.75"/>
-                    <rect x="98" y="13" width="4" height="16" rx="2" fill="#5A9CF8" opacity="0.55"/>
-                    <rect x="112" y="3" width="4" height="36" rx="2" fill="#E87B5E" opacity="0.9"/>
-                    <rect x="126" y="8" width="4" height="26" rx="2" fill="#E87B5E" opacity="0.7"/>
-                    <rect x="140" y="12" width="4" height="18" rx="2" fill="#5A9CF8" opacity="0.65"/>
-                    <rect x="154" y="5" width="4" height="32" rx="2" fill="#E87B5E" opacity="0.85"/>
-                    <rect x="168" y="10" width="4" height="22" rx="2" fill="#E87B5E" opacity="0.65"/>
-                    <rect x="182" y="15" width="4" height="12" rx="2" fill="#5A9CF8" opacity="0.55"/>
-                    <rect x="196" y="7" width="4" height="28" rx="2" fill="#E87B5E" opacity="0.8"/>
-                    <rect x="210" y="12" width="4" height="18" rx="2" fill="#E87B5E" opacity="0.6"/>
-                    <rect x="224" y="6" width="4" height="30" rx="2" fill="#5A9CF8" opacity="0.75"/>
-                    <rect x="238" y="13" width="4" height="16" rx="2" fill="#E87B5E" opacity="0.5"/>
-                  </svg>
-                  <button type="button" class="drive-play-btn" data-drive-embed="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/preview">
-                    <span>▶</span>
-                    <span>Load Drive Player</span>
-                  </button>
-                </div>
-              </div>
-              <div class="mono" style="font-size:0.68rem; color:var(--muted); display:flex; justify-content:space-between;">
-                <span>Full Cover Recording</span><span>Jun 2026</span>
-              </div>
+              <span class="mono" style="font-size:0.66rem; color:var(--muted);">Gi · Sparring · Drills</span>
             </div>
+            <div id="bjj-grid" class="bjj-showcase"></div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- =====================================================================
+         9. SECTION 07 — GUITAR CLIPS
+         ===================================================================== -->
+    <section id="guitar" class="page-section reveal-block">
+      <div class="container-wide">
+        <div class="section-head">
+          <div>
+            <div class="section-index">07 — Acoustic</div>
+            <h2 class="section-title">Guitar Clips</h2>
+            <p class="section-desc">Practice takes and acoustic arrangements recorded off the desk.</p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/11MIwwnaVmnLgUizuceaQKJAgoWbFHrOw" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span class="mono" style="font-size:0.74rem;">All Clips (Drive) ↗</span>
+          </a>
+        </div>
+
+        <div class="split-12">
+          <div class="col-6 feature-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-kicker">Clip 01 · Aug 2025</div>
+                <h3 class="panel-title">Practice Take</h3>
+              </div>
+              <a href="https://drive.google.com/file/d/1A7ymJIlprCseY65XeGhIU5oaaql1pHkN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="micro-link">Drive ↗</a>
+            </div>
+            <div class="video-stage is-wide">
+              <video id="guitar-video" controls playsinline preload="metadata" poster="assets/home/guitar-preview.webp">
+                <source src="assets/home/guitar-practice.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="mono" style="font-size:0.68rem; color:var(--muted); display:flex; justify-content:space-between;">
+              <span>Acoustic Practice</span><span>Aug 2025</span>
+            </div>
+          </div>
+
+          <div class="col-6 feature-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-kicker blue">Clip 02 · Jun 2026</div>
+                <h3 class="panel-title">J-POP Cover</h3>
+              </div>
+              <a href="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="micro-link">Open in Drive ↗</a>
+            </div>
+            <div id="guitar-drive-stage" class="video-stage is-wide">
+              <div class="drive-poster">
+                <div class="drive-poster-badge mono">GOOGLE DRIVE · ACOUSTIC COVER</div>
+                <svg class="drive-wave" viewBox="0 0 280 42" fill="none" aria-hidden="true">
+                  <line x1="0" y1="21" x2="280" y2="21" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                  <rect x="28" y="14" width="4" height="14" rx="2" fill="#E87B5E" opacity="0.55"/>
+                  <rect x="42" y="9" width="4" height="24" rx="2" fill="#E87B5E" opacity="0.7"/>
+                  <rect x="56" y="4" width="4" height="34" rx="2" fill="#E87B5E" opacity="0.85"/>
+                  <rect x="70" y="11" width="4" height="20" rx="2" fill="#E87B5E" opacity="0.6"/>
+                  <rect x="84" y="6" width="4" height="30" rx="2" fill="#5A9CF8" opacity="0.75"/>
+                  <rect x="98" y="13" width="4" height="16" rx="2" fill="#5A9CF8" opacity="0.55"/>
+                  <rect x="112" y="3" width="4" height="36" rx="2" fill="#E87B5E" opacity="0.9"/>
+                  <rect x="126" y="8" width="4" height="26" rx="2" fill="#E87B5E" opacity="0.7"/>
+                  <rect x="140" y="12" width="4" height="18" rx="2" fill="#5A9CF8" opacity="0.65"/>
+                  <rect x="154" y="5" width="4" height="32" rx="2" fill="#E87B5E" opacity="0.85"/>
+                  <rect x="168" y="10" width="4" height="22" rx="2" fill="#E87B5E" opacity="0.65"/>
+                  <rect x="182" y="15" width="4" height="12" rx="2" fill="#5A9CF8" opacity="0.55"/>
+                  <rect x="196" y="7" width="4" height="28" rx="2" fill="#E87B5E" opacity="0.8"/>
+                  <rect x="210" y="12" width="4" height="18" rx="2" fill="#E87B5E" opacity="0.6"/>
+                  <rect x="224" y="6" width="4" height="30" rx="2" fill="#5A9CF8" opacity="0.75"/>
+                  <rect x="238" y="13" width="4" height="16" rx="2" fill="#E87B5E" opacity="0.5"/>
+                </svg>
+                <button type="button" class="drive-play-btn" data-drive-embed="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/preview">
+                  <span>▶</span>
+                  <span>Load Drive Player</span>
+                </button>
+              </div>
+            </div>
+            <div class="mono" style="font-size:0.68rem; color:var(--muted); display:flex; justify-content:space-between;">
+              <span>Full Cover Recording</span><span>Jun 2026</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -939,6 +959,6 @@
     </div>
   </div>
 
-  <script src="assets/home/main.js?v=8"></script>
+  <script src="assets/home/main.js?v=9"></script>
 </body>
 </html>
