@@ -61,6 +61,7 @@
         <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="btn-outline">DBpia (KSC 2023 Best Paper) ↗</a>
         <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003107209" target="_blank" rel="noopener noreferrer" class="btn-outline">KCI Article ↗</a>
         <a href="https://github.com/jung0228/LLM-prime-evaluation" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Code ↗</a>
+        <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer" class="btn-outline">Dataset Repo ↗</a>
       </div>
     </section>
 
@@ -84,7 +85,22 @@
       </section>
 
       <section class="cs-section">
-        <h2><span class="sec-num">02</span> Core Empirical Findings</h2>
+        <h2><span class="sec-num">02</span> Quantitative Results (KSC 2023 Presentation)</h2>
+        <div class="grid-2">
+          <div class="fig-card" style="margin:0;">
+            <div class="fig-stage" style="background:#ffffff;">
+              <img src="../assets/home/portfolio/ksc-prime-acc.webp" alt="Prime number verification accuracy across 2, 3, and 4 digits" />
+            </div>
+            <div class="fig-cap"><strong>Prime Numbers (Q1–Q4):</strong> High accuracy on 2–3 digits, followed by sharp drop on 4-digit Step-by-Step Composite framing (Q3: 25.40%).</div>
+          </div>
+          <div class="fig-card" style="margin:0;">
+            <div class="fig-stage" style="background:#ffffff;">
+              <img src="../assets/home/portfolio/ksc-composite-acc.webp" alt="Composite number verification accuracy breakdown across digit lengths and factor difficulty" />
+            </div>
+            <div class="fig-cap"><strong>Composite Numbers (Q1–Q4):</strong> Direct prompting collapses on 4-digit hard composites (Q2: 7.63%, Q4: 8.40%) where multi-step division fails.</div>
+          </div>
+        </div>
+
         <div class="callout-box">
           <ul>
             <li><strong>CoT Mathematical Hallucinations:</strong> Models frequently fabricate plausible-sounding divisibility checks (e.g., claiming a composite fails division by a prime factor that actually divides it, or inventing incorrect quotients) before arriving at a guessed conclusion.</li>

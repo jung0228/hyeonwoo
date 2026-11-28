@@ -71,6 +71,28 @@
           Traffic-light boxes occupy a tiny spatial footprint in high-resolution road scenes while requiring exact semantic discrimination across <strong>Vehicle</strong> (<code>Go</code>, <code>GoLeft</code>, <code>NoSign</code>, <code>Stop</code>, <code>StopLeft</code>, <code>StopWarning</code>, <code>Warning</code>), <strong>Pedestrian</strong> (<code>Go</code>, <code>NoSign</code>, <code>Stop</code>), and <strong>Bus</strong> (<code>Go</code>, <code>NoSign</code>, <code>Stop</code>, <code>Warning</code>) states. Severe class imbalance heavily suppresses naive single-stage detectors on rare composite states.
         </p>
 
+        <div class="grid-2">
+          <div class="fig-card" style="margin:0;">
+            <div class="fig-stage" style="background:#ffffff;">
+              <img src="../assets/home/portfolio/msit-distribution.webp" alt="14-class object distribution across training frames" />
+            </div>
+            <div class="fig-cap"><strong>Class Imbalance:</strong> Extreme skew from <code>veh_stop</code> (32,546) down to rare <code>bus_noSign</code> (20) and <code>bus_warning</code> (24).</div>
+          </div>
+          <div class="fig-card" style="margin:0;">
+            <div class="fig-stage" style="background:#ffffff;">
+              <img src="../assets/home/portfolio/msit-ensemble.webp" alt="Co-DINO and Cascade-RCNN Classwise ensemble architecture" />
+            </div>
+            <div class="fig-cap"><strong>Classwise Pipeline:</strong> Fusing 4 Co-DINO + 2 Cascade-RCNN Swin-L models yields <strong>0.7549 Val / 0.7362 Test mAP50</strong>.</div>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage" style="background:#171614;">
+            <img src="../assets/home/portfolio/msit-detection-full.webp" alt="Qualitative traffic light detection results comparing confidence >= 0.5 vs < 0.5 across 14 classes" />
+          </div>
+          <div class="fig-cap"><strong>Qualitative Inference Check:</strong> High-confidence predictions (<code>Score &gt;= 0.5</code>, left) cleanly isolate overhead vehicle and roadside pedestrian signals vs. filtered low-confidence proposals (right).</div>
+        </div>
+
         <h3>Single-Model Benchmark &amp; Oversampling Impact</h3>
         <div class="table-wrap">
           <table>

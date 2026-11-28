@@ -73,47 +73,10 @@
         </p>
 
         <div class="fig-card">
-          <div class="fig-stage">
-            <svg viewBox="0 0 760 205" width="760" xmlns="http://www.w3.org/2000/svg" style="font-family:'Inter',sans-serif;">
-              <rect width="760" height="205" rx="8" fill="#171614"/>
-              <text x="24" y="28" fill="#928b7e" font-size="10" font-family="monospace">WEATHER-RESILIENT CCTV DETECTION PIPELINE (GYEONGGI AICT · GRAND AWARD)</text>
-
-              <rect x="24" y="48" width="160" height="84" rx="8" fill="#252320" stroke="#47433d"/>
-              <text x="104" y="72" text-anchor="middle" fill="#f3efe6" font-size="11.5" font-weight="700">1. Label Audit &amp; Split</text>
-              <text x="104" y="92" text-anchor="middle" fill="#cbc4b6" font-size="9.5">5-Fold MultilabelStratified</text>
-              <text x="104" y="108" text-anchor="middle" fill="#e56b50" font-size="9">truck ↔ special_vehicles</text>
-              <text x="104" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">Train/Val ID Cleaning</text>
-
-              <path d="M184 90 L214 90" stroke="#e56b50" stroke-width="1.6"/>
-
-              <rect x="216" y="48" width="168" height="84" rx="8" fill="#252320" stroke="#7aa2d6"/>
-              <text x="300" y="72" text-anchor="middle" fill="#7aa2d6" font-size="11.5" font-weight="700">2. Adverse Weather Aug</text>
-              <text x="300" y="92" text-anchor="middle" fill="#f3efe6" font-size="9.5">Albumentations Pipeline</text>
-              <text x="300" y="108" text-anchor="middle" fill="#7aa2d6" font-size="9">Rain · Snow · Fog · Shadow</text>
-              <text x="300" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">Online p=0.3 + Rain Stress Test</text>
-
-              <path d="M384 90 L414 90" stroke="#7aa2d6" stroke-width="1.6"/>
-
-              <rect x="416" y="48" width="154" height="84" rx="8" fill="#252320" stroke="#47433d"/>
-              <text x="493" y="72" text-anchor="middle" fill="#f3efe6" font-size="11.5" font-weight="700">3. Detector Suite</text>
-              <text x="493" y="92" text-anchor="middle" fill="#cbc4b6" font-size="9.5">YOLO11 / YOLOv5</text>
-              <text x="493" y="108" text-anchor="middle" fill="#cbc4b6" font-size="9.5">&amp; RT-DETR Benchmark</text>
-              <text x="493" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">8-Class Road Taxonomy</text>
-
-              <path d="M570 90 L600 90" stroke="#34d399" stroke-width="1.6"/>
-
-              <rect x="602" y="48" width="134" height="84" rx="8" fill="#252320" stroke="#34d399"/>
-              <text x="669" y="72" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">4. Real-Time Infer</text>
-              <text x="669" y="92" text-anchor="middle" fill="#f3efe6" font-size="9.5">CUDA FP16 (.half())</text>
-              <text x="669" y="108" text-anchor="middle" fill="#34d399" font-size="9">Quantized YOLO11s</text>
-              <text x="669" y="122" text-anchor="middle" fill="#928b7e" font-size="8.5">COCO Submission JSON</text>
-
-              <rect x="24" y="150" width="712" height="36" rx="6" fill="#201e1b" stroke="#33302b"/>
-              <text x="38" y="172" fill="#e56b50" font-size="9.5" font-weight="700" font-family="monospace">OUTCOME:</text>
-              <text x="104" y="172" fill="#f3efe6" font-size="9.5">1st Place / Governor of Gyeonggi Grand Award — Robust real-time detection verified under synthetic &amp; real bad-weather shifts</text>
-            </svg>
+          <div class="fig-stage" style="background:#171614;">
+            <img src="../assets/home/portfolio/gyeonggi-cctv.gif" alt="Real-time CCTV object detection and special_vehicles vs. truck label auditing" style="max-height:420px; width:auto;" />
           </div>
-          <div class="fig-cap"><strong>Figure 1 — Pipeline Overview.</strong> Combines label-confusion cleansing, stratified K-Fold splits, Albumentations adverse-weather synthesis, and half-precision YOLO11 inference.</div>
+          <div class="fig-cap"><strong>Figure 1 — Real-Time CCTV Detection &amp; Label Auditing.</strong> Resolving annotation overlap between <code>special_vehicles</code> and <code>truck</code> while detecting <code>car</code>, <code>human</code>, and road <code>sign</code> instances in adverse weather.</div>
         </div>
       </section>
 
