@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCVP Case Study — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <a href="../blog/posts/tcvp.html" class="icon-pill">Korean Research Post ↗</a>
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker">PREPRINT 2026 · FIRST AUTHOR · UNDER REVIEW (EMNLP)</div>
+      <h1 class="cs-title">TCVP: Timestamped Comment-Guided Video Moment Retrieval Pipeline</h1>
+      <p class="cs-dek">
+        Existing Video Moment Retrieval (VMR) datasets suffer from two structural gaps: moments sampled without user intent and queries phrased like verbose captions. TCVP turns top-liked YouTube timestamped comments into an intent-aligned, modality-gated VMR benchmark and training pipeline.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">95%</div>
+          <div class="metric-lbl">Moment Human Pref.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">70%</div>
+          <div class="metric-lbl">Query Quality Pref.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">45.9%</div>
+          <div class="metric-lbl">Audio-Grounded Comments</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">97%</div>
+          <div class="metric-lbl">±9s Window Coverage</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>Lab:</strong> KAIST DAVIAN Lab (Prof. Jaegul Choo)</span>
+        <span><strong>Authors:</strong> Hyeonwoo Jung*, Junha Song, Seungbin Yang, SunYoung Park, Jong-Hyeon Lee, Jaegul Choo</span>
+        <span><strong>Stack:</strong> Qwen2.5-Omni, Qwen-3 Embedding, GPT-4.1, Gemini 2.5 Flash, LanguageBind</span>
+      </div>
+
+      <div class="cs-links">
+        <a href="https://jung0228.github.io/TCVP/" target="_blank" rel="noopener noreferrer" class="btn-solid">Project Page ↗</a>
+        <a href="../blog/posts/tcvp.html" class="btn-outline">Full Paper Review (KR) ↗</a>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> Problem Diagnosis</h2>
+        <p>
+          Conventional VMR benchmarks rely either on expensive manual annotation (e.g., QVHighlights, where annotators skim short clips) or automatic segment captioning (e.g., LongVALE, Watch&amp;Listen). Neither reflects what viewers actually search for inside long videos:
+        </p>
+        <ul>
+          <li><strong>Uninformative Moment Selection:</strong> Uniform or random slicing over-samples filler scenes that no viewer would seek out.</li>
+          <li><strong>Caption-Like Queries:</strong> LLM-generated descriptions read like encyclopedic captions rather than authentic search queries.</li>
+          <li><strong>Visual-Only Bias:</strong> Nearly half of natural viewer reactions target spoken dialogue, music cues, or sound events rather than purely visual frames.</li>
+        </ul>
+
+        <div class="fig-card">
+          <div class="fig-stage">
+            <img src="../blog/posts/img/tcvp/fig1_pipeline.jpg" alt="Comparison between conventional VMR pipelines and TCVP" />
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 1 — Pipeline Comparison.</strong> Conventional pipelines sample arbitrary intervals and rewrite captions; TCVP anchors both moment selection and search intent directly to viewer-verified timestamped comments.
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> Four-Stage TCVP Pipeline</h2>
+        <div class="fig-card">
+          <div class="fig-stage">
+            <img src="../blog/posts/img/tcvp/fig2_overview.jpg" alt="TCVP 4-stage pipeline architecture" />
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 2 — System Overview.</strong> (1) High-engagement comment extraction → (2) Symmetric ±9s modality-specific captioning → (3) Embedding-based filtering &amp; modality gating → (4) Modality-conditioned query generation.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>1. Engagement-Weighted Extraction</h4>
+            <p>Collected videos from YouTube channels with ≥1M subscribers and deduplicated timestamped comments by retaining the highest-liked comment per timestamp (top 20 per video).</p>
+          </div>
+          <div class="card-panel">
+            <h4>2. Symmetric ±9s Modality Captioning</h4>
+            <p>A 100-sample window study showed symmetric <code>[-9s, +9s]</code> achieves <strong>97%</strong> moment coverage vs. 92% for asymmetric 12s windows. Qwen2.5-Omni generates concise (&le;20 words) visual and audio captions separately.</p>
+          </div>
+          <div class="card-panel">
+            <h4>3. Filtering &amp; Modality Gating</h4>
+            <p>Using Qwen-3 embeddings, comments with max cosine similarity <code>max(s_v, s_a) &lt; 0.3</code> (e.g., <em>"lol"</em>) are pruned (14.3%), while valid comments route to visual (<strong>39.8%</strong>) or audio (<strong>45.9%</strong>) streams.</p>
+          </div>
+          <div class="card-panel">
+            <h4>4. Modality-Grounded Query Synthesis</h4>
+            <p>GPT-4.1 synthesizes search-oriented queries conditioned strictly on the matched modality caption plus original comment keywords, preventing visual/audio hallucination mismatch.</p>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage">
+            <img src="../blog/posts/img/tcvp/fig4_modality_stat.jpg" alt="Modality distribution across comments" />
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 3 — Modality Split.</strong> Audio-grounded moments (45.9%) slightly outnumber purely visual moments (39.8%), proving why vision-only benchmarks miss nearly half of real user search intent.
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">03</span> Human Evaluation &amp; Benchmark Findings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation Axis</th>
+                <th>Comparison Baseline</th>
+                <th>TCVP Preference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Moment Selection (40 clips, 3 annotators)</td>
+                <td>Random Segment Selection (5%)</td>
+                <td><strong>95%</strong> (Majority Vote)</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Query Search Quality (4-way Blind Test)</td>
+                <td>Watch&amp;Listen (0%) · LongVALE (5%) · w/o Comments (25%)</td>
+                <td><strong>70%</strong> (Ours w/ Comments)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="fig-card" style="margin:0;">
+            <div class="fig-stage">
+              <img src="../blog/posts/img/tcvp/fig3_moment_qual.jpg" alt="Qualitative comparison of moment selection" />
+            </div>
+            <div class="fig-cap"><strong>Moment Quality:</strong> Comment-guided selection captures climax events rather than static transitions.</div>
+          </div>
+          <div class="fig-card" style="margin:0;">
+            <div class="fig-stage">
+              <img src="../blog/posts/img/tcvp/fig6_query_qual.jpg" alt="Qualitative comparison of generated queries" />
+            </div>
+            <div class="fig-cap"><strong>Query Naturalness:</strong> Preserves viewer curiosity (e.g., <em>why</em> an action happens) rather than flat visual narration.</div>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <strong>Key Model Evaluation Takeaways:</strong>
+          <ul>
+            <li><strong>ASR Subtitles Dominate Raw Audio:</strong> On Gemini 2.5 Flash, adding speech transcripts boosts Audio Recall@1 by <strong>+22.0</strong> over vision-only (4.0), outperforming raw audio waveform inputs.</li>
+            <li><strong>Embedding Retrieval vs. MLLM Timestamping:</strong> Segment-caption retrieval with LanguageBind reaches Visual R@1 30.5 / R@10 62.7 (Audio R@10 37.0), beating zero-shot single-timestamp MLLM prediction on long videos.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="../index.html#portfolio" class="pager-link">
+        <span class="pager-dir">← Back</span>
+        <span class="pager-name">All Selected Works</span>
+      </a>
+      <a href="video-retrieval.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">Distributed Video-to-Text Retrieval</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>

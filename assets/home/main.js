@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hyeonwoo Jung — Personal Monograph & Interactive Gallery Script
+   Hyeonwoo Jung — AI Researcher Portfolio & Creative Archive Script
    ========================================================================== */
 
 (function () {
@@ -8,8 +8,43 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // =========================================================================
-  // 1. CURATED DATA (Media paths point to optimized assets/home/)
+  // 1. RESEARCH, PORTFOLIO, HONORS & PERSONAL ARCHIVE DATA
   // =========================================================================
+  const GRADUATIONS = [
+    {
+      id: 'grad-solo',
+      src: 'assets/home/grad-solo.jpg',
+      title: 'Graduation Day',
+      medium: 'Soongsil Univ. · Feb 2026',
+      note: 'BS in AI Convergence, graduating #2 out of 94 (GPA 4.32 / 4.5).',
+      palette: ['#1e3a8a', '#16a34a', '#f472b6', '#f8fafc']
+    },
+    {
+      id: 'grad-friends',
+      src: 'assets/home/grad-friends.webp',
+      title: 'With Friends',
+      medium: 'Graduation Ceremony',
+      note: 'At the ceremony photo wall with friends from AI Convergence.',
+      palette: ['#312e81', '#60a5fa', '#f472b6', '#1e293b']
+    },
+    {
+      id: 'grad-p1',
+      src: 'assets/home/grad-polaroid-1.webp',
+      title: 'Polaroid #1',
+      medium: 'Instax print',
+      note: 'Film keepsake captured right after the ceremony.',
+      palette: ['#312e81', '#93c5fd', '#f8fafc', '#1e293b']
+    },
+    {
+      id: 'grad-p2',
+      src: 'assets/home/grad-polaroid-2.webp',
+      title: 'With Family',
+      medium: 'Instax print',
+      note: 'Celebrating the milestone with my parents.',
+      palette: ['#475569', '#f472b6', '#e2e8f0', '#1e293b']
+    }
+  ];
+
   const ARTWORKS = [
     {
       id: 'sisyphus',
@@ -121,42 +156,6 @@
     }
   ];
 
-  const GRADUATIONS = [
-    {
-      id: 'grad-solo',
-      src: 'assets/home/grad-solo.jpg',
-      title: 'Graduation Day',
-      medium: 'Soongsil Univ. · Feb 2026',
-      note: 'BS in AI Convergence, graduating #2 out of 94 (GPA 4.32 / 4.5).',
-      palette: ['#1e3a8a', '#16a34a', '#f472b6', '#f8fafc']
-    },
-    {
-      id: 'grad-friends',
-      src: 'assets/home/grad-friends.webp',
-      title: 'With Friends',
-      medium: 'Graduation Ceremony',
-      note: 'At the ceremony photo wall with friends from AI Convergence.',
-      palette: ['#312e81', '#60a5fa', '#f472b6', '#1e293b'],
-      wide: true
-    },
-    {
-      id: 'grad-p1',
-      src: 'assets/home/grad-polaroid-1.webp',
-      title: 'Polaroid #1',
-      medium: 'Instax print',
-      note: 'Film keepsake captured right after the ceremony.',
-      palette: ['#312e81', '#93c5fd', '#f8fafc', '#1e293b']
-    },
-    {
-      id: 'grad-p2',
-      src: 'assets/home/grad-polaroid-2.webp',
-      title: 'With Family',
-      medium: 'Instax print',
-      note: 'Celebrating the milestone with my parents.',
-      palette: ['#475569', '#f472b6', '#e2e8f0', '#1e293b']
-    }
-  ];
-
   const PASTAS = [
     {
       id: 'pasta-garlic-egg',
@@ -237,118 +236,49 @@
   ];
 
   const SNOW_VIDEOS = [
-    {
-      title: 'Carving Runs',
-      src: 'assets/home/snow-carving.mp4',
-      poster: 'assets/home/snow-preview.webp',
-      desc: 'Linking carved turns down early-morning groomers.'
-    },
-    {
-      title: 'Birch Tree Run',
-      src: 'assets/home/snow-tree-run.mp4',
-      poster: '',
-      desc: 'Cruising quietly through snowy birch trees.'
-    },
-    {
-      title: 'Deck POV',
-      src: 'assets/home/snow-deck-pov.mp4',
-      poster: '',
-      desc: 'First-person board perspective on fresh winter snow.'
-    }
+    { title: 'Carving Runs', src: 'assets/home/snow-carving.mp4', poster: 'assets/home/snow-preview.webp', desc: 'Linking carved turns down early-morning groomers.' },
+    { title: 'Birch Tree Run', src: 'assets/home/snow-tree-run.mp4', poster: '', desc: 'Cruising quietly through snowy birch trees.' },
+    { title: 'Deck POV', src: 'assets/home/snow-deck-pov.mp4', poster: '', desc: 'First-person board perspective on fresh winter snow.' }
   ];
 
-  const CAREER_DATA = {
-    pubs: [
-      {
-        badge: 'Preprint 2026 · 1st Author · Under Review (EMNLP)',
-        title: 'TCVP: A Practical Pipeline for Video Moment Retrieval Datasets Leveraging Timestamped YouTube Comments',
-        detail: 'Hyeonwoo Jung, Junha Song, Seungbin Yang, SunYoung Park, Jong-Hyeon Lee, Jaegul Choo (KAIST DAVIAN Lab). Achieved 92% human evaluation preference.',
-        linkText: 'Read Research Note',
-        linkHref: 'blog/posts/tcvp.html'
-      },
-      {
-        badge: 'Journal of KIISE 2024 · 1st Author',
-        title: 'In-Depth Evaluations of the Primality Testing Capabilities of Large Language Models: with a Focus on ChatGPT and PaLM 2',
-        detail: 'Hyeonwoo Jung, Kunwoo Park. Analyzed Chain-of-Thought mathematical hallucinations and digit-length failure modes.',
-        linkText: 'View KCI Article',
-        linkHref: 'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003107209',
-        external: true
-      },
-      {
-        badge: 'KSC 2023 · Best Paper & Oral',
-        title: 'In-Depth Evaluations of the Primality Testing Capabilities of Large Language Models',
-        detail: 'Awarded Outstanding Paper in Language Engineering at the Korea Software Congress.',
-        linkText: 'View DBpia Paper',
-        linkHref: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105',
-        external: true
-      },
-      {
-        badge: 'KCC 2023',
-        title: 'A Multilingual CLIP-based Contrastive Learning Framework for Understanding News Image Representativeness',
-        detail: 'Yejun Yoon, Hyeonwoo Jung, Seunghyun Yoon, Kunwoo Park. Cross-lingual Korean–English image representativeness.',
-        linkText: 'View DBpia Paper',
-        linkHref: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11488140',
-        external: true
-      }
-    ],
-    awards: [
-      {
-        badge: '2024 · Grand Prize (Governor of Gyeonggi)',
-        title: 'Autonomous Driving Data Utilization Competition',
-        detail: 'Built a real-time YOLO CCTV object detection pipeline under the Advanced Institute of Convergence Technology.'
-      },
-      {
-        badge: '2024 · Excellence Award (Kakao Mobility CEO)',
-        title: 'Autonomous Driving AI Challenge (Ministry of Science & ICT)',
-        detail: 'Traffic light detection system engineered with MMDetection Co-DINO.'
-      },
-      {
-        badge: '2023 · Outstanding Paper Award',
-        title: 'Korea Software Congress (KSC) — Language Engineering',
-        detail: 'Recognized by KIISE for primality testing evaluation of large language models.'
-      },
-      {
-        badge: '2022 · Excellence Award',
-        title: 'Soongsil University AI Convergence Code Challenge',
-        detail: 'Awarded for algorithmic problem-solving speed and precision.'
-      },
-      {
-        badge: '2026 · Academic Honors (#2 / 94)',
-        title: 'Soongsil University Graduation Distinction',
-        detail: 'Graduated 2nd of 94 in AI Convergence with a 4.32 / 4.5 cumulative GPA.'
-      }
-    ],
-    projects: [
-      {
-        badge: 'Video Retrieval · BoostCamp Final',
-        title: 'Video-to-Text / Text-to-Video Search System',
-        detail: 'End-to-end video captioning and retrieval pipeline; reduced inference latency by 82.27% via parallelization and adaptive sampling.'
-      },
-      {
-        badge: 'Segmentation · Dice 0.9733',
-        title: 'Hand Bone Segmentation (UNet++)',
-        detail: 'Audited mislabeled validation masks and tuned a hybrid BCE + IoU loss to reach 0.9733 Dice.'
-      },
-      {
-        badge: 'Object Detection · mAP50 0.7422',
-        title: 'Recyclable Trash Detection (Co-DINO + NMW)',
-        detail: 'Fine-tuned MMDetection Co-DINO paired with Non-Maximum Weighted box ensembling.'
-      },
-      {
-        badge: 'Classification · 91.8% Acc',
-        title: 'Sketch Image Classification (ConvNeXt)',
-        detail: 'Accelerated training 5x via AMP and gradient accumulation; diffusion augmentation raised accuracy from 89.2% to 91.8%.'
-      }
-    ]
+  const CERTIFICATES = {
+    gyeonggi: {
+      src: 'assets/home/awards/award-gyeonggi-grand.webp',
+      title: 'Grand Award — Autonomous Driving Data Competition',
+      medium: 'Governor of Gyeonggi / AICT · 2024',
+      note: 'Real-time YOLO CCTV object detection pipeline for autonomous driving road infrastructure.',
+      palette: ['#1e3a8a', '#d97706', '#f8fafc']
+    },
+    msit: {
+      src: 'assets/home/awards/award-msit-excellence.webp',
+      title: 'Excellence Award (Kakao Mobility CEO) — Autonomous Driving AI Challenge',
+      medium: 'Ministry of Science and ICT · 2024',
+      note: 'Vehicle traffic-light detection engineered with MMDetection Co-DINO.',
+      palette: ['#0f172a', '#eab308', '#f8fafc']
+    },
+    ksc: {
+      src: 'assets/home/awards/award-ksc-bestpaper.webp',
+      title: 'Outstanding Paper Award in Language Engineering',
+      medium: 'KIISE · Korea Software Congress 2023',
+      note: 'Recognized for evaluating mathematical primality reasoning & CoT hallucinations in LLMs.',
+      palette: ['#1e3a8a', '#dc2626', '#f8fafc']
+    },
+    ssu: {
+      src: 'assets/home/awards/award-ssu-code.webp',
+      title: 'Excellence Award — Soongsil AI Convergence Code Challenge',
+      medium: 'Soongsil University · 2022',
+      note: 'Algorithmic programming competition distinction.',
+      palette: ['#1e293b', '#3b82f6', '#f8fafc']
+    }
   };
 
   // =========================================================================
-  // 2. STUDIO LIGHT-UP INTRO (Seamless Entrance + Replay)
+  // 2. STUDIO LIGHT-UP INTRO
   // =========================================================================
   const studioIntro = document.getElementById('studio-intro');
   const pendantWrap = document.getElementById('pendant-wrap');
   const introHint = document.getElementById('intro-footer-hint');
-  let introState = 'idle'; // 'idle' | 'playing' | 'waiting' | 'done'
+  let introState = 'idle';
   let introTimers = [];
 
   function clearIntroTimers() {
@@ -369,7 +299,7 @@
     if (fast) {
       studioIntro.classList.add('is-leaving');
       revealHeroStage();
-      setTimeout(() => studioIntro.classList.add('is-hidden'), 480);
+      setTimeout(() => studioIntro.classList.add('is-hidden'), 450);
       return;
     }
 
@@ -377,10 +307,10 @@
     introTimers.push(setTimeout(() => {
       studioIntro.classList.add('is-leaving');
       revealHeroStage();
-    }, 340));
+    }, 300));
     introTimers.push(setTimeout(() => {
       studioIntro.classList.add('is-hidden');
-    }, 1050));
+    }, 950));
   }
 
   function playStudioEntrance(interactiveMode) {
@@ -402,76 +332,47 @@
     }
 
     introState = 'playing';
-    introHint.textContent = 'ILLUMINATING STUDIO · CLICK ANYWHERE TO ENTER';
+    introHint.textContent = 'ILLUMINATING WORKSPACE · CLICK ANYWHERE TO ENTER';
 
-    // 1. Thermal filament warm-up & volumetric light cone
-    introTimers.push(setTimeout(() => {
-      studioIntro.classList.add('is-lit');
-    }, 180));
-
-    // 2. Soft daylight wash & seamless transition into Hero
-    introTimers.push(setTimeout(() => {
-      finishIntro(false);
-    }, 1780));
+    introTimers.push(setTimeout(() => studioIntro.classList.add('is-lit'), 150));
+    introTimers.push(setTimeout(() => finishIntro(false), 1600));
   }
 
-  // Subtle parallax sway on the pendant lamp when cursor moves
   studioIntro.addEventListener('pointermove', (e) => {
     if (introState === 'done' || !pendantWrap) return;
     const nx = (e.clientX / window.innerWidth - 0.5) * 2;
     pendantWrap.style.transform = `rotate(${(nx * -3.5).toFixed(2)}deg)`;
   });
 
-  function igniteManually() {
-    if (introState === 'waiting') {
-      introState = 'playing';
-      introHint.textContent = 'ILLUMINATING STUDIO';
-      playStudioChime();
-      studioIntro.classList.add('is-lit');
-      introTimers.push(setTimeout(() => finishIntro(false), 1250));
-    } else if (introState === 'playing') {
-      finishIntro(true);
-    }
-  }
-
   studioIntro.addEventListener('click', (e) => {
     if (e.target.closest('#intro-skip-btn')) {
       finishIntro(true);
       return;
     }
-    igniteManually();
+    if (introState === 'waiting') {
+      introState = 'playing';
+      introHint.textContent = 'ILLUMINATING WORKSPACE';
+      studioIntro.classList.add('is-lit');
+      introTimers.push(setTimeout(() => finishIntro(false), 1150));
+    } else if (introState === 'playing') {
+      finishIntro(true);
+    }
   });
 
   document.getElementById('intro-skip-btn').addEventListener('click', () => finishIntro(true));
   document.getElementById('replay-intro-btn').addEventListener('click', () => playStudioEntrance(true));
 
-  function playStudioChime() {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      const now = ctx.currentTime;
-      [523.25, 659.25].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + i * 0.055);
-        gain.gain.setValueAtTime(0.0001, now + i * 0.055);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.055 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.55);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + i * 0.055);
-        osc.stop(now + i * 0.055 + 0.6);
-      });
-    } catch (_) {}
-  }
+  // =========================================================================
+  // 3. HERO RESEARCHER CARD STACK
+  // =========================================================================
+  const STACK_ITEMS = [
+    { src: 'assets/home/grad-solo.jpg', title: 'Graduation · #2 / 94', meta: 'Soongsil Univ. 2026', contain: false, href: '#experience' },
+    { src: 'blog/posts/img/tcvp/fig2_overview.jpg', title: 'TCVP Architecture', meta: 'KAIST DAVIAN Lab', contain: true, href: 'work/tcvp.html' },
+    { src: 'blog/posts/img/tcvp/fig4_modality_stat.jpg', title: '45.9% Audio Findings', meta: 'EMNLP Under Review', contain: true, href: 'work/tcvp.html' },
+    { src: 'assets/home/art-sisyphus.jpg', title: 'Off Clock · Sisyphus', meta: 'Acrylic on canvas', contain: false, href: '#beyond' }
+  ];
 
-  // =========================================================================
-  // 3. HERO INTERACTIVE STACK (Click, Drag-Swipe, Prev/Next, Dots)
-  // =========================================================================
-  const STACK_ITEMS = [GRADUATIONS[0], ...ARTWORKS.slice(0, 4)];
-  let stackOrder = [0, 1, 2, 3, 4];
+  let stackOrder = [0, 1, 2, 3];
   const stackStage = document.getElementById('hero-stack');
   const stackDotsEl = document.getElementById('stack-dots');
   const stackCards = [];
@@ -480,20 +381,16 @@
     const card = document.createElement('div');
     card.className = 'stack-card';
     card.innerHTML = `
-      <div class="stack-card-media">
+      <div class="stack-card-media ${item.contain ? 'is-contain' : ''}">
         <img src="${item.src}" alt="${item.title}" />
       </div>
       <div class="stack-card-foot">
         <span class="stack-card-title">${item.title}</span>
-        <span class="stack-card-meta">${item.medium}</span>
+        <span class="stack-card-meta">${item.meta}</span>
       </div>
     `;
 
-    // Drag/swipe & tap support
-    let startX = 0;
-    let deltaX = 0;
-    let dragging = false;
-
+    let startX = 0, deltaX = 0, dragging = false;
     card.addEventListener('pointerdown', (e) => {
       if (stackOrder[0] !== idx) return;
       dragging = true;
@@ -502,26 +399,19 @@
       card.style.transition = 'none';
       card.setPointerCapture(e.pointerId);
     });
-
     card.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       deltaX = e.clientX - startX;
       card.style.transform = `translate(${deltaX}px, ${Math.abs(deltaX) * -0.06}px) rotate(${(deltaX * 0.045).toFixed(2)}deg)`;
     });
-
     card.addEventListener('pointerup', () => {
       if (!dragging) return;
       dragging = false;
       card.style.transition = '';
-      if (Math.abs(deltaX) > 48) {
-        stepStack(deltaX < 0 ? 1 : -1);
-      } else if (Math.abs(deltaX) < 6) {
-        stepStack(1);
-      } else {
-        layoutStack();
-      }
+      if (Math.abs(deltaX) > 48) stepStack(deltaX < 0 ? 1 : -1);
+      else if (Math.abs(deltaX) < 6) stepStack(1);
+      else layoutStack();
     });
-
     card.addEventListener('pointercancel', () => {
       if (!dragging) return;
       dragging = false;
@@ -535,8 +425,11 @@
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'stack-dot';
-    dot.setAttribute('aria-label', `Show card ${idx + 1}`);
-    dot.addEventListener('click', () => jumpStackTo(idx));
+    dot.setAttribute('aria-label', `Show slide ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      while (stackOrder[0] !== idx) stackOrder.push(stackOrder.shift());
+      layoutStack();
+    });
     stackDotsEl.appendChild(dot);
   });
 
@@ -548,32 +441,20 @@
       const tx = pos * 8;
       const ty = pos * 6;
       const sc = 1 - pos * 0.045;
-      const op = pos > 3 ? 0 : 1 - pos * 0.14;
+      const op = pos > 3 ? 0 : 1 - pos * 0.15;
       card.style.transform = `translate(${tx}px, ${ty}px) scale(${sc}) rotate(${rot}deg)`;
       card.style.opacity = String(op);
       card.style.pointerEvents = pos === 0 ? 'auto' : 'none';
     });
 
     const activeIdx = stackOrder[0];
-    const dots = stackDotsEl.querySelectorAll('.stack-dot');
-    dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
-    document.getElementById('stack-counter').textContent =
-      `${String(activeIdx + 1).padStart(2, '0')} / 05`;
+    stackDotsEl.querySelectorAll('.stack-dot').forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    document.getElementById('stack-counter').textContent = `${String(activeIdx + 1).padStart(2, '0')} / 04`;
   }
 
   function stepStack(dir) {
-    if (dir > 0) {
-      stackOrder.push(stackOrder.shift());
-    } else {
-      stackOrder.unshift(stackOrder.pop());
-    }
-    layoutStack();
-  }
-
-  function jumpStackTo(targetIdx) {
-    while (stackOrder[0] !== targetIdx) {
-      stackOrder.push(stackOrder.shift());
-    }
+    if (dir > 0) stackOrder.push(stackOrder.shift());
+    else stackOrder.unshift(stackOrder.pop());
     layoutStack();
   }
 
@@ -581,44 +462,35 @@
   document.getElementById('stack-next-btn').addEventListener('click', () => stepStack(1));
 
   // =========================================================================
-  // 4. CAREER TABS & GRADUATION STRIP
+  // 4. PORTFOLIO FILTER & CERTIFICATES + GRADUATION STRIP
   // =========================================================================
-  const careerBody = document.getElementById('career-tab-body');
-
-  function renderCareerTab(tabKey) {
-    document.querySelectorAll('.career-tab').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.careerTab === tabKey);
+  document.querySelectorAll('.portfolio-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.portCat;
+      document.querySelectorAll('.portfolio-filter-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.portCat === cat);
+      });
+      document.querySelectorAll('.case-card').forEach((card) => {
+        const show = cat === 'all' || card.dataset.portCat === cat;
+        card.style.display = show ? 'flex' : 'none';
+      });
     });
-    careerBody.innerHTML = '';
+  });
 
-    (CAREER_DATA[tabKey] || []).forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'career-entry';
-      const linkHtml = item.linkHref
-        ? `<a class="career-link" href="${item.linkHref}" ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-             <span>${item.linkText}</span><span>↗</span>
-           </a>`
-        : '';
-
-      card.innerHTML = `
-        <div class="career-badge">${item.badge}</div>
-        <div class="career-title">${item.title}</div>
-        <p class="career-detail">${item.detail}</p>
-        ${linkHtml}
-      `;
-      careerBody.appendChild(card);
+  document.querySelectorAll('[data-cert]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const certList = Object.values(CERTIFICATES);
+      const key = btn.dataset.cert;
+      const idx = Object.keys(CERTIFICATES).indexOf(key);
+      if (idx >= 0) openArtModal(idx, certList);
     });
-  }
-
-  document.querySelectorAll('.career-tab').forEach((btn) => {
-    btn.addEventListener('click', () => renderCareerTab(btn.dataset.careerTab));
   });
 
   const gradStrip = document.getElementById('grad-strip');
   GRADUATIONS.forEach((g, idx) => {
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'grad-card' + (g.wide ? ' is-wide' : '');
+    card.className = 'grad-card';
     card.innerHTML = `
       <div class="grad-thumb">
         <img src="${g.src}" alt="${g.title}" loading="lazy" decoding="async" />
@@ -633,12 +505,24 @@
   });
 
   // =========================================================================
-  // 5. MUSEUM GALLERIES (PAINTINGS SPOTLIGHT + WALL/GRID, PASTA, BJJ) & LIGHTBOX
+  // 5. BEYOND RESEARCH — UNIFIED SHOWCASE TABS (ATELIER, PASTA, SPORTS, GUITAR)
   // =========================================================================
+  document.querySelectorAll('.beyond-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.beyondTab;
+      document.querySelectorAll('.beyond-tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.beyondTab === target);
+      });
+      document.querySelectorAll('.beyond-pane').forEach((pane) => {
+        pane.classList.toggle('active', pane.id === 'pane-' + target);
+      });
+    });
+  });
+
   let activeArtCat = 'all';
   let artOrder = ARTWORKS.map((_, i) => i);
   let activeSpotIdx = 0;
-  let artViewMode = 'spotlight'; // 'spotlight' | 'grid'
+  let artViewMode = 'spotlight';
 
   const atelierSpotlight = document.getElementById('atelier-spotlight');
   const atelierWall = document.getElementById('atelier-wall');
@@ -725,43 +609,24 @@
           </div>
         `;
         tile.addEventListener('click', () => {
-          if (activeSpotIdx === idx) {
-            openArtModal(idx, filtered);
-          } else {
-            activeSpotIdx = idx;
-            updateSpotlight(filtered);
-          }
+          if (activeSpotIdx === idx) openArtModal(idx, filtered);
+          else { activeSpotIdx = idx; updateSpotlight(filtered); }
         });
         atelierWall.appendChild(tile);
       });
-
       updateSpotlight(filtered);
     } else {
       atelierSpotlight.style.display = 'none';
       atelierGrid.style.display = '';
       artViewLabel.textContent = 'Spotlight';
-      renderGalleryGrid(atelierGrid, filtered, 'NO.', (_, filteredIdx) => {
-        openArtModal(filteredIdx, filtered);
-      });
+      renderGalleryGrid(atelierGrid, filtered, 'NO.', (_, filteredIdx) => openArtModal(filteredIdx, filtered));
     }
   }
 
-  document.getElementById('spotlight-inspect-btn').addEventListener('click', () => {
-    const filtered = getFilteredArtworks();
-    openArtModal(activeSpotIdx, filtered);
-  });
-  document.getElementById('spotlight-zoom-btn').addEventListener('click', () => {
-    const filtered = getFilteredArtworks();
-    openArtModal(activeSpotIdx, filtered);
-  });
-  document.getElementById('spotlight-prev-btn').addEventListener('click', () => {
-    activeSpotIdx--;
-    updateSpotlight(getFilteredArtworks());
-  });
-  document.getElementById('spotlight-next-btn').addEventListener('click', () => {
-    activeSpotIdx++;
-    updateSpotlight(getFilteredArtworks());
-  });
+  document.getElementById('spotlight-inspect-btn').addEventListener('click', () => openArtModal(activeSpotIdx, getFilteredArtworks()));
+  document.getElementById('spotlight-zoom-btn').addEventListener('click', () => openArtModal(activeSpotIdx, getFilteredArtworks()));
+  document.getElementById('spotlight-prev-btn').addEventListener('click', () => { activeSpotIdx--; updateSpotlight(getFilteredArtworks()); });
+  document.getElementById('spotlight-next-btn').addEventListener('click', () => { activeSpotIdx++; updateSpotlight(getFilteredArtworks()); });
 
   artViewToggle.addEventListener('click', () => {
     artViewMode = artViewMode === 'spotlight' ? 'grid' : 'spotlight';
@@ -772,9 +637,7 @@
     btn.addEventListener('click', () => {
       activeArtCat = btn.dataset.artCat;
       activeSpotIdx = 0;
-      document.querySelectorAll('.art-filter-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.artCat === activeArtCat);
-      });
+      document.querySelectorAll('.art-filter-btn').forEach((b) => b.classList.toggle('active', b.dataset.artCat === activeArtCat));
       renderAtelier();
     });
   });
@@ -788,12 +651,8 @@
     renderAtelier();
   });
 
-  const pastaGrid = document.getElementById('pasta-grid');
-  renderGalleryGrid(pastaGrid, PASTAS, 'DISH', (_, idx) => openArtModal(idx, PASTAS));
-
-  document.getElementById('tasting-pasta-btn').addEventListener('click', () => {
-    openArtModal(Math.floor(Math.random() * PASTAS.length), PASTAS);
-  });
+  renderGalleryGrid(document.getElementById('pasta-grid'), PASTAS, 'DISH', (_, idx) => openArtModal(idx, PASTAS));
+  document.getElementById('tasting-pasta-btn').addEventListener('click', () => openArtModal(Math.floor(Math.random() * PASTAS.length), PASTAS));
 
   const bjjGrid = document.getElementById('bjj-grid');
   BJJ_PHOTOS.forEach((b, idx) => {
@@ -801,27 +660,19 @@
     card.type = 'button';
     card.className = 'bjj-card' + (b.hero ? ' is-hero-bjj' : '');
     card.innerHTML = `
-      <div class="bjj-thumb">
-        <img src="${b.src}" alt="${b.title}" loading="lazy" decoding="async" />
-      </div>
-      <div class="bjj-cap">
-        <span class="bjj-cap-title">${b.title}</span>
-        <span class="bjj-cap-tag">${b.medium}</span>
-      </div>
+      <div class="bjj-thumb"><img src="${b.src}" alt="${b.title}" loading="lazy" decoding="async" /></div>
+      <div class="bjj-cap"><span class="bjj-cap-title">${b.title}</span><span class="bjj-cap-tag">${b.medium}</span></div>
     `;
     card.addEventListener('click', () => openArtModal(idx, BJJ_PHOTOS));
     bjjGrid.appendChild(card);
   });
 
-  // Snowboarding Video Tabs
   document.querySelectorAll('.snow-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.snowIdx);
       const item = SNOW_VIDEOS[idx];
       if (!item) return;
-      document.querySelectorAll('.snow-btn').forEach((b) => {
-        b.classList.toggle('active', Number(b.dataset.snowIdx) === idx);
-      });
+      document.querySelectorAll('.snow-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.snowIdx) === idx));
       document.getElementById('snow-title').textContent = item.title;
       document.getElementById('snow-desc').textContent = item.desc;
       const vid = document.getElementById('snow-video');
@@ -834,7 +685,18 @@
     });
   });
 
-  // Lightbox Modal
+  document.querySelectorAll('[data-drive-embed]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const url = btn.dataset.driveEmbed;
+      const stage = document.getElementById('guitar-drive-stage');
+      if (!url || !stage) return;
+      stage.innerHTML = `<iframe src="${url}" title="J-POP Cover (Jun 2026)" allow="autoplay; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block;"></iframe>`;
+    });
+  });
+
+  // =========================================================================
+  // 6. LIGHTBOX MODAL
+  // =========================================================================
   const artModal = document.getElementById('art-modal');
   let activeModalList = ARTWORKS;
   let currentModalIdx = 0;
@@ -882,12 +744,10 @@
   document.getElementById('art-modal-close').addEventListener('click', closeArtModal);
   document.getElementById('art-prev-btn').addEventListener('click', () => openArtModal(currentModalIdx - 1));
   document.getElementById('art-next-btn').addEventListener('click', () => openArtModal(currentModalIdx + 1));
-  artModal.addEventListener('click', (e) => {
-    if (e.target === artModal) closeArtModal();
-  });
+  artModal.addEventListener('click', (e) => { if (e.target === artModal) closeArtModal(); });
 
   // =========================================================================
-  // 6. THEME, MOBILE MENU, KEYBOARD, SCROLL SPY & REVEAL
+  // 7. THEME, MOBILE NAV, SCROLL SPY & REVEAL
   // =========================================================================
   const themeBtn = document.getElementById('theme-toggle');
   const sunIcon = document.getElementById('icon-sun');
@@ -905,10 +765,7 @@
     applyTheme(nextDark);
     try { localStorage.setItem('hw_theme', nextDark ? 'dark' : 'light'); } catch (_) {}
   });
-
-  try {
-    if (localStorage.getItem('hw_theme') === 'dark') applyTheme(true);
-  } catch (_) {}
+  try { if (localStorage.getItem('hw_theme') === 'dark') applyTheme(true); } catch (_) {}
 
   const mobileNavBtn = document.getElementById('mobile-nav-btn');
   const mobileDrawer = document.getElementById('mobile-nav');
@@ -923,12 +780,11 @@
     });
   });
 
-  // Scroll Progress + Active Nav Highlight
   const scrollBar = document.getElementById('scroll-progress');
   const navItems = Array.from(document.querySelectorAll('.primary-nav a[data-section]'));
   const sectionEls = navItems.map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
 
-  function onScroll() {
+  window.addEventListener('scroll', () => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
     scrollBar.style.width = `${pct.toFixed(1)}%`;
@@ -937,13 +793,9 @@
     for (const sec of sectionEls) {
       if (window.scrollY >= sec.offsetTop - 180) activeId = sec.id;
     }
-    navItems.forEach((a) => {
-      a.classList.toggle('active-nav', a.dataset.section === activeId);
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
+    navItems.forEach((a) => a.classList.toggle('active-nav', a.dataset.section === activeId));
+  }, { passive: true });
 
-  // Intersection Observer for Section Reveals
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -956,7 +808,6 @@
   );
   document.querySelectorAll('.reveal-block').forEach((el) => revealObserver.observe(el));
 
-  // Global Keyboard Shortcuts
   window.addEventListener('keydown', (e) => {
     if (introState === 'playing' || introState === 'waiting') {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -973,10 +824,9 @@
   });
 
   // =========================================================================
-  // 7. INITIALIZE ON DOM READY
+  // 8. INIT
   // =========================================================================
   layoutStack();
-  renderCareerTab('pubs');
   renderAtelier();
   playStudioEntrance(false);
 })();

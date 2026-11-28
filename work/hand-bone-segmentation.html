@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand Bone Segmentation (UNet++) — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker">MEDICAL SEGMENTATION · BOOSTCAMP CV-06</div>
+      <h1 class="cs-title">Hand Bone Semantic Segmentation via UNet++ &amp; Data/Loss Optimization</h1>
+      <p class="cs-dek">
+        Developed a multi-label bone radiograph segmentation model using UNet++ (smp), auditing corrupted validation labels and eliminating VRAM bottlenecks in composite losses to reach a 0.9733 Dice score.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">0.9733</div>
+          <div class="metric-lbl">Dice Score</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">UNet++</div>
+          <div class="metric-lbl">Core Architecture</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">BCE+IoU</div>
+          <div class="metric-lbl">Memory-Safe Loss</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">GT Audit</div>
+          <div class="metric-lbl">Val Set Cleaned</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>Framework:</strong> PyTorch, segmentation_models_pytorch (smp)</span>
+        <span><strong>Focus:</strong> Validation Label Cleaning, Loss-Memory Tradeoff Optimization</span>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> Data-Centric Validation Audit</h2>
+        <p>
+          High-resolution hand radiograph segmentation contains 29 tightly packed bone classes where subtle boundary errors or mislabeled ground truth corrupt validation feedback. Inspecting per-sample validation outliers revealed mislabeled validation masks that penalized accurate predictions—correcting them restored reliable checkpoint selection.
+        </p>
+
+        <div class="fig-card">
+          <div class="fig-stage">
+            <svg viewBox="0 0 760 190" width="760" xmlns="http://www.w3.org/2000/svg" style="font-family:'Inter',sans-serif;">
+              <rect width="760" height="190" rx="10" fill="#181715"/>
+              <text x="24" y="28" fill="#928b7e" font-size="11" font-family="monospace">DATA AUDIT + MEMORY-EFFICIENT LOSS PIPELINE</text>
+
+              <rect x="24" y="54" width="150" height="86" rx="8" fill="#252320" stroke="#47433d"/>
+              <text x="99" y="88" text-anchor="middle" fill="#f3efe6" font-size="12" font-weight="700">Hand X-Ray</text>
+              <text x="99" y="108" text-anchor="middle" fill="#928b7e" font-size="10">High-Res Radiograph</text>
+
+              <path d="M174 97 L206 97" stroke="#e56b50" stroke-width="1.8"/>
+
+              <rect x="208" y="54" width="158" height="86" rx="8" fill="#252320" stroke="#e56b50"/>
+              <text x="287" y="85" text-anchor="middle" fill="#e56b50" font-size="11" font-weight="700">Label Audit</text>
+              <text x="287" y="105" text-anchor="middle" fill="#f3efe6" font-size="11">Fix Mislabeled Val</text>
+              <text x="287" y="122" text-anchor="middle" fill="#928b7e" font-size="10">Clean Eval Signal</text>
+
+              <path d="M366 97 L398 97" stroke="#7aa2d6" stroke-width="1.8"/>
+
+              <rect x="400" y="54" width="160" height="86" rx="8" fill="#252320" stroke="#7aa2d6"/>
+              <text x="480" y="85" text-anchor="middle" fill="#f3efe6" font-size="12" font-weight="700">UNet++ (smp)</text>
+              <text x="480" y="105" text-anchor="middle" fill="#7aa2d6" font-size="10.5">BCE + IoU Loss</text>
+              <text x="480" y="122" text-anchor="middle" fill="#928b7e" font-size="10">Replaced MS-SSIM OOM</text>
+
+              <path d="M560 97 L592 97" stroke="#34d399" stroke-width="1.8"/>
+
+              <rect x="594" y="54" width="142" height="86" rx="8" fill="#252320" stroke="#34d399"/>
+              <text x="665" y="88" text-anchor="middle" fill="#34d399" font-size="16" font-weight="800">0.9733</text>
+              <text x="665" y="110" text-anchor="middle" fill="#f3efe6" font-size="11">Dice Score</text>
+            </svg>
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 1 — Workflow Summary.</strong> Auditing corrupted validation labels alongside memory-safe <code>BCE + IoU</code> optimization enabled high-resolution UNet++ training without VRAM overflow.
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> Loss Function &amp; Memory Optimization</h2>
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>Why Replace BCE + IoU + MS-SSIM?</h4>
+            <p>Multi-scale structural similarity (MS-SSIM) allocates substantial intermediate Gaussian pyramid tensors per bone channel at high resolution, causing GPU memory bottlenecks and limiting batch/input scale.</p>
+          </div>
+          <div class="card-panel">
+            <h4>BCE + IoU Hybrid Balance</h4>
+            <p>Combining pixel-level Binary Cross-Entropy with region-level IoU loss preserved crisp bone boundary gradients at a fraction of the VRAM cost, reaching <strong>0.9733 Dice</strong>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="sketch-diffusion.html" class="pager-link">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Sketch Classification + Diffusion</span>
+      </a>
+      <a href="llm-primality.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">LLM Primality Testing (KIISE / KSC)</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>

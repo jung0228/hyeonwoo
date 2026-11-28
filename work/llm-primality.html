@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Primality Testing Evaluation — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker blue">JOURNAL OF KIISE 2024 · KSC 2023 BEST PAPER · FIRST AUTHOR</div>
+      <h1 class="cs-title">In-Depth Evaluations of Primality Testing Capabilities of Large Language Models</h1>
+      <p class="cs-dek">
+        Constructed a difficulty-stratified prime number reasoning benchmark to probe whether frontier LLMs (ChatGPT, PaLM 2) perform genuine mathematical verification or rely on superficial memorization and unfaithful Chain-of-Thought steps.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">Best Paper</div>
+          <div class="metric-lbl">KSC 2023 Language Eng.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Journal</div>
+          <div class="metric-lbl">KIISE 2024 Extended</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">1st Author</div>
+          <div class="metric-lbl">Soongsil HUMANE Lab</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">CoT Audit</div>
+          <div class="metric-lbl">Reasoning Faithfulness</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>Lab:</strong> Soongsil University (Prof. Kunwoo Park)</span>
+        <span><strong>Authors:</strong> Hyeonwoo Jung, Kunwoo Park</span>
+        <span><strong>Target Models:</strong> ChatGPT, PaLM 2</span>
+      </div>
+
+      <div class="cs-links">
+        <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003107209" target="_blank" rel="noopener noreferrer" class="btn-solid">Journal of KIISE (KCI) ↗</a>
+        <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="btn-outline">KSC 2023 Proceedings ↗</a>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> Motivation &amp; Benchmark Design</h2>
+        <p>
+          Standard arithmetic benchmarks often allow LLMs to succeed via surface-level pattern recall or memorization of common small primes. Primality testing provides a clean, unambiguous testbed where algorithmic correctness scales sharply with <strong>digit length</strong> and <strong>composite factor difficulty</strong> (e.g., semiprimes with large prime factors vs. trivial multiples of 2, 3, or 5).
+        </p>
+
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>Stratified Difficulty Design</h4>
+            <p>Constructed balanced prime and hard-composite test splits across increasing digit scales so models cannot rely on trivial trailing-digit heuristics.</p>
+          </div>
+          <div class="card-panel">
+            <h4>Zero-Shot vs. Chain-of-Thought</h4>
+            <p>Evaluated both direct binary prediction and step-by-step Chain-of-Thought reasoning on ChatGPT and PaLM 2, auditing intermediate divisibility claims.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> Core Empirical Findings</h2>
+        <div class="callout-box">
+          <ul>
+            <li><strong>CoT Mathematical Hallucinations:</strong> Models frequently fabricate plausible-sounding divisibility checks (e.g., claiming a composite fails division by a prime factor that actually divides it, or inventing incorrect quotients) before arriving at a guessed conclusion.</li>
+            <li><strong>Digit-Length Failure Modes:</strong> Reasoning reliability degrades markedly as digit length rises beyond memorized training ranges, exposing the gap between verbalized arithmetic rules and executable symbolic verification.</li>
+            <li><strong>Extended Publication:</strong> Initially selected for an Oral presentation and awarded the <strong>Outstanding Paper Award in Language Engineering (KSC 2023)</strong>, then extended into the <strong>Journal of KIISE (2024)</strong>.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="hand-bone-segmentation.html" class="pager-link">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Hand Bone Segmentation (UNet++)</span>
+      </a>
+      <a href="../index.html#portfolio" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Portfolio Index →</span>
+        <span class="pager-name">Return to Main Page</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>

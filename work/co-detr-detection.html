@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-DETR Object Detection — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker">OBJECT DETECTION · BOOSTCAMP CV-06 (5TH PLACE)</div>
+      <h1 class="cs-title">Recyclable Waste Detection via Co-DETR (Swin-L) &amp; NMW Ensemble</h1>
+      <p class="cs-dek">
+        Addressed dense overlapping objects and severe long-tail class imbalance across 4,883 recyclable waste images (10 classes) using Transformer-based Co-DETR, Multi-label Stratified K-Fold, LSJ Copy-Paste, and Non-Maximum Weighted box fusion.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">0.7422</div>
+          <div class="metric-lbl">Public mAP50</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">0.7344</div>
+          <div class="metric-lbl">Private mAP50 (#5)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">1380²</div>
+          <div class="metric-lbl">High-Res Input</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">10</div>
+          <div class="metric-lbl">Waste Categories</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>My Role:</strong> Experiment Design, Scheduler/LR Tuning, NMW Ensembling, TTA Analysis</span>
+        <span><strong>Framework:</strong> MMDetection 3.3, Ultralytics, WandB, Tesla V100 32GB</span>
+        <span><strong>Classes:</strong> General Trash, Plastic, Paper, Metal, Glass, Battery, Clothing, etc.</span>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> Inductive Bias &amp; Model Benchmark</h2>
+        <p>
+          Cluttered waste scenes contain heavily occluded and overlapping objects. While CNN detectors rely on local receptive fields, DETR-family architectures capture global relational context across boxes. Benchmarking across 8 model configurations confirmed <strong>Co-DETR (Swin-L)</strong> outperformed CNNs and diffusion detectors by &gt;25%p mAP50.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th>Library</th>
+                <th>Backbone</th>
+                <th>Epochs</th>
+                <th>mAP50 ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>YOLOv10s</td><td>Ultralytics</td><td>CSPDarknet+</td><td>100</td><td>0.3953</td></tr>
+              <tr><td>Faster R-CNN</td><td>MMDetection</td><td>ResNet-50</td><td>12</td><td>0.4139</td></tr>
+              <tr><td>YOLO11x</td><td>Ultralytics</td><td>CSPDarknet+</td><td>100</td><td>0.4620</td></tr>
+              <tr><td>Deformable DETR++</td><td>MMDetection</td><td>ResNet-50</td><td>50</td><td>0.5028</td></tr>
+              <tr><td>DiffusionDet</td><td>MMDetection</td><td>ResNet-50</td><td>60</td><td>0.5050</td></tr>
+              <tr><td>Co-DETR</td><td>MMDetection</td><td>ResNet-50</td><td>12</td><td>0.5791</td></tr>
+              <tr><td>Co-DETR</td><td>MMDetection</td><td>Swin-L</td><td>12</td><td>0.6240</td></tr>
+              <tr class="highlight-row"><td>Co-DETR</td><td>MMDetection</td><td>Swin-L</td><td>36</td><td><strong>0.7139</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> Hyperparameter, Scale &amp; Copy-Paste Ablations</h2>
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>LR Scheduling &amp; Milestone Tuning</h4>
+            <p>COCO default decay (epoch 11, &gamma;=0.1) collapsed later learning on 4,883 images. Adjusting milestones to <code>(5, 9)</code> with <code>&gamma;=0.3</code> reached 0.7028, and Cosine Annealing hit <strong>0.726</strong> in just 6 epochs.</p>
+          </div>
+          <div class="card-panel">
+            <h4>Resolution &amp; LSJ Copy-Paste</h4>
+            <p>Scaling input resolution from <code>1024&times;1024</code> to <code>1380&times;1380</code> improved small-object recall (0.7028 → <strong>0.7207</strong>). Large-Scale Jittering Copy-Paste boosted mAP50 from 0.6648 → <strong>0.7028</strong>.</p>
+          </div>
+        </div>
+
+        <h3>Box Fusion Comparison &amp; Final Pipeline</h3>
+        <p>
+          When ensembling diverse hyperparameter variants of Co-DETR (Swin-L), Weighted Box Fusion (WBF) averaged similar coordinates and blurred tight boxes (0.6671), whereas <strong>Non-Maximum Weighted (NMW)</strong> preserved sharp consensus predictions and reached <strong>0.7422</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fusion Method</th>
+                <th>Ensemble Variants Included</th>
+                <th>IoU Threshold</th>
+                <th>Public mAP50 ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Soft-NMS</td><td>36ep + Milestone(5,9) + Resize(1380)</td><td>0.60</td><td>0.4213</td></tr>
+              <tr><td>WBF</td><td>36ep + Milestone(5,9) + Resize(1380)</td><td>0.60</td><td>0.6671</td></tr>
+              <tr><td>NMS</td><td>36ep + Milestone(5,9) + Resize(1380)</td><td>0.60</td><td>0.7350</td></tr>
+              <tr><td>NMW</td><td>+ Cosine Annealing LR</td><td>0.60</td><td>0.7412</td></tr>
+              <tr class="highlight-row"><td>NMW (Final)</td><td>+ Cosine LR + Pseudo-Labeling</td><td>0.65</td><td><strong>0.7422</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">03</span> Engineering Post-Mortem</h2>
+        <div class="callout-box blue">
+          <ul>
+            <li><strong>Multi-Label Stratified K-Fold:</strong> Solved extreme rarity of minority classes (e.g., <em>Battery</em>) when images contain multiple object categories simultaneously.</li>
+            <li><strong>TTA Inverse-Transform Diagnosis:</strong> Initial Test-Time Augmentation degraded mAP because augmented bounding boxes were visualized misaligned relative to original coordinates—confirming the importance of verifying coordinate de-projection visually before ensembling.</li>
+            <li><strong>Augmentation Caution:</strong> Generic AutoAugment/ColorAugment lowered validation mAP compared to LSJ Copy-Paste because synthetic hue shifts distort material cues (metal vs. plastic).</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="video-retrieval.html" class="pager-link">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Distributed Video-to-Text Retrieval</span>
+      </a>
+      <a href="sketch-diffusion.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">Sketch Classification + Diffusion</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>

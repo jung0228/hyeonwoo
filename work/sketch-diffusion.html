@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sketch Classification + Diffusion — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker blue">IMAGE CLASSIFICATION · BOOSTCAMP CV-06</div>
+      <h1 class="cs-title">Sketch Image Classification with ConvNeXt &amp; Diffusion Augmentation</h1>
+      <p class="cs-dek">
+        Addressed contour-only recognition across 500 ImageNet-Sketch categories (25,035 images) by resolving ConvNeXtV2 convergence collapse, cutting training time 5× with AMP and gradient accumulation, and synthesizing 15,000 Diffusion img2img training sketches.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">91.8%</div>
+          <div class="metric-lbl">Validation Acc</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">5×</div>
+          <div class="metric-lbl">Training Speedup</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">+15,000</div>
+          <div class="metric-lbl">Synthetic Sketches</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">500</div>
+          <div class="metric-lbl">Sketch Classes</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>My Role:</strong> Experiment Design, Model Optimization, Diffusion Image-to-Image Data Synthesis</span>
+        <span><strong>Models:</strong> ConvNeXt / ConvNeXtV2-Large (timm), Diffusion img2img</span>
+        <span><strong>Dataset:</strong> 15,021 Train / 10,014 Eval (Curated 500-Class ImageNet-Sketch)</span>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> Domain Challenge &amp; Convergence Debugging</h2>
+        <p>
+          Unlike natural photographs, hand-drawn sketches strip away color and rich surface texture, leaving sparse structural edges (where ResNet-101 drops from 76.2% on ImageNet to 25.2% on ImageNet-Sketch). Across timm backbones (ResNet, EfficientNet, ConvNeXt), <strong>ConvNeXt</strong> captured hierarchical edge-to-shape cues most effectively.
+        </p>
+
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>Fixing ConvNeXtV2-Large Collapse (&lt;2% → 85.69%)</h4>
+            <p><code>convnextv2_large</code> initially diverged below 2% accuracy under default LR=0.001. Lowering LR to <strong>0.0005</strong> with a <code>StepLR</code> scheduler and <code>L2=5e-6</code> stabilized training immediately to 85.69% (ep10) and 89.3% baseline.</p>
+          </div>
+          <div class="card-panel">
+            <h4>5× Throughput Optimization</h4>
+            <p>Combined <strong>FP16/FP32 Mixed Precision (AMP)</strong>, <strong>Gradient Accumulation</strong> (effective batch size 64), <code>num_workers=8</code>, and <code>pin_memory=True</code>—cutting iteration wall time by ~5× to unlock rapid ablations.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> Diffusion img2img Data Augmentation</h2>
+        <p>
+          With only 15,021 training samples across 500 classes (~30 samples/class), models quickly overfit. Standard geometric blur/morphology transforms degraded line structure. We paired <strong>AugMix</strong> with targeted <strong>Diffusion Image-to-Image</strong> synthesis:
+        </p>
+        <div class="callout-box">
+          <strong>Conditioned img2img Prompt:</strong><br/>
+          <code>"black and white sketch of {class_name}, A refined sketch with subtle line enhancements..."</code><br/>
+          Generated <strong>15,000</strong> structure-preserving sketches, doubling training diversity while keeping silhouette fidelity intact.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Augmentation Pipeline</th>
+                <th>Synthetic Samples</th>
+                <th>Validation Accuracy ↑</th>
+                <th>Delta vs. Baseline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Baseline (Standard Transforms)</td><td>0</td><td>89.3%</td><td>—</td></tr>
+              <tr><td>AugMix Only</td><td>0</td><td>90.0%</td><td>+0.7%p</td></tr>
+              <tr><td>Diffusion img2img Only</td><td>15,000</td><td>90.3%</td><td>+1.0%p</td></tr>
+              <tr class="highlight-row"><td>AugMix + Diffusion img2img</td><td>15,000</td><td><strong>91.8%</strong></td><td><strong>+2.5%p</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">03</span> Visual Error Analysis Tooling</h2>
+        <p>
+          Built an interactive Streamlit diagnostic interface featuring side-by-side <strong>Augmentation Inspection</strong> (catching ImageNet normalization wash-out on faint pencil strokes), <strong>Grad-CAM</strong> spatial attribution maps, and <strong>Misclassified Sample Inspection</strong> (e.g., visually ambiguous fine-grained species like mushroom vs. bolete).
+        </p>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="co-detr-detection.html" class="pager-link">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">Co-DETR Object Detection</span>
+      </a>
+      <a href="hand-bone-segmentation.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">Hand Bone Segmentation (UNet++)</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>

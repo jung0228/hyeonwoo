@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video-to-Text / Text-to-Video System — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker blue">MULTIMODAL SYSTEM · BOOSTCAMP FINAL HACKATHON (TVING)</div>
+      <h1 class="cs-title">Distributed Video-to-Text &amp; Text-to-Video Scene Search</h1>
+      <p class="cs-dek">
+        Built an end-to-end OTT scene retrieval pipeline over 1,218 YouTube-8M Movieclips videos—combining Tarsier-7B captioning, multi-server parallel inference, multi-granularity 3s/5s/7s indexing, fine-tuned dense embeddings, and FAISS vector search.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">-82.27%</div>
+          <div class="metric-lbl">Captioning Latency</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">1,218</div>
+          <div class="metric-lbl">Indexed Videos</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">+6.41%p</div>
+          <div class="metric-lbl">Recall@3 Gain</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">0.7696</div>
+          <div class="metric-lbl">Top-1 Cosine Sim</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>My Role:</strong> End-to-End Pipeline &amp; Experiment Design, V2T Implementation, Distributed Optimization</span>
+        <span><strong>Models:</strong> Tarsier-7B, all-mpnet-base-v2 (Fine-tuned), FAISS</span>
+        <span><strong>Dataset:</strong> 1,218 YouTube-8M Movieclips (mean 166.6s, 24.1 FPS) + 187 Human GT Queries</span>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-section">
+        <h2><span class="sec-num">01</span> System Architecture</h2>
+        <p>
+          Full-frame video retrieval at OTT scale is bottlenecked by inference latency during dense caption generation and mismatch between scene cuts and user query granularity. We decoupled ingestion into a parallel <strong>Video-to-Text DB Builder</strong> and a low-latency <strong>FAISS Text-to-Video Retriever</strong>.
+        </p>
+
+        <div class="fig-card">
+          <div class="fig-stage">
+            <svg viewBox="0 0 760 250" width="760" xmlns="http://www.w3.org/2000/svg" style="font-family:'Inter',sans-serif;">
+              <rect width="760" height="250" rx="10" fill="#181715"/>
+              <text x="24" y="30" fill="#928b7e" font-size="11" font-family="monospace">DISTRIBUTED V2T INGESTION + MULTI-GRANULARITY RETRIEVAL</text>
+
+              <!-- Input -->
+              <rect x="24" y="54" width="128" height="72" rx="8" fill="#252320" stroke="#47433d"/>
+              <text x="88" y="84" text-anchor="middle" fill="#f3efe6" font-size="12" font-weight="700">1,218 Videos</text>
+              <text x="88" y="104" text-anchor="middle" fill="#928b7e" font-size="10">FFmpeg 3s / 5s / 7s</text>
+
+              <path d="M152 90 L182 90" stroke="#e56b50" stroke-width="1.8"/>
+
+              <!-- 4 Workers -->
+              <rect x="184" y="44" width="196" height="94" rx="8" fill="#252320" stroke="#e56b50"/>
+              <text x="282" y="66" text-anchor="middle" fill="#e56b50" font-size="11" font-weight="700">1 Main + 4 Sub-Servers</text>
+              <text x="282" y="86" text-anchor="middle" fill="#f3efe6" font-size="11">Tarsier-7B Captioning</text>
+              <text x="282" y="104" text-anchor="middle" fill="#928b7e" font-size="10">Batch=4 · 6 Frames/Clip</text>
+              <text x="282" y="122" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">2245.5s → 398.1s (-82.27%)</text>
+
+              <path d="M380 90 L410 90" stroke="#7aa2d6" stroke-width="1.8"/>
+
+              <!-- Fine-tuned Embedding -->
+              <rect x="412" y="54" width="160" height="72" rx="8" fill="#252320" stroke="#7aa2d6"/>
+              <text x="492" y="82" text-anchor="middle" fill="#f3efe6" font-size="11.5" font-weight="700">all-mpnet-base-v2</text>
+              <text x="492" y="100" text-anchor="middle" fill="#928b7e" font-size="10">Fine-tuned (429 pairs)</text>
+              <text x="492" y="114" text-anchor="middle" fill="#7aa2d6" font-size="10">Cosine Sim 0.7696</text>
+
+              <path d="M572 90 L602 90" stroke="#7aa2d6" stroke-width="1.8"/>
+
+              <!-- FAISS -->
+              <rect x="604" y="54" width="132" height="72" rx="8" fill="#252320" stroke="#47433d"/>
+              <text x="670" y="84" text-anchor="middle" fill="#f3efe6" font-size="12" font-weight="700">FAISS Index</text>
+              <text x="670" y="104" text-anchor="middle" fill="#928b7e" font-size="10">Clip + Timestamp</text>
+
+              <!-- Query Path -->
+              <rect x="184" y="166" width="388" height="58" rx="8" fill="#1e1c19" stroke="#3b3833"/>
+              <text x="204" y="191" fill="#928b7e" font-size="10" font-family="monospace">USER QUERY → FLASK DEMO</text>
+              <text x="204" y="210" fill="#f3efe6" font-size="11.5">Structured Query Template → Top-K Video Segments [start, end]</text>
+              <path d="M572 195 L670 195 L670 126" fill="none" stroke="#7aa2d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 1 — Distributed Architecture.</strong> Multi-server parallel Tarsier-7B captioning builds a multi-granularity JSON/vector index queried at runtime via fine-tuned MPNet embeddings and FAISS.
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">02</span> VLM Benchmarking &amp; Latency Optimization</h2>
+        <p>
+          Five human evaluators scored random ≤5s clips on <strong>Accuracy</strong>, <strong>Comprehensiveness</strong>, and <strong>Conciseness</strong> (1–5 scale). <strong>Tarsier-7B</strong> achieved the highest overall quality (4.30) at 6.76s/clip—4.3× faster than InternLM-XComposer.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>VLM Captioner</th>
+                <th>Accuracy ↑</th>
+                <th>Comprehensiveness ↑</th>
+                <th>Conciseness ↑</th>
+                <th>Mean Score ↑</th>
+                <th>Time / Clip ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>mPLUG-Owl3</td>
+                <td>1.4</td><td>1.0</td><td>2.0</td><td>1.30</td><td>5.43s</td>
+              </tr>
+              <tr>
+                <td>InternLM-XComposer</td>
+                <td>3.4</td><td>4.8</td><td>4.0</td><td>4.13</td><td>29.37s</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Tarsier-7B (Selected)</td>
+                <td>4.2</td><td>4.2</td><td>4.8</td><td><strong>4.30</strong></td><td><strong>6.76s</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Distributed Inference Scaling (728 × 5s Clips = 3,637s Video)</h3>
+        <p>
+          Because Tarsier-7B was trained on 18s WebVid-10M clips (8 frames), sampling 8 frames for 5s segments added redundant compute. Scaling to 4 worker servers, batch size 4, and 6 sampled frames cut total captioning runtime by <strong>82.27%</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Servers</th>
+                <th>Batch Size</th>
+                <th>Sampled Frames</th>
+                <th>Total Runtime ↓</th>
+                <th>Speedup ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>1</td><td>8</td><td>2245.55s</td><td>Baseline (0%)</td></tr>
+              <tr><td>4</td><td>2</td><td>8</td><td>663.53s</td><td>70.45%</td></tr>
+              <tr><td>4</td><td>2</td><td>8 (tuned)</td><td>548.37s</td><td>75.58%</td></tr>
+              <tr><td>4</td><td>2</td><td>6</td><td>454.10s</td><td>79.78%</td></tr>
+              <tr class="highlight-row"><td>4</td><td>4</td><td>6</td><td><strong>398.12s</strong></td><td><strong>82.27%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2><span class="sec-num">03</span> Segmentation Granularity &amp; Retrieval Fine-Tuning</h2>
+        <p>
+          Contrary to intuition, scene-cut detectors (PySceneDetect, OpenCV frame diff) underperformed uniform FFmpeg interval splitting on 187 human ground-truth queries. Combining <strong>3s + 5s + 7s</strong> granularities in a unified index captured both rapid actions and multi-second context, while fine-tuning <code>all-mpnet-base-v2</code> on 429 structured query-caption positive pairs bridged lexical gaps (e.g., <em>suit</em> vs. <em>formal jacket</em>).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Index Scope</th>
+                <th>Embedding Model</th>
+                <th>Split Granularity</th>
+                <th>Recall@1 ↑</th>
+                <th>Mean Cosine Sim ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1,218 Videos</td><td>all-MiniLM-L6-v2</td><td>3s + 5s</td><td>14.44%</td><td>0.6578</td></tr>
+              <tr><td>1,218 Videos</td><td>all-mpnet-base-v2 (Base)</td><td>3s + 5s</td><td>19.25%</td><td>0.6612</td></tr>
+              <tr><td>1,218 Videos</td><td>all-mpnet-base-v2 (Fine-tuned)</td><td>3s + 5s</td><td>20.86%</td><td>0.7683</td></tr>
+              <tr class="highlight-row"><td>1,218 Videos</td><td>all-mpnet-base-v2 (Fine-tuned)</td><td>3s + 5s + 7s</td><td><strong>21.39%</strong></td><td><strong>0.7696</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="tcvp.html" class="pager-link">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-name">TCVP: Comment-Guided VMR</span>
+      </a>
+      <a href="co-detr-detection.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">Co-DETR Object Detection</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js"></script>
+</body>
+</html>
