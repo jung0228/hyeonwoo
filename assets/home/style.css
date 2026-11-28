@@ -22,8 +22,7 @@
   --shadow-stack: 0 14px 36px -8px rgba(20, 18, 15, 0.18), 0 2px 6px rgba(20, 18, 15, 0.06);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-sans: 'Inter', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -113,10 +112,6 @@ img, video {
 
 .mono {
   font-family: var(--font-mono);
-}
-
-.serif {
-  font-family: var(--font-serif);
 }
 
 .container {
@@ -365,11 +360,11 @@ img, video {
 }
 
 .intro-name {
-  font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   margin: 0.55rem 0 0.45rem;
   color: rgba(243, 239, 230, 0.36);
   transform: translateY(10px);
@@ -384,9 +379,10 @@ img, video {
 }
 
 .intro-sub {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1rem, 2.1vw, 1.3rem);
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: rgba(243, 239, 230, 0.32);
   transform: translateY(10px);
   opacity: 0.28;
@@ -743,19 +739,20 @@ img, video {
 
 .hero-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(3.3rem, 7vw, 5.5rem);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
 .hero-subtitle {
   margin: 0 0 1.45rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
-  line-height: 1.35;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
   color: var(--accent);
 }
 
@@ -830,9 +827,12 @@ img, video {
 }
 
 .ledger-val {
-  font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-  line-height: 1;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
   color: var(--ink);
 }
 
@@ -1025,11 +1025,11 @@ body.hero-ready [data-hero-stagger] {
 
 .section-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 2.85rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
 }
 
 .section-desc {
@@ -1405,10 +1405,11 @@ body.hero-ready [data-hero-stagger] {
 
 .spotlight-title {
   margin: 0.45rem 0 0.25rem;
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
-  font-weight: 400;
-  line-height: 1.08;
+  font-family: var(--font-sans);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .spotlight-note {
@@ -2007,10 +2008,11 @@ body.hero-ready [data-hero-stagger] {
 
 .lightbox-title {
   margin: 0.75rem 0 0.5rem;
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
 }
 
 .lightbox-note {
