@@ -18,30 +18,6 @@
       medium: 'Soongsil Univ. · Feb 2026',
       note: 'BS in AI Convergence, graduating #2 out of 94 (Salutatorian).',
       palette: ['#1e3a8a', '#16a34a', '#f472b6', '#f8fafc']
-    },
-    {
-      id: 'grad-friends',
-      src: 'assets/home/grad-friends.webp',
-      title: 'With Friends',
-      medium: 'Graduation Ceremony',
-      note: 'At the ceremony photo wall with friends from AI Convergence.',
-      palette: ['#312e81', '#60a5fa', '#f472b6', '#1e293b']
-    },
-    {
-      id: 'grad-p1',
-      src: 'assets/home/grad-polaroid-1.webp',
-      title: 'Polaroid #1',
-      medium: 'Instax print',
-      note: 'Film keepsake captured right after the ceremony.',
-      palette: ['#312e81', '#93c5fd', '#f8fafc', '#1e293b']
-    },
-    {
-      id: 'grad-p2',
-      src: 'assets/home/grad-polaroid-2.webp',
-      title: 'With Family',
-      medium: 'Instax print',
-      note: 'Celebrating the milestone with my parents.',
-      palette: ['#475569', '#f472b6', '#e2e8f0', '#1e293b']
     }
   ];
 
@@ -503,8 +479,18 @@
         <img src="${g.src}" alt="${g.title}" decoding="async" />
       </div>
       <div class="grad-cap">
-        <div class="grad-cap-title">${g.title}</div>
-        <div class="grad-cap-sub">${g.medium}</div>
+        <div class="grad-cap-main">
+          <div class="grad-cap-top">
+            <span class="grad-kicker">SOONGSIL UNIV. · FEB 2026</span>
+          </div>
+          <h3 class="grad-cap-title">${g.title}</h3>
+          <div class="grad-cap-sub">${g.medium}</div>
+          <p class="grad-cap-note">${g.note}</p>
+        </div>
+        <div class="grad-cap-foot">
+          <span class="grad-foot-meta">B.S. AI CONVERGENCE · SALUTATORIAN (#2 / 94)</span>
+          <span class="btn-secondary pasta-hero-cta">Inspect ↗</span>
+        </div>
       </div>
     `;
     card.addEventListener('click', () => openArtModal(idx, GRADUATIONS));
