@@ -681,7 +681,6 @@
     pastaFeatured.appendChild(heroCard);
   }
   renderGalleryGrid(document.getElementById('pasta-grid'), PASTAS.slice(1), 'DISH', (_, idx) => openArtModal(idx + 1, PASTAS), 1);
-  document.getElementById('tasting-pasta-btn').addEventListener('click', () => openArtModal(Math.floor(Math.random() * PASTAS.length), PASTAS));
 
   const bjjGrid = document.getElementById('bjj-grid');
   BJJ_PHOTOS.forEach((b, idx) => {
