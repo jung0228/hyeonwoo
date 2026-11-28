@@ -1012,6 +1012,11 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
     height: 44px;
     grid-row: 1 / span 2;
   }
+  .cert-thumb-btn {
+    width: 44px;
+    height: 58px;
+    grid-row: 1 / span 2;
+  }
   .exp-date {
     grid-column: 2;
     text-align: left;
@@ -1021,52 +1026,39 @@ body.hero-ready [data-hero-stagger] { opacity: 1; transform: translateY(0); }
   }
 }
 
-.honors-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.85rem;
-  margin-bottom: 2.25rem;
-}
-@media (min-width: 720px) { .honors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.honor-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.05rem 1.15rem;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  box-shadow: var(--shadow-sm);
-}
-.honor-badge { font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent); margin-bottom: 0.25rem; }
-.honor-title { font-size: 0.92rem; font-weight: 700; line-height: 1.35; }
-.honor-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
-.honor-links { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
-.honor-card.honor-wide {
-  grid-column: 1 / -1;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.honor-wide-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.cert-btn {
-  flex-shrink: 0;
-  width: 52px;
-  height: 70px;
-  border-radius: 7px;
+.cert-thumb-btn {
+  width: 50px;
+  height: 64px;
+  border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--surface);
-  transition: border-color 0.2s, transform 0.2s;
+  background: #ffffff;
+  cursor: zoom-in;
+  box-shadow: 0 1px 2px rgba(23, 22, 20, 0.05);
+  margin-top: 2px;
+  transition: transform 0.2s var(--ease-expo), border-color 0.2s, box-shadow 0.2s;
 }
-.cert-btn:hover { border-color: var(--accent); transform: scale(1.04); }
-.cert-btn img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cert-thumb-btn:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.cert-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.honor-links-line {
+  margin-top: 0.28rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.honor-links-line .exp-link { white-space: nowrap; }
+.honor-sep { margin: 0 0.35rem; opacity: 0.55; }
 
 /* Graduation Strip */
 .sub-strip-head {

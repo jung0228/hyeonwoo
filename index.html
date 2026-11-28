@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <link rel="stylesheet" href="assets/home/style.css?v=17" />
+  <link rel="stylesheet" href="assets/home/style.css?v=19" />
 </head>
 <body class="intro-locked">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -102,9 +102,9 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#experience" data-section="experience">Experience</a>
         <a href="#research" data-section="research">Research</a>
         <a href="#portfolio" data-section="portfolio">Portfolio</a>
-        <a href="#experience" data-section="experience">Experience</a>
         <a href="#honors" data-section="honors">Honors</a>
         <a href="#beyond" data-section="beyond">Beyond Lab</a>
         <span class="nav-sep" aria-hidden="true"></span>
@@ -130,9 +130,9 @@
 
     <div id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
       <div class="mobile-drawer-grid">
-        <a href="#research"><span>01. Research</span><span>↓</span></a>
-        <a href="#portfolio"><span>02. Portfolio (4)</span><span>↓</span></a>
-        <a href="#experience"><span>03. Experience</span><span>↓</span></a>
+        <a href="#experience"><span>01. Experience</span><span>↓</span></a>
+        <a href="#research"><span>02. Research</span><span>↓</span></a>
+        <a href="#portfolio"><span>03. Portfolio (4)</span><span>↓</span></a>
         <a href="#honors"><span>04. Honors</span><span>↓</span></a>
         <a href="#beyond"><span>05. Beyond Lab</span><span>↓</span></a>
         <a href="blog/index.html"><span>Research Blog</span><span>↗</span></a>
@@ -213,13 +213,110 @@
     </section>
 
     <!-- =====================================================================
-         3. SECTION 01 — RESEARCH FOCUS & PUBLICATIONS
+         3. SECTION 01 — ACADEMIC & INDUSTRY TRAJECTORY
+         ===================================================================== -->
+    <section id="experience" class="page-section reveal-block">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:2rem;">
+          <div>
+            <div class="section-index">01 — Experience &amp; Education</div>
+            <h2 class="section-title">Academic &amp; Industry Trajectory</h2>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span class="mono" style="font-size:0.74rem;">CV (PDF) ↗</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1VmHXfVPNmmqK_spvw3m3g0x4TVdqsApm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span class="mono" style="font-size:0.74rem;">Drive Archive ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/kaist.svg" alt="KAIST logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://ic.kaist.ac.kr/members" target="_blank" rel="noopener noreferrer" class="exp-org">KAIST AI Computing</a>
+              <div class="exp-role">Incoming MS Student · Interactive Computing Lab (ICLab)</div>
+              <div class="exp-desc">
+                <p>Incoming graduate research in human-centered &amp; interactive multimodal AI systems.</p>
+                <p>Advised by <a href="https://pure.kaist.ac.kr/en/persons/uichin-lee/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Uichin Lee</a></p>
+              </div>
+            </div>
+            <div class="exp-date">Mar 2027 – Incoming</div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-logo">
+              <img src="assets/home/logos/naver.svg" alt="NAVER Cloud logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://www.navercorp.com" target="_blank" rel="noopener noreferrer" class="exp-org">NAVER Cloud</a>
+              <div class="exp-role">Research Intern · Multimodal Foundation Team</div>
+              <div class="exp-desc">
+                <p>Building video evaluation suites and large-scale benchmark pipelines for HyperCLOVA X Omni.</p>
+              </div>
+            </div>
+            <div class="exp-date">Sep 2026 – Present</div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/kaist.svg" alt="KAIST DAVIAN Lab logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-org">KAIST DAVIAN Lab</a>
+              <div class="exp-role">Undergraduate Research Intern</div>
+              <div class="exp-desc">
+                <p>Designed TCVP, a timestamped-comment-guided multimodal Video Moment Retrieval benchmark (1st Author, EMNLP Under Review).</p>
+                <p>Advised by <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Jaegul Choo</a></p>
+              </div>
+            </div>
+            <div class="exp-date">Apr 2025 – Jun 2026</div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/ssu.png" alt="Soongsil University HUMANE Lab logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil HUMANE Lab</a>
+              <div class="exp-role">Undergraduate Researcher</div>
+              <div class="exp-desc">
+                <p>Published an in-depth audit of LLM primality testing &amp; CoT faithfulness (Journal of KIISE 2024, KSC 2023 Best Paper) and a multilingual CLIP news image representativeness framework (KCC 2023).</p>
+                <p>Advised by <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Kunwoo Park</a></p>
+              </div>
+            </div>
+            <div class="exp-date">Mar 2023 – Apr 2024</div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/ssu.png" alt="Soongsil University logo" />
+            </div>
+            <div class="exp-body">
+              <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil University</a>
+              <div class="exp-role">B.S. in AI Convergence · Salutatorian (#2 / 94)</div>
+              <div class="exp-desc">
+                <p>Graduated #2 out of 94; completed BoostCamp AI Tech 7th (CV).</p>
+              </div>
+            </div>
+            <div class="exp-date">Mar 2021 – Feb 2026</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECTION 02 — RESEARCH FOCUS & PUBLICATIONS
          ===================================================================== -->
     <section id="research" class="page-section reveal-block">
       <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-index">01 — Research &amp; Publications</div>
+          <div class="section-index">02 — Research &amp; Publications</div>
           <h2 class="section-title">Research Agenda &amp; Papers</h2>
           <p class="section-desc">Bridging multimodal grounding, evaluation fidelity, and efficient inference pipelines.</p>
         </div>
@@ -313,13 +410,13 @@
     </section>
 
     <!-- =====================================================================
-         4. SECTION 02 — SELECTED PORTFOLIO (INDIVIDUAL CASE STUDY PAGES)
+         5. SECTION 03 — SELECTED PORTFOLIO (INDIVIDUAL CASE STUDY PAGES)
          ===================================================================== -->
     <section id="portfolio" class="page-section reveal-block">
       <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-index">02 — Selected Works</div>
+          <div class="section-index">03 — Selected Works</div>
           <h2 class="section-title">Research &amp; Engineering Portfolio</h2>
           <p class="section-desc">Click any project to read the dedicated case study—architecture, ablations, metrics, and engineering trade-offs.</p>
         </div>
@@ -420,198 +517,133 @@
     </section>
 
     <!-- =====================================================================
-         5. SECTION 03 — EXPERIENCE, EDUCATION & HONORS
+         6. SECTION 04 — HONORS, AWARDS & GRADUATION
          ===================================================================== -->
-    <section id="experience" class="page-section reveal-block">
+    <section id="honors" class="page-section reveal-block">
       <div class="container">
         <div class="section-head" style="margin-bottom:2rem;">
           <div>
-            <div class="section-index">03 — Experience &amp; Education</div>
-            <h2 class="section-title">Academic &amp; Industry Trajectory</h2>
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <span class="mono" style="font-size:0.74rem;">CV (PDF) ↗</span>
-            </a>
-            <a href="https://drive.google.com/file/d/1VmHXfVPNmmqK_spvw3m3g0x4TVdqsApm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <span class="mono" style="font-size:0.74rem;">Drive Archive ↗</span>
-            </a>
+            <div class="section-index">04 — Awards &amp; Distinctions</div>
+            <h2 class="section-title">Honors &amp; Recognition (5)</h2>
+            <p class="section-desc">National AI competition citations, conference best paper honors, and academic distinction. Click any certificate to inspect.</p>
           </div>
         </div>
 
         <div class="exp-list">
           <article class="exp-item">
             <div class="exp-logo is-emblem">
-              <img src="assets/home/logos/kaist.svg" alt="KAIST logo" />
-            </div>
-            <div class="exp-body">
-              <a href="https://ic.kaist.ac.kr/members" target="_blank" rel="noopener noreferrer" class="exp-org">KAIST AI Computing</a>
-              <div class="exp-role">Incoming MS Student · Interactive Computing Lab (ICLab)</div>
-              <div class="exp-desc">
-                <p>Incoming graduate research in human-centered &amp; interactive multimodal AI systems.</p>
-                <p>Advised by <a href="https://pure.kaist.ac.kr/en/persons/uichin-lee/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Uichin Lee</a></p>
-              </div>
-            </div>
-            <div class="exp-date">Mar 2027 – Incoming</div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-logo">
-              <img src="assets/home/logos/naver.svg" alt="NAVER Cloud logo" />
-            </div>
-            <div class="exp-body">
-              <a href="https://www.navercorp.com" target="_blank" rel="noopener noreferrer" class="exp-org">NAVER Cloud</a>
-              <div class="exp-role">Research Intern · Multimodal Foundation Team</div>
-              <div class="exp-desc">
-                <p>Building video evaluation suites and large-scale benchmark pipelines for HyperCLOVA X Omni.</p>
-              </div>
-            </div>
-            <div class="exp-date">Sep 2026 – Present</div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-logo is-emblem">
-              <img src="assets/home/logos/kaist.svg" alt="KAIST DAVIAN Lab logo" />
-            </div>
-            <div class="exp-body">
-              <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-org">KAIST DAVIAN Lab</a>
-              <div class="exp-role">Undergraduate Research Intern</div>
-              <div class="exp-desc">
-                <p>Designed TCVP, a timestamped-comment-guided multimodal Video Moment Retrieval benchmark (1st Author, EMNLP Under Review).</p>
-                <p>Advised by <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Jaegul Choo</a></p>
-              </div>
-            </div>
-            <div class="exp-date">Apr 2025 – Jun 2026</div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-logo is-emblem">
-              <img src="assets/home/logos/ssu.png" alt="Soongsil University HUMANE Lab logo" />
-            </div>
-            <div class="exp-body">
-              <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil HUMANE Lab</a>
-              <div class="exp-role">Undergraduate Researcher</div>
-              <div class="exp-desc">
-                <p>Published an in-depth audit of LLM primality testing &amp; CoT faithfulness (Journal of KIISE 2024, KSC 2023 Best Paper) and a multilingual CLIP news image representativeness framework (KCC 2023).</p>
-                <p>Advised by <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Kunwoo Park</a></p>
-              </div>
-            </div>
-            <div class="exp-date">Mar 2023 – Apr 2024</div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-logo is-emblem">
               <img src="assets/home/logos/ssu.png" alt="Soongsil University logo" />
             </div>
             <div class="exp-body">
               <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil University</a>
-              <div class="exp-role">B.S. in AI Convergence · Salutatorian (#2 / 94)</div>
+              <div class="exp-role">Graduation Honors — Academic Distinction (#2 / 94, Salutatorian)</div>
               <div class="exp-desc">
-                <p>Graduated #2 out of 94; completed BoostCamp AI Tech 7th (CV).</p>
+                <p>B.S. in AI Convergence, graduating #2 out of 94 students · Language Proficiency: TEPS 330, TOEIC 830.</p>
               </div>
             </div>
-            <div class="exp-date">Mar 2021 – Feb 2026</div>
+            <div class="exp-date">Feb 2026</div>
+          </article>
+
+          <article class="exp-item">
+            <button type="button" class="cert-thumb-btn" data-cert="gyeonggi" title="Inspect Grand Award certificate">
+              <img src="assets/home/awards/award-gyeonggi-grand.webp" alt="Gyeonggi Grand Award Certificate" />
+            </button>
+            <div class="exp-body">
+              <a href="work/gyeonggi-autonomous-detection.html" class="exp-org">Governor of Gyeonggi · AICT Autonomous Driving Center</a>
+              <div class="exp-role">Grand Award (1st Place) — Autonomous Driving Data Utilization Competition</div>
+              <div class="exp-desc">
+                <p>Engineered a real-time YOLO11 &amp; RT-DETR CCTV object detection pipeline under degraded weather conditions.</p>
+                <p class="honor-links-line">
+                  <a href="https://www.kyeonggi.com/article/20241215580051" target="_blank" rel="noopener noreferrer" class="exp-link">경기일보 인터뷰 ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="https://www.snu.ac.kr/snunow/press?md=v&bbsidx=151465" target="_blank" rel="noopener noreferrer" class="exp-link">서울대 융기원 보도 ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="https://www.etnews.com/20241215000088" target="_blank" rel="noopener noreferrer" class="exp-link">전자신문 ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="https://github.com/Batwan01/Gyeonggi-Autonomous-Driving-Center-Data-Utilization-Competition" target="_blank" rel="noopener noreferrer" class="exp-link">GitHub Code ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="work/gyeonggi-autonomous-detection.html" class="exp-link">Case Study →</a>
+                </p>
+              </div>
+            </div>
+            <div class="exp-date">Dec 2024</div>
+          </article>
+
+          <article class="exp-item">
+            <button type="button" class="cert-thumb-btn" data-cert="msit" title="Inspect Excellence Award certificate">
+              <img src="assets/home/awards/award-msit-excellence.webp" alt="MSIT Excellence Award Certificate" />
+            </button>
+            <div class="exp-body">
+              <a href="work/msit-traffic-light.html" class="exp-org">Kakao Mobility CEO · Ministry of Science and ICT (MSIT)</a>
+              <div class="exp-role">Excellence Award — Autonomous Driving AI Challenge</div>
+              <div class="exp-desc">
+                <p>Built a 14-class vehicle traffic-light recognition pipeline combining MMDetection Co-DINO Swin-L oversampling with Classwise AP fusion.</p>
+                <p class="honor-links-line">
+                  <a href="https://www.newsprime.co.kr/news/article/?no=663522" target="_blank" rel="noopener noreferrer" class="exp-link">시상식 보도 ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="https://github.com/jung0228/2024-Autonomous-Driving-Artificial-Intelligence-Challenge" target="_blank" rel="noopener noreferrer" class="exp-link">GitHub Code ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="work/msit-traffic-light.html" class="exp-link">Case Study →</a>
+                </p>
+              </div>
+            </div>
+            <div class="exp-date">Nov 2024</div>
+          </article>
+
+          <article class="exp-item">
+            <button type="button" class="cert-thumb-btn" data-cert="ksc" title="Inspect Best Paper certificate">
+              <img src="assets/home/awards/award-ksc-bestpaper.webp" alt="KSC Best Paper Certificate" />
+            </button>
+            <div class="exp-body">
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="exp-org">KIISE · Korea Software Congress (Language Engineering)</a>
+              <div class="exp-role">Outstanding Paper Award (Best Paper &amp; Oral)</div>
+              <div class="exp-desc">
+                <p>Constructed a difficulty-stratified prime number reasoning dataset exposing CoT divisibility hallucinations in LLMs.</p>
+                <p class="honor-links-line">
+                  <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="exp-link">DBpia Paper ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer" class="exp-link">Dataset Repo ↗</a>
+                  <span class="honor-sep">·</span>
+                  <a href="work/llm-primality.html" class="exp-link">Case Study →</a>
+                </p>
+              </div>
+            </div>
+            <div class="exp-date">Dec 2023</div>
+          </article>
+
+          <article class="exp-item">
+            <button type="button" class="cert-thumb-btn" data-cert="ssu" title="Inspect Code Challenge certificate">
+              <img src="assets/home/awards/award-ssu-code.webp" alt="SSU Code Challenge Certificate" />
+            </button>
+            <div class="exp-body">
+              <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">School of AI Convergence · Soongsil University</a>
+              <div class="exp-role">Excellence Award — Soongsil AI Convergence Code Challenge</div>
+              <div class="exp-desc">
+                <p>Department-wide algorithmic problem solving competition distinction.</p>
+              </div>
+            </div>
+            <div class="exp-date">Nov 2022</div>
           </article>
         </div>
 
-      <div id="honors" style="margin-top: 2.5rem; padding-top: 2.15rem; border-top: 1px solid var(--line);">
-        <div class="sub-strip-head">
-          <span>Honors &amp; Recognition (5)</span>
-          <span>Click any certificate thumbnail to inspect</span>
+        <div style="margin-top: 2.35rem; padding-top: 2rem; border-top: 1px solid var(--line);">
+          <div class="sub-strip-head">
+            <span>Graduation · Soongsil University (Feb 2026)</span>
+            <span>Click any print to inspect</span>
+          </div>
+          <div id="grad-strip" class="grad-grid"></div>
         </div>
-
-        <div class="honors-grid">
-          <div class="honor-card">
-            <div>
-              <div class="honor-badge">2024 · GRAND AWARD (GOVERNOR OF GYEONGGI)</div>
-              <div class="honor-title">Autonomous Driving Data Utilization Competition</div>
-              <div class="honor-sub">Real-time YOLO CCTV object detection pipeline · Gyeonggi Province · AICT</div>
-              <div class="honor-links">
-                <a href="https://www.kyeonggi.com/article/20241215580051" target="_blank" rel="noopener noreferrer" class="micro-link">경기일보 인터뷰 ↗</a>
-                <a href="https://www.snu.ac.kr/snunow/press?md=v&bbsidx=151465" target="_blank" rel="noopener noreferrer" class="micro-link">서울대 융기원 보도 ↗</a>
-                <a href="https://www.etnews.com/20241215000088" target="_blank" rel="noopener noreferrer" class="micro-link">전자신문 ↗</a>
-                <a href="https://github.com/Batwan01/Gyeonggi-Autonomous-Driving-Center-Data-Utilization-Competition" target="_blank" rel="noopener noreferrer" class="micro-link">Code ↗</a>
-              </div>
-            </div>
-            <button type="button" class="cert-btn" data-cert="gyeonggi" title="Inspect certificate">
-              <img src="assets/home/awards/award-gyeonggi-grand.webp" alt="Gyeonggi Grand Award Certificate" />
-            </button>
-          </div>
-
-          <div class="honor-card">
-            <div>
-              <div class="honor-badge">2024 · EXCELLENCE AWARD (KAKAO MOBILITY CEO)</div>
-              <div class="honor-title">Autonomous Driving AI Challenge (MSIT)</div>
-              <div class="honor-sub">Vehicle traffic-light recognition (MMDetection Co-DINO) · MSIT · IITP · ETRI</div>
-              <div class="honor-links">
-                <a href="https://www.newsprime.co.kr/news/article/?no=663522" target="_blank" rel="noopener noreferrer" class="micro-link">시상식 보도 ↗</a>
-                <a href="https://github.com/jung0228/2024-Autonomous-Driving-Artificial-Intelligence-Challenge" target="_blank" rel="noopener noreferrer" class="micro-link">Code ↗</a>
-              </div>
-            </div>
-            <button type="button" class="cert-btn" data-cert="msit" title="Inspect certificate">
-              <img src="assets/home/awards/award-msit-excellence.webp" alt="MSIT Excellence Award Certificate" />
-            </button>
-          </div>
-
-          <div class="honor-card">
-            <div>
-              <div class="honor-badge">2023 · OUTSTANDING PAPER AWARD</div>
-              <div class="honor-title">Korea Software Congress (KSC) — Language Engineering</div>
-              <div class="honor-sub">Prime number reasoning &amp; CoT evaluation of LLMs · KIISE</div>
-              <div class="honor-links">
-                <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="micro-link">DBpia Paper ↗</a>
-                <a href="work/llm-primality.html" class="micro-link primary">Case Study →</a>
-              </div>
-            </div>
-            <button type="button" class="cert-btn" data-cert="ksc" title="Inspect certificate">
-              <img src="assets/home/awards/award-ksc-bestpaper.webp" alt="KSC Best Paper Certificate" />
-            </button>
-          </div>
-
-          <div class="honor-card">
-            <div>
-              <div class="honor-badge">2022 · EXCELLENCE AWARD</div>
-              <div class="honor-title">Soongsil AI Convergence Code Challenge</div>
-              <div class="honor-sub">Department-wide algorithmic problem solving competition</div>
-            </div>
-            <button type="button" class="cert-btn" data-cert="ssu" title="Inspect certificate">
-              <img src="assets/home/awards/award-ssu-code.webp" alt="SSU Code Challenge Certificate" />
-            </button>
-          </div>
-
-          <div class="honor-card honor-wide">
-            <div>
-              <div class="honor-badge">2026 · ACADEMIC DISTINCTION (RANK #2 / 94)</div>
-              <div class="honor-title">Soongsil University BS in AI Convergence — Graduation Honors</div>
-              <div class="honor-sub">Graduated #2 out of 94 (Salutatorian)</div>
-            </div>
-            <div class="honor-wide-chips" aria-label="Academic and English scores">
-              <span class="case-tag">#2 / 94 · Salutatorian</span>
-              <span class="case-tag">TEPS 330</span>
-              <span class="case-tag">TOEIC 830</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="sub-strip-head">
-          <span>Graduation · Soongsil University (Feb 2026)</span>
-          <span>Click any print to inspect</span>
-        </div>
-        <div id="grad-strip" class="grad-grid"></div>
-      </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         6. SECTION 04 — ATELIER (THINGS I PAINTED)
+         7. SECTION 05 — ATELIER (THINGS I PAINTED)
          ===================================================================== -->
     <section id="beyond" class="page-section reveal-block">
       <div id="atelier" class="container-wide">
         <div class="section-head">
           <div>
-            <div class="section-index">04 — Atelier</div>
+            <div class="section-index">05 — Atelier</div>
             <h2 class="section-title">Things I Painted</h2>
             <p class="section-desc">Acrylic, palette-knife impasto, and ink studies. Click any piece to inspect brushwork and pigment palette.</p>
           </div>
@@ -658,13 +690,13 @@
     </section>
 
     <!-- =====================================================================
-         7. SECTION 05 — KITCHEN (HOMEMADE PASTA)
+         8. SECTION 06 — KITCHEN (HOMEMADE PASTA)
          ===================================================================== -->
     <section id="pasta" class="page-section reveal-block">
       <div class="container-wide">
         <div class="section-head">
           <div>
-            <div class="section-index">05 — Kitchen</div>
+            <div class="section-index">06 — Kitchen</div>
             <h2 class="section-title">Homemade Pasta</h2>
             <p class="section-desc">Garlic, extra-virgin olive oil, starchy pasta water, and whatever protein is waiting in the fridge.</p>
           </div>
@@ -678,13 +710,13 @@
     </section>
 
     <!-- =====================================================================
-         8. SECTION 06 — OFF SCREEN (SNOWBOARDING & JIU-JITSU)
+         9. SECTION 07 — OFF SCREEN (SNOWBOARDING & JIU-JITSU)
          ===================================================================== -->
     <section id="sports" class="page-section reveal-block">
       <div class="container-wide">
         <div class="section-head">
           <div>
-            <div class="section-index">06 — Off Screen</div>
+            <div class="section-index">07 — Off Screen</div>
             <h2 class="section-title">Snowboarding &amp; Jiu-Jitsu</h2>
             <p class="section-desc">Winter carving lines on groomed runs and grip sequences on the mat.</p>
           </div>
@@ -726,13 +758,13 @@
     </section>
 
     <!-- =====================================================================
-         9. SECTION 07 — GUITAR CLIPS
+         10. SECTION 08 — GUITAR CLIPS
          ===================================================================== -->
     <section id="guitar" class="page-section reveal-block">
       <div class="container-wide">
         <div class="section-head">
           <div>
-            <div class="section-index">07 — Acoustic</div>
+            <div class="section-index">08 — Acoustic</div>
             <h2 class="section-title">Guitar Clips</h2>
             <p class="section-desc">Practice takes and acoustic arrangements recorded off the desk.</p>
           </div>
