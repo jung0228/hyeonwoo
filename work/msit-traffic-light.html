@@ -8,11 +8,9 @@
   <script>
     try { if (localStorage.getItem('hw_theme') === 'light') document.documentElement.classList.remove('dark-atelier'); } catch (_) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="case-study.css?v=2" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=3" />
 </head>
 <body>
   <header class="cs-header">
@@ -29,8 +27,8 @@
 
   <main class="wrap">
     <section class="cs-hero">
-      <div class="cs-kicker blue">KAKAO MOBILITY CEO AWARD · MSIT AUTONOMOUS DRIVING AI CHALLENGE 2024</div>
-      <h1 class="cs-title">Vehicle Traffic-Light State Recognition with Co-DINO &amp; Classwise Fusion</h1>
+      <div class="cs-kicker blue">Kakao Mobility CEO Award · MSIT Autonomous Driving AI Challenge 2024</div>
+      <h1 class="cs-title">Vehicle Traffic-Light State Recognition with <span class="nowrap">Co-DINO</span> &amp; Classwise Fusion</h1>
       <p class="cs-dek">
         Built a high-precision 14-class traffic-light detection and state classification system across 26,864 training and 13,505 evaluation frames for the MSIT Autonomous Driving AI Challenge (Vehicle Traffic-Light Track)—combining MMDetection Co-DINO Swin-L, tail-class oversampling, and Classwise AP-weighted ensemble fusion to achieve 0.7362 Test mAP50.
       </p>
@@ -69,20 +67,20 @@
 
     <div class="cs-body">
       <section class="cs-section">
-        <h2><span class="sec-num">01</span> Fine-Grained 14-Class Signal Taxonomy</h2>
+        <h2>Fine-Grained 14-Class Signal Taxonomy</h2>
         <p>
           Traffic-light boxes occupy a tiny spatial footprint in high-resolution road scenes while requiring exact semantic discrimination across <strong>Vehicle</strong> (<code>Go</code>, <code>GoLeft</code>, <code>NoSign</code>, <code>Stop</code>, <code>StopLeft</code>, <code>StopWarning</code>, <code>Warning</code>), <strong>Pedestrian</strong> (<code>Go</code>, <code>NoSign</code>, <code>Stop</code>), and <strong>Bus</strong> (<code>Go</code>, <code>NoSign</code>, <code>Stop</code>, <code>Warning</code>) states. Severe class imbalance heavily suppresses naive single-stage detectors on rare composite states.
         </p>
 
         <div class="grid-2">
-          <div class="fig-card" style="margin:0;">
-            <div class="fig-stage" style="background:#ffffff;">
+          <div class="fig-card">
+            <div class="fig-stage is-paper">
               <img src="../assets/home/portfolio/msit-distribution.webp" alt="14-class object distribution across training frames" />
             </div>
             <div class="fig-cap"><strong>Class Imbalance:</strong> Extreme skew from <code>veh_stop</code> (32,546) down to rare <code>bus_noSign</code> (20) and <code>bus_warning</code> (24).</div>
           </div>
-          <div class="fig-card" style="margin:0;">
-            <div class="fig-stage" style="background:#ffffff;">
+          <div class="fig-card">
+            <div class="fig-stage is-paper">
               <img src="../assets/home/portfolio/msit-ensemble.webp" alt="Co-DINO and Cascade-RCNN Classwise ensemble architecture" />
             </div>
             <div class="fig-cap"><strong>Classwise Pipeline:</strong> Fusing 4 Co-DINO + 2 Cascade-RCNN Swin-L models yields <strong>0.7549 Val / 0.7362 Test mAP50</strong>.</div>
@@ -90,7 +88,7 @@
         </div>
 
         <div class="fig-card">
-          <div class="fig-stage" style="background:#171614;">
+          <div class="fig-stage">
             <img src="../assets/home/portfolio/msit-detection-full.webp" alt="Qualitative traffic light detection results comparing confidence >= 0.5 vs < 0.5 across 14 classes" />
           </div>
           <div class="fig-cap"><strong>Qualitative Inference Check:</strong> High-confidence predictions (<code>Score &gt;= 0.5</code>, left) cleanly isolate overhead vehicle and roadside pedestrian signals vs. filtered low-confidence proposals (right).</div>
@@ -156,7 +154,7 @@
       </section>
 
       <section class="cs-section">
-        <h2><span class="sec-num">02</span> Classwise Validation-AP Ensemble</h2>
+        <h2>Classwise <span class="nowrap">Validation-AP</span> Ensemble</h2>
         <p>
           Standard global box fusion treats every model equally regardless of signal category. We analyzed per-class AP across validation checkpoints using <code>mAP50_calculator.py</code> and implemented <code>class_wise_ensemble.py</code> to weight detector predictions according to each architecture's class-specific strengths across Co-DINO and Cascade-RCNN families.
         </p>

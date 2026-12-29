@@ -8,11 +8,9 @@
   <script>
     try { if (localStorage.getItem('hw_theme') === 'light') document.documentElement.classList.remove('dark-atelier'); } catch (_) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="case-study.css?v=2" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=3" />
 </head>
 <body>
   <header class="cs-header">
@@ -29,7 +27,7 @@
 
   <main class="wrap">
     <section class="cs-hero">
-      <div class="cs-kicker">GRAND AWARD (GOVERNOR OF GYEONGGI) · AICT AUTONOMOUS DRIVING COMPETITION 2024</div>
+      <div class="cs-kicker">Grand Award (Governor of Gyeonggi) · AICT Autonomous Driving Competition 2024</div>
       <h1 class="cs-title">Real-Time Adverse-Weather CCTV Road Object Detection</h1>
       <p class="cs-dek">
         Engineered a weather-resilient 2D CCTV traffic object detection pipeline for the 2nd Gyeonggi Autonomous Driving Data Utilization Competition—combining Multi-label Stratified K-Fold validation, label-ambiguity auditing, Albumentations weather simulation, and FP16 YOLO11 inference to win 1st Place (Governor of Gyeonggi Citation).
@@ -70,13 +68,13 @@
 
     <div class="cs-body">
       <section class="cs-section">
-        <h2><span class="sec-num">01</span> Problem &amp; Pipeline Architecture</h2>
+        <h2>Problem &amp; Pipeline Architecture</h2>
         <p>
           Fixed roadside CCTV cameras face steep domain shifts under heavy rain, snow, fog, and nighttime glare, while long-tail classes such as <code>special_vehicles</code> vs. <code>truck</code> suffer annotation overlap. We built an end-to-end data-centric and weather-augmented detection pipeline across 8 traffic classes (<code>bus</code>, <code>car</code>, <code>sign</code>, <code>truck</code>, <code>human</code>, <code>special_vehicles</code>, <code>taxi</code>, <code>motorcycle</code>).
         </p>
 
         <div class="fig-card">
-          <div class="fig-stage" style="background:#171614;">
+          <div class="fig-stage">
             <img src="../assets/home/portfolio/gyeonggi-cctv.gif" alt="Real-time CCTV object detection and special_vehicles vs. truck label auditing" style="max-height:420px; width:auto;" />
           </div>
           <div class="fig-cap"><strong>Figure 1 — Real-Time CCTV Detection &amp; Label Auditing.</strong> Resolving annotation overlap between <code>special_vehicles</code> and <code>truck</code> while detecting <code>car</code>, <code>human</code>, and road <code>sign</code> instances in adverse weather.</div>
@@ -84,7 +82,7 @@
       </section>
 
       <section class="cs-section">
-        <h2><span class="sec-num">02</span> Engineering Implementation Details</h2>
+        <h2>Engineering Implementation Details</h2>
         <div class="grid-2">
           <div class="card-panel">
             <h4>Data Cleansing &amp; Stratified Splitting</h4>

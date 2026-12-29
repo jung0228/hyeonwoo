@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-atelier">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVLecSumm Case Study — Hyeonwoo Jung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    try { if (localStorage.getItem('hw_theme') === 'light') document.documentElement.classList.remove('dark-atelier'); } catch (_) {}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=3" />
+</head>
+<body>
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="../index.html#portfolio" class="back-link">
+        <span>←</span><span>Back to Portfolio</span>
+      </a>
+      <div class="cs-nav-right">
+        <a href="https://arxiv.org/abs/2612.40574" target="_blank" rel="noopener noreferrer" class="icon-pill">arXiv 2612.40574 ↗</a>
+        <button id="cs-theme-btn" type="button" class="icon-pill icon-btn" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cs-hero">
+      <div class="cs-kicker">arXiv Preprint · 2026 · Co-First Author</div>
+      <h1 class="cs-title">Do Video-LLMs Write Good Lecture Summaries?</h1>
+      <p class="cs-dek">
+        A summary is only as useful as what it keeps. AVLecSumm takes the video away and asks questions that must be answered from the model's summary alone, each labeled by whether the answer was said, shown, or both. A wrong answer then shows which part of the lecture was lost.
+      </p>
+
+      <div class="cs-meta-grid">
+        <div class="metric-box">
+          <div class="metric-val">1,038</div>
+          <div class="metric-lbl">Questions on 395 Lectures</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">72.4%</div>
+          <div class="metric-lbl">Said-Only Questions, with the Video</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">34.1%</div>
+          <div class="metric-lbl">From a One-Pass Summary</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">48.6%</div>
+          <div class="metric-lbl">Same Length, Notes First</div>
+        </div>
+      </div>
+
+      <div class="cs-facts">
+        <span><strong>Team:</strong> NAVER Cloud AI (research internship)</span>
+        <span><strong>Authors:</strong> Hyeonwoo Jung*, Hyunwook Yoon*, Sanghee Park, Jinbae Im, Geewook Kim (* equal contribution)</span>
+        <span><strong>Evaluated Models:</strong> Qwen3-Omni, Nemotron-3-Nano-Omni, Qwen3.6, Gemma-4, EXAONE-4.5</span>
+      </div>
+
+      <div class="cs-links">
+        <a href="https://arxiv.org/abs/2612.40574" target="_blank" rel="noopener noreferrer" class="btn-solid">Paper on arXiv ↗</a>
+        <a href="https://arxiv.org/pdf/2612.40574" target="_blank" rel="noopener noreferrer" class="btn-outline">PDF ↗</a>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <div class="fig-card is-wide">
+        <div class="fig-stage is-paper">
+          <picture>
+            <source media="(max-width: 640px)" srcset="../assets/home/portfolio/avlecsumm-qa.webp" width="1123" height="845" />
+            <img src="../assets/home/portfolio/avlecsumm-overview.webp" width="2400" height="845" alt="A lecturer says GitHub stars grew almost linearly while the chart on screen shows a sharp early jump. The text summary answers when the project launched but gets the growth wrong until the chart frame is placed beside it." />
+          </picture>
+        </div>
+        <div class="fig-cap">
+          <strong>Figure 1 — When Speech and Screen Disagree.</strong> The lecturer calls the growth “almost linear”; the chart shows a sharp early rise. A reader with only the text summary repeats the remark, and one with the frame at 0:10 gets it right. Adapted from <a href="https://archive.fosdem.org/2022/schedule/event/radio_openwifi/" target="_blank" rel="noopener noreferrer">openwifi</a> by Xianjun Jiao, FOSDEM 2022 (<a href="https://creativecommons.org/licenses/by/2.0/be/" target="_blank" rel="noopener noreferrer">CC BY</a>).
+        </div>
+      </div>
+
+      <section class="cs-section">
+        <h2>Problem Diagnosis</h2>
+        <p>
+          People read a lecture summary instead of watching the video, and systems index it in place of the video. Nobody knows in advance what a reader will want from it. Current evaluations miss this in two ways:
+        </p>
+        <ul>
+          <li><strong>The Video Stays in View:</strong> Most video benchmarks ask their questions while the model still has the video. That measures what it understands when asked, not what it keeps when it writes.</li>
+          <li><strong>One Score for Everything:</strong> Question answering from a summary usually ends in a single accuracy number, which does not say whether the speech or the screen was lost.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section">
+        <h2>The Benchmark</h2>
+        <p>
+          395 public lectures and conference talks (235 English, 160 Korean, 231.9 hours, 35.2 minutes on average). Every question has eight options, so chance is 12.5%, and carries two labels: whether it concerns a key point or a detail, and which evidence it needs.
+        </p>
+
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>Audio</h4>
+            <p>Said, never shown. A summary keeps it only if the model listened and wrote it down.</p>
+          </div>
+          <div class="card-panel">
+            <h4>Visual: Text or Picture</h4>
+            <p>Shown, never said. A number in a table can be copied into words; the trend of a curve can only be described, or shown again.</p>
+          </div>
+          <div class="card-panel">
+            <h4>Mixed</h4>
+            <p>Needs both at once, as when the speaker singles out one of several items on the screen.</p>
+          </div>
+          <div class="card-panel">
+            <h4>Either</h4>
+            <p>Both said and shown, so it survives losing one of the two.</p>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage is-paper">
+            <img src="../assets/home/portfolio/avlecsumm-stats.webp" width="1400" height="666" alt="Lecture lengths by language, and the number of questions per evidence type: Either 406, Audio 255, Visual-text 186, Mixed 155, Visual-picture 27" loading="lazy" />
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 2 — AVLecSumm at a Glance.</strong> Lecture length by language, and questions by the evidence they need (nine questions have no evidence type).
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Evaluation Protocol</h2>
+        <p>
+          Five open-weight Video-LLMs of about 30 billion parameters write the summaries, and all five read them. Two omni models hear the lecture; three vision-only models see it without sound. No model gets a transcript. All summaries aim at the same length (1,000 English words or 700 Korean <em>eojeol</em>) and may place up to six frames in the text.
+        </p>
+        <div class="grid-2">
+          <div class="card-panel">
+            <h4>Direct: One Pass</h4>
+            <p>The model takes in the whole lecture at once, as 64 frames plus the audio for omni models, and writes the summary.</p>
+          </div>
+          <div class="card-panel">
+            <h4>Planned: Notes First</h4>
+            <p>It skims the lecture, divides it into three to eight parts, takes notes on each part, and writes the summary from its notes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <h2>Findings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Answering From</th>
+                <th>Only Said</th>
+                <th>Only Shown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The video</td>
+                <td>72.4%</td>
+                <td>60.1%</td>
+              </tr>
+              <tr>
+                <td>Own summary, one pass</td>
+                <td>34.1%</td>
+                <td>36.6%</td>
+              </tr>
+              <tr class="highlight-row is-all">
+                <td>Own summary, notes first</td>
+                <td>48.6%</td>
+                <td>41.8%</td>
+              </tr>
+              <tr>
+                <td>Transcript cut evenly to the same length</td>
+                <td>37.7%</td>
+                <td>27.8%</td>
+              </tr>
+              <tr>
+                <td>Full transcript, more than three times as long</td>
+                <td>92.2%</td>
+                <td>31.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Accuracy of the two omni models. The transcript rows average all five models.</p>
+
+        <div class="callout-box">
+          <strong>Key Takeaways:</strong>
+          <ul>
+            <li><strong>One Pass Is No Better Than a Blind Cut:</strong> For the speech, passages cut evenly from the transcript keep at least as much as the summaries that omni models write in one pass.</li>
+            <li><strong>Notes Keep the Speech:</strong> The same models keep considerably more at the same length when they first take notes on each part, at the cost of more model calls.</li>
+            <li><strong>Frames Keep What Words Cannot:</strong> A few frames beside the text raise every summary, by 4.5 to 5.1 points on average. Questions about pictures gain most, from 16.4% to 31.1%.</li>
+            <li><strong>Still Open:</strong> Even the best of the ten summaries answers only 47.8% of all questions.</li>
+          </ul>
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage is-paper">
+            <img src="../assets/home/portfolio/avlecsumm-budget.webp" width="2000" height="731" alt="Accuracy of Qwen3-Omni and Qwen3.6 summaries of 400 to 3,000 words with 0 to 64 added frames, approaching the accuracy of answering from the video" loading="lazy" />
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 4 — Words and Frames Together.</strong> With 3,000 words and twelve frames, a summary reaches 95% of the accuracy its writer has with the video, at about 0.3% of the size of the video file.
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <div class="fig-stage is-paper">
+            <img src="../assets/home/portfolio/avlecsumm-human.webp" width="1400" height="573" alt="Human ratings of four summary types: short bullets with frames score highest for helpfulness, 3.9 of 5, and for correct answers, 66.7 percent" loading="lazy" />
+          </div>
+          <div class="fig-cap">
+            <strong>Figure 5 — Human Evaluation.</strong> In a small study with ten participants and five Korean lectures, short bullets with frames gave the most correct answers and the highest rating for help, at less than half the length of the long summaries.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="cs-pager" aria-label="Case study navigation">
+      <a href="../index.html#portfolio" class="pager-link">
+        <span class="pager-dir">← Back</span>
+        <span class="pager-name">All Selected Works</span>
+      </a>
+      <a href="tcvp.html" class="pager-link" style="text-align:right;">
+        <span class="pager-dir">Next Case Study →</span>
+        <span class="pager-name">TCVP: Comment-Guided VMR</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="case-study.js?v=2"></script>
+</body>
+</html>

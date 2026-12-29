@@ -8,11 +8,9 @@
   <script>
     try { if (localStorage.getItem('hw_theme') === 'light') document.documentElement.classList.remove('dark-atelier'); } catch (_) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="case-study.css?v=2" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="case-study.css?v=3" />
 </head>
 <body>
   <header class="cs-header">
@@ -28,7 +26,7 @@
 
   <main class="wrap">
     <section class="cs-hero">
-      <div class="cs-kicker blue">JOURNAL OF KIISE 2024 · KSC 2023 BEST PAPER · FIRST AUTHOR</div>
+      <div class="cs-kicker blue">Journal of KIISE 2024 · KSC 2023 Best Paper · First Author</div>
       <h1 class="cs-title">In-Depth Evaluations of Primality Testing Capabilities of Large Language Models</h1>
       <p class="cs-dek">
         Constructed a difficulty-stratified prime number reasoning benchmark to probe whether frontier LLMs (ChatGPT, PaLM 2) perform genuine mathematical verification or rely on superficial memorization and unfaithful Chain-of-Thought steps.
@@ -70,7 +68,7 @@
 
     <div class="cs-body">
       <section class="cs-section">
-        <h2><span class="sec-num">01</span> Motivation &amp; Benchmark Design</h2>
+        <h2>Motivation &amp; Benchmark Design</h2>
         <p>
           Standard arithmetic benchmarks often allow LLMs to succeed via surface-level pattern recall or memorization of common small primes. Primality testing provides a clean, unambiguous testbed where algorithmic correctness scales sharply with <strong>digit length</strong> and <strong>composite factor difficulty</strong> (e.g., semiprimes with large prime factors vs. trivial multiples of 2, 3, or 5).
         </p>
@@ -87,7 +85,7 @@
         </div>
 
         <div class="fig-card">
-          <div class="fig-stage" style="background:#ffffff;">
+          <div class="fig-stage is-paper">
             <img src="../assets/home/portfolio/ksc-not-divisible.webp" alt="KSC 2023 Figure 1 showing ChatGPT evaluating 649 ÷ 11 = 59 as not divisible" style="max-height:460px; width:auto;" />
           </div>
           <div class="fig-cap"><strong>Figure 1 — Chain-of-Thought Divisibility Hallucination (KSC 2023 / Journal of KIISE 2024).</strong> Direct prompting identifies 649 as composite (<code>11 × 59</code>), whereas step-by-step CoT calculates <code>649 ÷ 11 = 59</code> yet concludes <em>(not divisible)</em> and misclassifies 649 as a prime number.</div>
@@ -95,16 +93,16 @@
       </section>
 
       <section class="cs-section">
-        <h2><span class="sec-num">02</span> Quantitative Results (KSC 2023 Presentation)</h2>
+        <h2>Quantitative Results (KSC 2023 Presentation)</h2>
         <div class="grid-2">
-          <div class="fig-card" style="margin:0;">
-            <div class="fig-stage" style="background:#ffffff;">
+          <div class="fig-card">
+            <div class="fig-stage is-paper">
               <img src="../assets/home/portfolio/ksc-prime-acc.webp" alt="Prime number verification accuracy across 2, 3, and 4 digits" />
             </div>
             <div class="fig-cap"><strong>Prime Numbers (Q1–Q4):</strong> High accuracy on 2–3 digits, followed by sharp drop on 4-digit Step-by-Step Composite framing (Q3: 25.40%).</div>
           </div>
-          <div class="fig-card" style="margin:0;">
-            <div class="fig-stage" style="background:#ffffff;">
+          <div class="fig-card">
+            <div class="fig-stage is-paper">
               <img src="../assets/home/portfolio/ksc-composite-acc.webp" alt="Composite number verification accuracy breakdown across digit lengths and factor difficulty" />
             </div>
             <div class="fig-cap"><strong>Composite Numbers (Q1–Q4):</strong> Direct prompting collapses on 4-digit hard composites (Q2: 7.63%, Q4: 8.40%) where multi-step division fails.</div>

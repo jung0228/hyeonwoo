@@ -5,46 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hyeonwoo Jung — AI Researcher</title>
   <meta name="description" content="Hyeonwoo Jung — Multimodal AI Researcher at NAVER Cloud, Incoming KAIST MS Student. Video Moment Retrieval, Vision-Language Evaluation, and Efficient Inference." />
+  <meta name="theme-color" content="#100c13" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script>
-    try { if (localStorage.getItem('hw_theme') === 'light') document.documentElement.classList.remove('dark-atelier'); } catch (_) {}
+    (function (root) {
+      root.classList.add('js');
+      try {
+        if (localStorage.getItem('hw_theme') === 'light') root.classList.remove('dark-atelier');
+        // The entrance plays once per visit, and a link to a section goes straight there.
+        if (location.hash || sessionStorage.getItem('hw_entered')) root.classList.add('skip-intro');
+      } catch (_) {}
+    })(document.documentElement);
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
 
-  <link rel="stylesheet" href="assets/home/style.css?v=29" />
+  <link rel="stylesheet" href="assets/home/style.css?v=30" />
 </head>
 <body class="intro-locked">
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- =======================================================================
-       0. STUDIO ENTRANCE
+       0. ENTRANCE
+       My painting "Night Walk" comes alive: the lamp goes on, she walks up to it,
+       and the wall and the name are painted behind her.
        ======================================================================= -->
-  <div id="studio-intro" role="dialog" aria-label="Workspace entrance">
-    <div class="intro-halo" aria-hidden="true"></div>
-    <div class="intro-cone" aria-hidden="true"></div>
-    <div class="intro-motes" aria-hidden="true">
-      <span class="intro-mote" style="left:41%; top:46%; animation-delay:0s;"></span>
-      <span class="intro-mote" style="left:58%; top:50%; animation-delay:0.8s;"></span>
-      <span class="intro-mote" style="left:46%; top:62%; animation-delay:1.4s;"></span>
-      <span class="intro-mote" style="left:54%; top:39%; animation-delay:2.1s;"></span>
+  <div id="studio-intro" role="dialog" aria-label="Entrance">
+    <img class="scene-colour on-light" src="assets/home/painted/wall-night.webp" width="2400" height="720" alt="" loading="lazy" />
+    <div class="container scene-name on-light" aria-hidden="true">
+      <p class="hero-name">Hyeonwoo <span class="hero-name-line">Jung <span class="hero-ko" lang="ko">정현우</span></span></p>
     </div>
-    <div class="intro-wash" aria-hidden="true"></div>
+    <div class="scene-unpainted" aria-hidden="true"></div>
 
-    <div class="intro-topbar">
-      <span class="intro-coord">Seoul · Multimodal AI</span>
-      <button id="intro-skip-btn" type="button" class="intro-skip">
-        <span>Enter</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </button>
-    </div>
-
-    <div class="intro-center">
-      <div id="pendant-wrap" class="pendant-wrap" title="Click to illuminate">
-        <svg class="pendant-svg" viewBox="0 0 200 220" aria-hidden="true">
+    <div class="scene-lamp">
+      <img class="lamp-halo on-light" src="assets/home/painted/lamp-halo.webp" width="680" height="680" alt="" loading="lazy" />
+      <button id="pendant-wrap" type="button" class="lamp" aria-label="Turn on the lamp">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
           <defs>
             <linearGradient id="brass-socket" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#6e5633" />
@@ -52,57 +49,55 @@
               <stop offset="65%" stop-color="#f2dda6" />
               <stop offset="100%" stop-color="#5c4729" />
             </linearGradient>
-            <radialGradient id="pendant-lit-fill" cx="50%" cy="46%" r="54%">
-              <stop offset="0%" stop-color="#fffdf2" stop-opacity="0.96" />
-              <stop offset="45%" stop-color="#fde68a" stop-opacity="0.52" />
-              <stop offset="100%" stop-color="#d97706" stop-opacity="0.1" />
+            <radialGradient id="pendant-lit-fill" cx="50%" cy="50%" r="56%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#fff3cf" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#ffd577" stop-opacity="0.85" />
             </radialGradient>
-            <filter id="pendant-glow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="4.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
           </defs>
-          <line x1="100" y1="-200" x2="100" y2="70" stroke="#47423a" stroke-width="2" />
+          <line x1="100" y1="-1200" x2="100" y2="70" stroke="#4a4150" stroke-width="2.4" />
           <rect x="88" y="68" width="24" height="10" rx="2" fill="url(#brass-socket)" />
           <path d="M 85 78 L 115 78 L 118 96 L 82 96 Z" fill="url(#brass-socket)" />
-          <line x1="84" y1="84" x2="116" y2="84" stroke="rgba(20,16,12,0.4)" stroke-width="1" />
-          <line x1="83" y1="90" x2="117" y2="90" stroke="rgba(20,16,12,0.4)" stroke-width="1" />
-          <line x1="117" y1="86" x2="127" y2="86" stroke="#a68a58" stroke-width="1.2" />
-          <line x1="127" y1="86" x2="127" y2="144" stroke="#a68a58" stroke-width="1.2" stroke-dasharray="1.5 3.5" stroke-linecap="round" />
-          <circle cx="127" cy="149" r="3.4" fill="url(#brass-socket)" />
-          <path id="pendant-glass" d="M 83 96 C 60 112, 55 148, 66 174 C 74 192, 86 204, 100 204 C 114 204, 126 192, 134 174 C 145 148, 140 112, 117 96 Z" stroke-width="1.4" />
-          <path d="M 74 120 C 69 135, 70 154, 77 169" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round" />
-          <line x1="100" y1="96" x2="100" y2="132" stroke="rgba(200,190,175,0.42)" stroke-width="1.2" />
-          <path id="pendant-filament" d="M 91 132 L 91 162 C 91 168, 96 168, 97 156 C 98 146, 102 146, 103 156 C 104 168, 109 168, 109 162 L 109 132" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 84h32M83 90h34" stroke="rgba(20,16,12,0.45)" stroke-width="1.2" />
+          <path d="M117 86h10v58" fill="none" stroke="#a68a58" stroke-width="1.3" stroke-dasharray="1.6 3.4" stroke-linecap="round" />
+          <circle cx="127" cy="149" r="3.6" fill="url(#brass-socket)" />
+          <path class="lamp-glass" d="M 83 96 C 60 112, 55 148, 66 174 C 74 192, 86 204, 100 204 C 114 204, 126 192, 134 174 C 145 148, 140 112, 117 96 Z" />
+          <path class="lamp-wire" d="M100 96v36M91 132v30c0 6 5 6 6-6 1-10 5-10 6 0 1 12 6 12 6 6v-30" />
+          <g class="on-light">
+            <path d="M 83 96 C 60 112, 55 148, 66 174 C 74 192, 86 204, 100 204 C 114 204, 126 192, 134 174 C 145 148, 140 112, 117 96 Z" fill="url(#pendant-lit-fill)" stroke="#e8a13a" stroke-width="2.4" />
+            <path d="M91 128v34c0 6 5 6 6-6 1-10 5-10 6 0 1 12 6 12 6 6v-34" fill="none" stroke="#e8a13a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
         </svg>
-      </div>
+      </button>
+      <p id="intro-footer-hint" class="scene-hint">Click the lamp to turn it on</p>
+    </div>
 
-      <div class="intro-lockup">
-        <div class="intro-eyebrow">Multimodal AI · Video Understanding · Engineering</div>
-        <h2 class="intro-name">Hyeonwoo Jung</h2>
-        <div class="intro-sub">정현우 · Research Portfolio &amp; Atelier</div>
-        <div class="intro-progress-track" aria-hidden="true">
-          <div class="intro-progress-fill"></div>
-        </div>
+    <div class="scene-floor on-light">
+      <img class="scene-pool" src="assets/home/painted/lamp-pool.webp" width="1000" height="220" alt="" loading="lazy" />
+    </div>
+    <div class="walker">
+      <img class="walker-shadow" src="assets/home/painted/walker-shadow.webp" width="618" height="900" alt="" loading="lazy" />
+      <div class="walker-figure">
+        <img class="walker-back" src="assets/home/painted/walker-back.webp" width="618" height="900" alt="" loading="lazy" />
+        <img class="walker-front" src="assets/home/painted/walker-front.webp" width="618" height="900" alt="" loading="lazy" />
+        <img class="walker-body" src="assets/home/painted/walker-body.webp" width="618" height="900" alt="" loading="lazy" />
       </div>
     </div>
 
-    <div id="intro-footer-hint" class="intro-footer-hint">ILLUMINATING WORKSPACE · CLICK ANYWHERE TO ENTER</div>
+    <div class="container scene-line on-light">
+      <p><strong>Research Portfolio &amp; Atelier</strong> Multimodal&nbsp;AI<span class="scene-dot"> · </span>Video&nbsp;Understanding · Engineering</p>
+    </div>
+    <div class="container scene-top">
+      <button id="intro-skip-btn" type="button" class="btn">Enter</button>
+    </div>
   </div>
 
   <!-- =======================================================================
        1. HEADER
        ======================================================================= -->
-  <header class="site-header">
+  <header id="site-header" class="site-header on-hero">
     <div class="container header-inner">
-      <a href="#top" class="brand-link">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Hyeonwoo Jung</span>
-        <span class="brand-role">AI Researcher</span>
-      </a>
+      <a href="#top" class="brand-link">Hyeonwoo Jung</a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="#experience" data-section="experience">Experience</a>
@@ -111,94 +106,91 @@
         <a href="#portfolio" data-section="portfolio">Portfolio</a>
         <a href="#beyond" data-section="beyond">Beyond Lab</a>
         <span class="nav-sep" aria-hidden="true"></span>
-        <a href="blog/index.html" class="nav-ext">Blog ↗</a>
-        <a href="knowledge.html" class="nav-ext">Knowledge Map ↗</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="knowledge.html">Knowledge Map</a>
       </nav>
 
       <div class="header-actions">
-        <button id="replay-intro-btn" type="button" class="icon-pill icon-btn" title="Replay entrance" aria-label="Replay entrance">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+        <button id="replay-intro-btn" type="button" class="icon-btn" title="Replay entrance" aria-label="Replay entrance">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
         </button>
 
-        <button id="theme-toggle" type="button" class="icon-pill icon-btn" aria-label="Switch to light theme" title="Toggle light / dark theme">
-          <svg id="icon-moon" style="display:none;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch to light theme" title="Toggle light / dark theme">
+          <svg id="icon-moon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
 
-        <button id="mobile-nav-btn" type="button" class="icon-pill icon-btn mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <button id="mobile-nav-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
 
-    <div id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
-      <div class="mobile-drawer-grid">
-        <a href="#experience"><span>01. Experience</span><span>↓</span></a>
-        <a href="#honors"><span>02. Awards</span><span>↓</span></a>
-        <a href="#research"><span>03. Research</span><span>↓</span></a>
-        <a href="#portfolio"><span>04. Portfolio (4)</span><span>↓</span></a>
-        <a href="#beyond"><span>05. Beyond Lab</span><span>↓</span></a>
-        <a href="blog/index.html"><span>Research Blog</span><span>↗</span></a>
-        <a href="knowledge.html"><span>Knowledge Map</span><span>↗</span></a>
-        <a href="assets/cv.pdf?v=2" target="_blank" rel="noopener noreferrer"><span>CV (PDF)</span><span>↗</span></a>
+    <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="container">
+        <a href="#experience">Experience</a>
+        <a href="#honors">Awards</a>
+        <a href="#research">Research</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#beyond">Beyond Lab</a>
+        <a href="blog/index.html">Research Blog</a>
+        <a href="knowledge.html">Knowledge Map</a>
+        <a href="assets/cv.pdf?v=2" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main id="top">
     <!-- =====================================================================
-         2. HERO SECTION (RESEARCHER-FIRST)
+         2. HERO
          ===================================================================== -->
-    <section class="hero-section">
-      <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-status" data-hero-stagger style="transition-delay: 0ms;">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>NAVER Cloud Multimodal Intern · Incoming KAIST AI Computing MS (Mar 2027)</span>
-          </div>
+    <section id="hero" class="hero" aria-label="Introduction">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-name">Hyeonwoo <span class="hero-name-line">Jung <span class="hero-ko" lang="ko">정현우</span></span></h1>
 
-          <div class="hero-title-wrap">
-            <h1 class="hero-title" data-hero-stagger style="transition-delay: 30ms;">
-              Hyeonwoo Jung
-            </h1>
-          </div>
-
-          <p class="hero-subtitle" data-hero-stagger style="transition-delay: 60ms;">
-            Multimodal AI Researcher · Video Understanding &amp; Vision-Language Systems
+          <p class="hero-lead">
+            <strong>Multimodal AI Researcher</strong>
+            Video Understanding &amp; Vision-Language Systems
           </p>
 
-          <p class="hero-bio" data-hero-stagger style="transition-delay: 90ms;">
-            I am a research intern on the Multimodal Foundation Team at <strong>NAVER Cloud</strong>, building video evaluation suites and large-scale benchmark pipelines for HyperCLOVA X Omni. Starting March 2027, I will join <strong>KAIST AI Computing</strong> (<a href="https://ic.kaist.ac.kr/" target="_blank" rel="noopener noreferrer" class="bio-link"><strong>ICLab</strong></a>) as an MS student, fortunate to be advised by <a href="https://ic.kaist.ac.kr/" target="_blank" rel="noopener noreferrer" class="bio-link"><strong>Prof. Uichin Lee</strong></a>. Previously, I was an undergraduate research intern at <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="bio-link"><strong>KAIST DAVIAN Lab</strong></a> (advised by <strong>Prof. Jaegul Choo</strong>) and <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="bio-link"><strong>Soongsil HUMANE Lab</strong></a> (advised by <strong>Prof. Kunwoo Park</strong>), graduating <strong>#2 of 94</strong> (GPA 4.32 / 4.50) from Soongsil University.
+          <p class="hero-bio">
+            I am a research intern on the Multimodal Foundation Team at <strong>NAVER Cloud</strong>, building video evaluation suites and large-scale benchmark pipelines for HyperCLOVA X Omni. Starting March 2027, I will join <strong>KAIST AI Computing</strong> (<a href="https://ic.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">ICLab</a>) as an MS student, fortunate to be advised by <a href="https://ic.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Prof. Uichin Lee</a>. Previously, I was an undergraduate research intern at <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST DAVIAN Lab</a> (advised by <strong>Prof. Jaegul Choo</strong>) and <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer">Soongsil HUMANE Lab</a> (advised by <strong>Prof. Kunwoo Park</strong>), graduating <strong>#2 of 94</strong> (GPA 4.32 / 4.50) from Soongsil University.
           </p>
+
+          <div class="palette-pick" role="group" aria-labelledby="palette-label">
+            <p id="palette-label" class="palette-label">This page takes its colours from my paintings</p>
+            <button type="button" class="pick" data-theme-pick="dark" aria-pressed="true">
+              <img src="assets/home/canvas/night-walk.webp" width="396" height="401" alt="" />
+              <span>Night Walk</span>
+            </button>
+            <button type="button" class="pick" data-theme-pick="light" aria-pressed="false">
+              <img src="assets/home/canvas/beach.webp" width="444" height="642" alt="" />
+              <span>Shoreline &amp;<br>Umbrella</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Researcher Milestone Portrait -->
-        <div class="stack-column" data-hero-stagger style="transition-delay: 80ms;">
-          <div class="stack-stage" id="hero-stack"></div>
-        </div>
-      </div>
+        <figure class="hero-portrait">
+          <button id="hero-portrait-btn" type="button" class="window" aria-label="Enlarge graduation photo">
+            <span class="window-view"><img src="assets/home/grad-solo.jpg" width="540" height="720" alt="Hyeonwoo Jung in a graduation gown on the Soongsil University field, holding a diploma and pink flowers" /></span>
+          </button>
+          <figcaption><strong>Graduation · #2 / 94</strong> Soongsil Univ. 2026</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- =====================================================================
-         3. SECTION 01 — RESEARCH EXPERIENCE
+         3. RESEARCH EXPERIENCE
          ===================================================================== -->
-    <section id="experience" class="page-section reveal-block">
+    <section id="experience" class="section">
       <div class="container">
-        <div class="section-head" style="margin-bottom:2rem;">
-          <div>
-            <div class="section-index">01 — Experience &amp; Education</div>
-            <h2 class="section-title">Research Experience</h2>
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <a href="assets/cv.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <span class="mono" style="font-size:0.74rem;">CV (PDF) ↗</span>
-            </a>
-            <a href="https://drive.google.com/file/d/1VmHXfVPNmmqK_spvw3m3g0x4TVdqsApm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              <span class="mono" style="font-size:0.74rem;">Drive Archive ↗</span>
-            </a>
-          </div>
+        <div class="section-head">
+          <h2>Research Experience</h2>
+          <p class="link-line">
+            <a href="assets/cv.pdf?v=2" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            <a href="https://drive.google.com/file/d/1VmHXfVPNmmqK_spvw3m3g0x4TVdqsApm/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Drive Archive</a>
+          </p>
         </div>
 
         <div class="exp-list">
@@ -211,7 +203,7 @@
               <div class="exp-role">Incoming MS Student</div>
               <div class="exp-desc">
                 <p>Incoming graduate research in human-centered &amp; interactive multimodal AI systems.</p>
-                <p>Advised by <a href="https://ic.kaist.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Uichin Lee</a></p>
+                <p>Advised by <a href="https://ic.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Prof. Uichin Lee</a></p>
               </div>
             </div>
             <div class="exp-date">Mar 2027 – Incoming</div>
@@ -226,6 +218,7 @@
               <div class="exp-role">Research Intern · Multimodal Foundation Team</div>
               <div class="exp-desc">
                 <p>Building video evaluation suites and large-scale benchmark pipelines for HyperCLOVA X Omni.</p>
+                <p>Built AVLecSumm, a benchmark of what Video-LLM lecture summaries keep of speech and screen (Co-First Author, arXiv Preprint).</p>
               </div>
             </div>
             <div class="exp-date">Sep 2026 – Present</div>
@@ -240,7 +233,7 @@
               <div class="exp-role">Undergraduate Research Intern</div>
               <div class="exp-desc">
                 <p>Designed TCVP, a timestamped-comment-guided multimodal Video Moment Retrieval benchmark (1st Author, arXiv Preprint).</p>
-                <p>Advised by <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Jaegul Choo</a></p>
+                <p>Advised by <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer">Prof. Jaegul Choo</a></p>
               </div>
             </div>
             <div class="exp-date">Apr 2025 – Jun 2026</div>
@@ -255,612 +248,515 @@
               <div class="exp-role">Undergraduate Researcher</div>
               <div class="exp-desc">
                 <p>Published an in-depth audit of LLM primality testing &amp; CoT faithfulness (Journal of KIISE 2024, KSC 2023 Best Paper) and a multilingual CLIP news image representativeness framework (KCC 2023).</p>
-                <p>Advised by <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer" class="exp-link">Prof. Kunwoo Park</a></p>
+                <p>Advised by <a href="https://ssu-humane.github.io/" target="_blank" rel="noopener noreferrer">Prof. Kunwoo Park</a></p>
               </div>
             </div>
             <div class="exp-date">Mar 2023 – Apr 2024</div>
           </article>
         </div>
 
-        <div class="exp-subsection">
-          <div class="exp-sub-head">
-            <h3 class="exp-sub-title">Education</h3>
-          </div>
+        <h3 class="exp-sub-title">Education</h3>
 
-          <div class="exp-list">
-            <article class="exp-item">
-              <div class="exp-logo is-emblem">
-                <img src="assets/home/logos/ssu.png" alt="Soongsil University logo" />
-              </div>
-              <div class="exp-body">
-                <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil University</a>
-                <div class="exp-role">B.S. in AI Convergence · Salutatorian (#2 / 94)</div>
-                <div class="exp-desc">
-                  <p>College of IT · GPA 4.32 / 4.50 (95.9 / 100.0).</p>
-                </div>
-              </div>
-              <div class="exp-date">Mar 2021 – Feb 2026</div>
-            </article>
-
-            <article class="exp-item">
-              <div class="exp-logo is-emblem">
-                <img src="assets/home/logos/boostcamp.png" alt="BoostCamp AI Tech logo" />
-              </div>
-              <div class="exp-body">
-                <a href="https://boostcamp.connect.or.kr/" target="_blank" rel="noopener noreferrer" class="exp-org is-naver">NAVER Connect Foundation</a>
-                <div class="exp-role">BoostCamp AI Tech 7th · Computer Vision Track</div>
-                <div class="exp-desc">
-                  <p>Completed intensive CV training across object detection, segmentation, diffusion synthesis, and multimodal retrieval.</p>
-                </div>
-              </div>
-              <div class="exp-date">Aug 2024 – Feb 2025</div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         4. SECTION 02 — AWARDS
-         ===================================================================== -->
-    <section id="honors" class="page-section reveal-block">
-      <div class="container">
-        <div class="section-head" style="margin-bottom:2rem;">
-          <div>
-            <div class="section-index">02 — Distinctions</div>
-            <h2 class="section-title">Awards</h2>
-            <p class="section-desc">National AI competition citations, conference best paper honors, and academic distinction. Click any certificate to inspect.</p>
-          </div>
-        </div>
-
-        <div class="exp-list honor-list">
+        <div class="exp-list">
           <article class="exp-item">
-            <button type="button" class="cert-thumb-btn" data-cert="grad" title="Inspect Department Honor Award certificate">
-              <img src="assets/home/awards/award-ssu-honors.webp" alt="Soongsil University Department Honor Award Certificate" />
-            </button>
+            <div class="exp-logo is-emblem">
+              <img src="assets/home/logos/ssu.png" alt="Soongsil University logo" />
+            </div>
             <div class="exp-body">
-              <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">President of Soongsil University</a>
-              <div class="exp-role">Graduation Honors — Department Honor Award (#2 / 94, Salutatorian)</div>
+              <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">Soongsil University</a>
+              <div class="exp-role">B.S. in AI Convergence · Salutatorian (#2 / 94)</div>
               <div class="exp-desc">
-                <p>Awarded the Department Honor Certificate (학과(부) 우등상, No. 2025-384) upon graduating #2 out of 94 in B.S. AI Convergence · Language Proficiency: TEPS 330, TOEIC 830.</p>
+                <p>College of IT · GPA 4.32 / 4.50 (95.9 / 100.0).</p>
               </div>
             </div>
-            <div class="exp-date">Feb 2026</div>
+            <div class="exp-date">Mar 2021 – Feb 2026</div>
           </article>
 
           <article class="exp-item">
-            <button type="button" class="cert-thumb-btn" data-cert="gyeonggi" title="Inspect Grand Award certificate">
-              <img src="assets/home/awards/award-gyeonggi-grand.webp" alt="Gyeonggi Grand Award Certificate" />
-            </button>
+            <div class="exp-logo is-wide">
+              <img src="assets/home/logos/boostcamp.png" alt="BoostCamp AI Tech logo" />
+            </div>
             <div class="exp-body">
-              <a href="work/gyeonggi-autonomous-detection.html" class="exp-org">Governor of Gyeonggi · AICT Autonomous Driving Center</a>
-              <div class="exp-role">Grand Award (1st Place) — Autonomous Driving Data Utilization Competition</div>
+              <a href="https://boostcamp.connect.or.kr/" target="_blank" rel="noopener noreferrer" class="exp-org is-naver">NAVER Connect Foundation</a>
+              <div class="exp-role">BoostCamp AI Tech 7th · Computer Vision Track</div>
               <div class="exp-desc">
-                <p>Engineered a real-time YOLO11 &amp; RT-DETR CCTV object detection pipeline under degraded weather conditions.</p>
-                <p class="honor-links-line">
-                  <a href="https://www.kyeonggi.com/article/20241215580051" target="_blank" rel="noopener noreferrer" class="exp-link">경기일보 인터뷰 ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="https://www.snu.ac.kr/snunow/press?md=v&bbsidx=151465" target="_blank" rel="noopener noreferrer" class="exp-link">서울대 융기원 보도 ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="https://www.etnews.com/20241215000088" target="_blank" rel="noopener noreferrer" class="exp-link">전자신문 ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="https://github.com/Batwan01/Gyeonggi-Autonomous-Driving-Center-Data-Utilization-Competition" target="_blank" rel="noopener noreferrer" class="exp-link">GitHub Code ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="work/gyeonggi-autonomous-detection.html" class="exp-link">Case Study →</a>
-                </p>
+                <p>Completed intensive CV training across object detection, segmentation, diffusion synthesis, and multimodal retrieval.</p>
               </div>
             </div>
-            <div class="exp-date">Dec 2024</div>
-          </article>
-
-          <article class="exp-item">
-            <button type="button" class="cert-thumb-btn" data-cert="msit" title="Inspect Excellence Award certificate">
-              <img src="assets/home/awards/award-msit-excellence.webp" alt="MSIT Excellence Award Certificate" />
-            </button>
-            <div class="exp-body">
-              <a href="work/msit-traffic-light.html" class="exp-org">Kakao Mobility CEO · Ministry of Science and ICT (MSIT)</a>
-              <div class="exp-role">Excellence Award — Autonomous Driving AI Challenge</div>
-              <div class="exp-desc">
-                <p>Built a 14-class vehicle traffic-light recognition pipeline combining MMDetection Co-DINO Swin-L oversampling with Classwise AP fusion.</p>
-                <p class="honor-links-line">
-                  <a href="https://www.newsprime.co.kr/news/article/?no=663522" target="_blank" rel="noopener noreferrer" class="exp-link">시상식 보도 ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="https://github.com/jung0228/2024-Autonomous-Driving-Artificial-Intelligence-Challenge" target="_blank" rel="noopener noreferrer" class="exp-link">GitHub Code ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="work/msit-traffic-light.html" class="exp-link">Case Study →</a>
-                </p>
-              </div>
-            </div>
-            <div class="exp-date">Nov 2024</div>
-          </article>
-
-          <article class="exp-item">
-            <button type="button" class="cert-thumb-btn" data-cert="ksc" title="Inspect Best Paper certificate">
-              <img src="assets/home/awards/award-ksc-bestpaper.webp" alt="KSC Best Paper Certificate" />
-            </button>
-            <div class="exp-body">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="exp-org">KIISE · Korea Software Congress (Language Engineering)</a>
-              <div class="exp-role">Outstanding Paper Award (Best Paper &amp; Oral)</div>
-              <div class="exp-desc">
-                <p>Constructed a difficulty-stratified prime number reasoning dataset exposing CoT divisibility hallucinations in LLMs.</p>
-                <p class="honor-links-line">
-                  <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="exp-link">DBpia Paper ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer" class="exp-link">Dataset Repo ↗</a>
-                  <span class="honor-sep">·</span>
-                  <a href="work/llm-primality.html" class="exp-link">Case Study →</a>
-                </p>
-              </div>
-            </div>
-            <div class="exp-date">Dec 2023</div>
-          </article>
-
-          <article class="exp-item">
-            <button type="button" class="cert-thumb-btn" data-cert="ssu" title="Inspect Code Challenge certificate">
-              <img src="assets/home/awards/award-ssu-code.webp" alt="SSU Code Challenge Certificate" />
-            </button>
-            <div class="exp-body">
-              <a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer" class="exp-org">School of AI Convergence · Soongsil University</a>
-              <div class="exp-role">Excellence Award — Soongsil AI Convergence Code Challenge</div>
-              <div class="exp-desc">
-                <p>Department-wide algorithmic problem solving competition distinction.</p>
-              </div>
-            </div>
-            <div class="exp-date">Nov 2022</div>
+            <div class="exp-date">Aug 2024 – Feb 2025</div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         5. SECTION 03 — RESEARCH & PUBLICATIONS
+         4. AWARDS
          ===================================================================== -->
-    <section id="research" class="page-section reveal-block">
+    <section id="honors" class="section">
       <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-index">03 — Focus &amp; Papers</div>
-          <h2 class="section-title">Research &amp; Publications</h2>
+        <div class="section-head">
+          <h2>Awards</h2>
+          <p class="section-desc">National AI competition citations, conference best paper honors, and academic distinction. Click any certificate to inspect.</p>
+        </div>
+
+        <div class="award-wall">
+          <article class="award">
+            <button type="button" class="cert" data-cert="grad" aria-label="Inspect Department Honor Award certificate">
+              <img src="assets/home/awards/award-ssu-honors-public.webp" width="799" height="1200" alt="Soongsil University Department Honor Award Certificate" loading="lazy" />
+            </button>
+            <div class="award-label">
+              <h3>Graduation Honors — Department Honor Award (#2 / 94, Salutatorian)</h3>
+              <p class="award-by"><a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer">President of Soongsil University</a> <span class="award-date">Feb 2026</span></p>
+              <p>Awarded the Department Honor Certificate (<span lang="ko">학과(부) 우등상</span>, No. 2025-384) upon graduating #2 out of 94 in B.S. AI Convergence · Language Proficiency: TEPS 330, TOEIC 830.</p>
+            </div>
+          </article>
+
+          <article class="award is-grand">
+            <button type="button" class="cert" data-cert="gyeonggi" aria-label="Inspect Grand Award certificate">
+              <img src="assets/home/awards/award-gyeonggi-grand.webp" width="847" height="1200" alt="Gyeonggi Grand Award Certificate" loading="lazy" />
+            </button>
+            <div class="award-label">
+              <h3>Grand Award (1st Place) — Autonomous Driving Data Utilization Competition</h3>
+              <p class="award-by"><a href="work/gyeonggi-autonomous-detection.html">Governor of Gyeonggi · AICT Autonomous Driving Center</a> <span class="award-date">Dec 2024</span></p>
+              <p>Engineered a real-time YOLO11 &amp; RT-DETR CCTV object detection pipeline under degraded weather conditions.</p>
+              <p class="link-line">
+                <a href="work/gyeonggi-autonomous-detection.html">Case Study</a>
+                <a href="https://github.com/Batwan01/Gyeonggi-Autonomous-Driving-Center-Data-Utilization-Competition" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+                <a href="https://www.kyeonggi.com/article/20241215580051" target="_blank" rel="noopener noreferrer" lang="ko">경기일보 인터뷰</a>
+                <a href="https://www.snu.ac.kr/snunow/press?md=v&bbsidx=151465" target="_blank" rel="noopener noreferrer" lang="ko">서울대 융기원 보도</a>
+                <a href="https://www.etnews.com/20241215000088" target="_blank" rel="noopener noreferrer" lang="ko">전자신문</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="award">
+            <button type="button" class="cert" data-cert="msit" aria-label="Inspect Excellence Award certificate">
+              <img src="assets/home/awards/award-msit-excellence.webp" width="860" height="1200" alt="MSIT Excellence Award Certificate" loading="lazy" />
+            </button>
+            <div class="award-label">
+              <h3>Excellence Award — Autonomous Driving AI Challenge</h3>
+              <p class="award-by"><a href="work/msit-traffic-light.html">Kakao Mobility CEO · Ministry of Science and ICT (MSIT)</a> <span class="award-date">Nov 2024</span></p>
+              <p>Built a 14-class vehicle traffic-light recognition pipeline combining MMDetection Co-DINO Swin-L oversampling with Classwise AP fusion.</p>
+              <p class="link-line">
+                <a href="work/msit-traffic-light.html">Case Study</a>
+                <a href="https://github.com/jung0228/2024-Autonomous-Driving-Artificial-Intelligence-Challenge" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+                <a href="https://www.newsprime.co.kr/news/article/?no=663522" target="_blank" rel="noopener noreferrer" lang="ko">시상식 보도</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="award">
+            <button type="button" class="cert" data-cert="ksc" aria-label="Inspect Best Paper certificate">
+              <img src="assets/home/awards/award-ksc-bestpaper.webp" width="837" height="1200" alt="KSC Best Paper Certificate" loading="lazy" />
+            </button>
+            <div class="award-label">
+              <h3>Outstanding Paper Award (Best Paper &amp; Oral)</h3>
+              <p class="award-by"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer">KIISE · Korea Software Congress (Language Engineering)</a> <span class="award-date">Dec 2023</span></p>
+              <p>Constructed a difficulty-stratified prime number reasoning dataset exposing CoT divisibility hallucinations in LLMs.</p>
+              <p class="link-line">
+                <a href="work/llm-primality.html">Case Study</a>
+                <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer">DBpia Paper</a>
+                <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer">Dataset Repo</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="award">
+            <button type="button" class="cert" data-cert="ssu" aria-label="Inspect Code Challenge certificate">
+              <img src="assets/home/awards/award-ssu-code.webp" width="833" height="1200" alt="SSU Code Challenge Certificate" loading="lazy" />
+            </button>
+            <div class="award-label">
+              <h3>Excellence Award — Soongsil AI Convergence Code Challenge</h3>
+              <p class="award-by"><a href="https://ssu.ac.kr/" target="_blank" rel="noopener noreferrer">School of AI Convergence · Soongsil University</a> <span class="award-date">Nov 2022</span></p>
+              <p>Department-wide algorithmic problem solving competition distinction.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. RESEARCH & PUBLICATIONS
+         ===================================================================== -->
+    <section id="research" class="section">
+      <div class="container research-grid">
+        <div class="research-side">
+          <h2>Research &amp; Publications</h2>
           <p class="section-desc">Bridging multimodal grounding, evaluation fidelity, and efficient inference pipelines.</p>
-        </div>
-        <a href="knowledge.html" class="btn-secondary">
-          <span class="mono" style="font-size:0.74rem;">Explore 95-Node Knowledge Map ↗</span>
-        </a>
-      </div>
 
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <div class="pillar-num">PILLAR 01</div>
-          <h3 class="pillar-title">Video &amp; Omni-Modal Understanding</h3>
-          <p class="pillar-desc">Designing timestamp-grounded benchmarks, audio-visual modality gating, and intent-aligned evaluation suites for long video and omni-modal models.</p>
-        </article>
-        <article class="pillar-card">
-          <div class="pillar-num">PILLAR 02</div>
-          <h3 class="pillar-title">Efficient Inference &amp; Systems</h3>
-          <p class="pillar-desc">Scaling VLM captioning and vector retrieval through distributed inference, adaptive frame sampling, and memory-conscious training/loss design.</p>
-        </article>
-        <article class="pillar-card">
-          <div class="pillar-num">PILLAR 03</div>
-          <h3 class="pillar-title">Data-Centric &amp; Reasoning AI</h3>
-          <p class="pillar-desc">Auditing label noise, synthesizing structured training data with diffusion models, and probing mathematical Chain-of-Thought faithfulness in LLMs.</p>
-        </article>
-      </div>
+          <div class="focus">
+            <h3>Video &amp; Omni-Modal Understanding</h3>
+            <p>Designing timestamp-grounded benchmarks, audio-visual modality gating, and intent-aligned evaluation suites for long video and omni-modal models.</p>
+            <h3>Efficient Inference &amp; Systems</h3>
+            <p>Scaling VLM captioning and vector retrieval through distributed inference, adaptive frame sampling, and memory-conscious training/loss design.</p>
+            <h3>Data-Centric &amp; Reasoning AI</h3>
+            <p>Auditing label noise, synthesizing structured training data with diffusion models, and probing mathematical Chain-of-Thought faithfulness in LLMs.</p>
+          </div>
 
-      <div class="pub-ledger">
-        <div class="pub-ledger-head">
-          <span>Publications (4)</span>
-          <span>First Author on 3 / 4</span>
+          <p class="link-line"><a href="knowledge.html">Explore 95-Node Knowledge Map</a></p>
         </div>
 
-        <article class="pub-row">
-          <div class="pub-top">
-            <span class="pub-venue">arXiv Preprint · 2026</span>
-            <span class="mono" style="font-size:0.68rem; color:var(--muted);">KAIST DAVIAN Lab</span>
-          </div>
-          <div class="pub-title">TCVP: A Practical Pipeline for Video Moment Retrieval Datasets Leveraging Timestamped Video Comments</div>
-          <div class="pub-authors"><strong>Hyeonwoo Jung</strong>, Junha Song, Seungbin Yang, SunYoung Park, Jong-Hyeon Lee, Jaegul Choo</div>
-          <div class="pub-actions">
-            <a href="work/tcvp.html" class="micro-link primary">Case Study →</a>
-            <a href="blog/posts/tcvp.html" class="micro-link">Korean Paper Note ↗</a>
-            <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer" class="micro-link">KAIST DAVIAN Lab ↗</a>
-          </div>
-        </article>
+        <div class="pubs">
+          <p class="pubs-count"><strong>5 publications</strong> First author on 4</p>
 
-        <article class="pub-row">
-          <div class="pub-top">
-            <span class="pub-venue blue">Journal of KIISE · 2024</span>
-            <span class="mono" style="font-size:0.68rem; color:var(--muted);">Domestic Journal</span>
-          </div>
-          <div class="pub-title">In-Depth Evaluations of the Primality Testing Capabilities of Large Language Models: with a Focus on ChatGPT and PaLM 2</div>
-          <div class="pub-authors"><strong>Hyeonwoo Jung</strong>, Kunwoo Park</div>
-          <div class="pub-actions">
-            <a href="work/llm-primality.html" class="micro-link primary">Case Study →</a>
-            <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11909406" target="_blank" rel="noopener noreferrer" class="micro-link">DBpia Paper ↗</a>
-            <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003107209" target="_blank" rel="noopener noreferrer" class="micro-link">KCI Article ↗</a>
-            <a href="https://github.com/jung0228/LLM-prime-evaluation" target="_blank" rel="noopener noreferrer" class="micro-link">GitHub Code ↗</a>
-            <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer" class="micro-link">Dataset Repo ↗</a>
-          </div>
-        </article>
+          <article class="pub">
+            <h3>Do Video-LLMs Write Good Lecture Summaries? Measuring What They Keep of Speech and Screen</h3>
+            <p class="pub-authors"><strong>Hyeonwoo Jung</strong>*, Hyunwook Yoon*, Sanghee Park, Jinbae Im, Geewook Kim <span class="pub-note">* Equal contribution</span></p>
+            <p class="pub-venue"><strong>arXiv Preprint · 2026</strong> NAVER Cloud AI</p>
+            <p class="link-line">
+              <a href="work/avlecsumm.html">Case Study</a>
+              <a href="https://arxiv.org/abs/2612.40574" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <a href="https://arxiv.org/pdf/2612.40574" target="_blank" rel="noopener noreferrer">PDF</a>
+            </p>
+          </article>
 
-        <article class="pub-row">
-          <div class="pub-top">
-            <span class="pub-venue blue">Korea Software Congress (KSC) · 2023 · Best Paper &amp; Oral</span>
-            <span class="mono" style="font-size:0.68rem; color:var(--muted);">Domestic Conference</span>
-          </div>
-          <div class="pub-title">In-Depth Evaluations of the Primality Testing Capabilities of Large Language Models</div>
-          <div class="pub-authors"><strong>Hyeonwoo Jung</strong>, Kunwoo Park</div>
-          <div class="pub-actions">
-            <a href="work/llm-primality.html" class="micro-link primary">Case Study →</a>
-            <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer" class="micro-link">DBpia Paper ↗</a>
-            <a href="https://github.com/jung0228/LLM-prime-evaluation" target="_blank" rel="noopener noreferrer" class="micro-link">GitHub Code ↗</a>
-            <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer" class="micro-link">Dataset Repo ↗</a>
-          </div>
-        </article>
+          <article class="pub">
+            <h3>TCVP: A Practical Pipeline for Video Moment Retrieval Datasets Leveraging Timestamped Video Comments</h3>
+            <p class="pub-authors"><strong>Hyeonwoo Jung</strong>, Junha Song, Seungbin Yang, SunYoung Park, Jong-Hyeon Lee, Jaegul Choo</p>
+            <p class="pub-venue"><strong>arXiv Preprint · 2026</strong> KAIST DAVIAN Lab</p>
+            <p class="link-line">
+              <a href="work/tcvp.html">Case Study</a>
+              <a href="blog/posts/tcvp.html">Korean Paper Note</a>
+              <a href="https://davian.kaist.ac.kr" target="_blank" rel="noopener noreferrer">KAIST DAVIAN Lab</a>
+            </p>
+          </article>
 
-        <article class="pub-row">
-          <div class="pub-top">
-            <span class="pub-venue">Korea Computer Congress (KCC) · 2023</span>
-            <span class="mono" style="font-size:0.68rem; color:var(--muted);">Domestic Conference</span>
-          </div>
-          <div class="pub-title">A Multilingual CLIP-based Contrastive Learning Framework for Understanding News Image Representativeness</div>
-          <div class="pub-authors">Yejun Yoon, <strong>Hyeonwoo Jung</strong>, Seunghyun Yoon, Kunwoo Park</div>
-          <div class="pub-actions">
-            <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11488140" target="_blank" rel="noopener noreferrer" class="micro-link">DBpia Paper ↗</a>
-          </div>
-        </article>
-      </div>
+          <article class="pub">
+            <h3>In-Depth Evaluations of the Primality Testing Capabilities of Large Language Models: with a Focus on ChatGPT and PaLM 2</h3>
+            <p class="pub-authors"><strong>Hyeonwoo Jung</strong>, Kunwoo Park</p>
+            <p class="pub-venue"><strong>Journal of KIISE · 2024</strong> Domestic Journal</p>
+            <p class="link-line">
+              <a href="work/llm-primality.html">Case Study</a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11909406" target="_blank" rel="noopener noreferrer">DBpia Paper</a>
+              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003107209" target="_blank" rel="noopener noreferrer">KCI Article</a>
+              <a href="https://github.com/jung0228/LLM-prime-evaluation" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+              <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer">Dataset Repo</a>
+            </p>
+          </article>
+
+          <article class="pub">
+            <h3>In-Depth Evaluations of the Primality Testing Capabilities of Large Language Models</h3>
+            <p class="pub-authors"><strong>Hyeonwoo Jung</strong>, Kunwoo Park</p>
+            <p class="pub-venue"><strong>Korea Software Congress (KSC) · 2023 · Best Paper &amp; Oral</strong> Domestic Conference</p>
+            <p class="link-line">
+              <a href="work/llm-primality.html">Case Study</a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705105" target="_blank" rel="noopener noreferrer">DBpia Paper</a>
+              <a href="https://github.com/jung0228/LLM-prime-evaluation" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+              <a href="https://github.com/ssu-humane/LLM-Primality-Testing" target="_blank" rel="noopener noreferrer">Dataset Repo</a>
+            </p>
+          </article>
+
+          <article class="pub">
+            <h3>A Multilingual CLIP-based Contrastive Learning Framework for Understanding News Image Representativeness</h3>
+            <p class="pub-authors">Yejun Yoon, <strong>Hyeonwoo Jung</strong>, Seunghyun Yoon, Kunwoo Park</p>
+            <p class="pub-venue"><strong>Korea Computer Congress (KCC) · 2023</strong> Domestic Conference</p>
+            <p class="link-line">
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11488140" target="_blank" rel="noopener noreferrer">DBpia Paper</a>
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         6. SECTION 04 — SELECTED WORKS
+         6. SELECTED WORKS
          ===================================================================== -->
-    <section id="portfolio" class="page-section reveal-block">
+    <section id="portfolio" class="section">
       <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-index">04 — Portfolio</div>
-          <h2 class="section-title">Selected Works</h2>
+        <div class="section-head">
+          <h2>Selected Works</h2>
           <p class="section-desc">Click any project to read the dedicated case study—architecture, ablations, metrics, and engineering trade-offs.</p>
+          <div class="choices" role="group" aria-label="Filter projects">
+            <button type="button" data-port-cat="all" class="portfolio-filter-btn choice active" aria-pressed="true">All <span>5</span></button>
+            <button type="button" data-port-cat="research" class="portfolio-filter-btn choice" aria-pressed="false">Multimodal &amp; LLM <span>3</span></button>
+            <button type="button" data-port-cat="vision" class="portfolio-filter-btn choice" aria-pressed="false">Autonomous &amp; Vision <span>2</span></button>
+          </div>
         </div>
 
-        <div class="filter-pills">
-          <button type="button" data-port-cat="all" class="portfolio-filter-btn filter-pill active">All · 4</button>
-          <button type="button" data-port-cat="research" class="portfolio-filter-btn filter-pill">Multimodal &amp; LLM · 2</button>
-          <button type="button" data-port-cat="vision" class="portfolio-filter-btn filter-pill">Autonomous &amp; Vision · 2</button>
+        <div class="works">
+          <a href="work/avlecsumm.html" class="case-card work-lecture" data-port-cat="research">
+            <div class="work-fig on-paper">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/home/portfolio/avlecsumm-qa-phone.webp" width="638" height="650" />
+                <img src="assets/home/portfolio/avlecsumm-qa.webp" width="1123" height="845" alt="Two questions answered from a lecture summary alone: the launch date survives in the text, the shape of the growth curve only with the chart frame" loading="lazy" />
+              </picture>
+            </div>
+            <div class="work-text">
+              <h3>AVLecSumm: What Lecture Summaries Keep</h3>
+              <p class="work-by">NAVER Cloud AI · arXiv Preprint</p>
+              <p class="work-sum">1,038 questions on 395 English and Korean lectures, answered from the model's summary alone and labeled by whether the answer was said, shown, or both.</p>
+              <p class="work-fact"><strong>72.4% → 34.1%</strong> on what was only said, from the video to a one-pass summary</p>
+            </div>
+          </a>
+
+          <a href="work/tcvp.html" class="case-card work-tcvp" data-port-cat="research">
+            <div class="work-fig on-paper"><img src="blog/posts/img/tcvp/fig2_overview.jpg" width="3268" height="1068" alt="TCVP pipeline: a timestamped comment on a video, frame and audio captions scored against it, and the search query generated from them" loading="lazy" /></div>
+            <div class="work-text">
+              <h3>TCVP: Comment-Guided VMR Pipeline</h3>
+              <p class="work-by">KAIST DAVIAN Lab · arXiv Preprint</p>
+              <p class="work-sum">Automated VMR benchmark construction using ±9s modality-gated YouTube timestamp comments and Qwen2.5-Omni / GPT-4.1.</p>
+              <p class="work-fact"><strong>95%</strong> human preference for the selected moments</p>
+            </div>
+          </a>
+
+          <a href="work/gyeonggi-autonomous-detection.html" class="case-card work-cctv" data-port-cat="vision">
+            <div class="work-fig"><img src="assets/home/portfolio/gyeonggi-cctv.gif" width="270" height="396" alt="Gyeonggi CCTV real-time object detection showing car, truck, human, and road sign" loading="lazy" /></div>
+            <div class="work-text">
+              <h3>Adverse-Weather CCTV Object Detection</h3>
+              <p class="work-by">Gyeonggi AICT · Governor's Citation</p>
+              <p class="work-sum">Real-time 8-class YOLO11 &amp; RT-DETR CCTV pipeline with label-confusion auditing, synthetic rain/fog augmentation, and FP16 inference.</p>
+              <p class="work-fact"><strong>1st place</strong> Grand Award</p>
+            </div>
+          </a>
+
+          <a href="work/msit-traffic-light.html" class="case-card work-light" data-port-cat="vision">
+            <div class="work-fig"><img src="assets/home/portfolio/msit-detection.webp" width="378" height="220" alt="Co-DINO traffic-light detection output on Korean road scene" loading="lazy" /></div>
+            <div class="work-text">
+              <h3>Vehicle Traffic-Light Detection (Co-DINO)</h3>
+              <p class="work-by">MSIT AI Challenge · Excellence Award</p>
+              <p class="work-sum">14-class traffic-light recognition across 26,864 frames pairing MMDetection Co-DINO Swin-L oversampling with Classwise AP fusion.</p>
+              <p class="work-fact"><strong>0.7362</strong> test mAP50</p>
+            </div>
+          </a>
+
+          <a href="work/llm-primality.html" class="case-card work-prime" data-port-cat="research">
+            <div class="work-text">
+              <h3>LLM Primality Testing Evaluation</h3>
+              <p class="work-by">Journal of KIISE 2024 · KSC Best Paper</p>
+              <p class="work-sum">Difficulty-stratified prime reasoning dataset exposing CoT mathematical hallucinations and digit-length breakdown in LLMs.</p>
+              <p class="work-fact"><strong>649 ÷ 11 = 59</strong> and ChatGPT still calls 649 prime</p>
+            </div>
+            <div class="work-fig on-paper"><img src="assets/home/portfolio/ksc-not-divisible.webp" width="967" height="1125" alt="ChatGPT CoT primality hallucination example: 649 divided by 11 equals 59 (not divisible)" loading="lazy" /></div>
+          </a>
         </div>
-      </div>
-
-      <div class="portfolio-grid">
-        <!-- 1. TCVP -->
-        <a href="work/tcvp.html" class="case-card" data-port-cat="research">
-          <div class="case-visual light-bg">
-            <img src="blog/posts/img/tcvp/fig2_overview.jpg" alt="TCVP Pipeline Architecture" loading="lazy" />
-            <span class="case-metric-badge">95% Human Pref.</span>
-          </div>
-          <div class="case-body">
-            <div class="case-kicker">KAIST DAVIAN Lab · arXiv Preprint</div>
-            <h3 class="case-title">TCVP: Comment-Guided VMR Pipeline</h3>
-            <p class="case-summary">Automated VMR benchmark construction using ±9s modality-gated YouTube timestamp comments and Qwen2.5-Omni / GPT-4.1.</p>
-            <div class="case-tags">
-              <span class="case-tag">Qwen2.5-Omni</span>
-              <span class="case-tag">Modality Gating</span>
-              <span class="case-tag">VMR</span>
-            </div>
-            <div class="case-foot">
-              <span>Read Case Study</span><span>→</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 2. Gyeonggi Autonomous Driving CCTV Detection -->
-        <a href="work/gyeonggi-autonomous-detection.html" class="case-card" data-port-cat="vision">
-          <div class="case-visual dark-contain">
-            <img src="assets/home/portfolio/gyeonggi-cctv.gif" alt="Gyeonggi CCTV real-time object detection showing car, truck, human, and road sign" loading="lazy" />
-            <span class="case-metric-badge">Grand Award · 1st</span>
-          </div>
-          <div class="case-body">
-            <div class="case-kicker">Gyeonggi AICT · Governor's Citation</div>
-            <h3 class="case-title">Adverse-Weather CCTV Object Detection</h3>
-            <p class="case-summary">Real-time 8-class YOLO11 &amp; RT-DETR CCTV pipeline with label-confusion auditing, synthetic rain/fog augmentation, and FP16 inference.</p>
-            <div class="case-tags">
-              <span class="case-tag">YOLO11 FP16</span>
-              <span class="case-tag">Albumentations</span>
-              <span class="case-tag">Grand Award</span>
-            </div>
-            <div class="case-foot">
-              <span>Read Case Study</span><span>→</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 3. MSIT Traffic-Light Recognition -->
-        <a href="work/msit-traffic-light.html" class="case-card" data-port-cat="vision">
-          <div class="case-visual">
-            <img src="assets/home/portfolio/msit-detection.webp" alt="Co-DINO traffic-light detection output on Korean road scene" loading="lazy" />
-            <span class="case-metric-badge">0.7362 mAP50</span>
-          </div>
-          <div class="case-body">
-            <div class="case-kicker blue">MSIT AI Challenge · Excellence Award</div>
-            <h3 class="case-title">Vehicle Traffic-Light Detection (Co-DINO)</h3>
-            <p class="case-summary">14-class traffic-light recognition across 26,864 frames pairing MMDetection Co-DINO Swin-L oversampling with Classwise AP fusion.</p>
-            <div class="case-tags">
-              <span class="case-tag">Co-DINO Swin-L</span>
-              <span class="case-tag">Classwise Ens.</span>
-              <span class="case-tag">26.8K Frames</span>
-            </div>
-            <div class="case-foot">
-              <span>Read Case Study</span><span>→</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- 4. LLM Primality Testing -->
-        <a href="work/llm-primality.html" class="case-card" data-port-cat="research">
-          <div class="case-visual light-bg">
-            <img src="assets/home/portfolio/ksc-not-divisible.webp" alt="ChatGPT CoT primality hallucination example: 649 divided by 11 equals 59 (not divisible)" loading="lazy" />
-            <span class="case-metric-badge">KSC Best Paper</span>
-          </div>
-          <div class="case-body">
-            <div class="case-kicker blue">Journal of KIISE 2024 · KSC Best Paper</div>
-            <h3 class="case-title">LLM Primality Testing Evaluation</h3>
-            <p class="case-summary">Difficulty-stratified prime reasoning dataset exposing CoT mathematical hallucinations and digit-length breakdown in LLMs.</p>
-            <div class="case-tags">
-              <span class="case-tag">LLM Evaluation</span>
-              <span class="case-tag">CoT Faithfulness</span>
-              <span class="case-tag">1st Author</span>
-            </div>
-            <div class="case-foot">
-              <span>Read Case Study</span><span>→</span>
-            </div>
-          </div>
-        </a>
-      </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         CHAPTER II — BEYOND THE LAB (WORK / PERSONAL DIVIDER)
+         PART II — BEYOND THE LAB
+         The walker steps from the wall onto the pavement of her own painting.
          ===================================================================== -->
-    <div id="beyond" class="beyond-chapter reveal-block">
-      <div class="container beyond-chapter-inner">
-        <div>
-          <div class="beyond-chapter-kicker">Part II · Beyond the Lab</div>
-          <h2 class="beyond-chapter-title">Life Outside Research</h2>
-          <p class="beyond-chapter-desc">Off the clock — canvas, homemade pasta, mountain runs, jiu-jitsu mat, and acoustic guitar.</p>
-        </div>
-        <nav class="beyond-quick-nav" aria-label="Hobby sections">
-          <a href="#atelier" class="beyond-pill">05 · Atelier ↓</a>
-          <a href="#pasta" class="beyond-pill">06 · Kitchen ↓</a>
-          <a href="#sports" class="beyond-pill">07 · Sports ↓</a>
-          <a href="#guitar" class="beyond-pill">08 · Guitar ↓</a>
-        </nav>
+    <section id="beyond" class="beyond" aria-labelledby="beyond-title">
+      <img class="beyond-colour is-night" src="assets/home/painted/wall-night.webp" width="2400" height="720" alt="" loading="lazy" />
+      <img class="beyond-colour is-shore" src="assets/home/painted/wall-shore.webp" width="2400" height="720" alt="" loading="lazy" />
+      <div class="container beyond-wall">
+        <p class="beyond-part">Part II · Beyond the Lab</p>
+        <h2 id="beyond-title">Life Outside Research</h2>
       </div>
-    </div>
+      <div class="beyond-floor">
+        <div class="container">
+          <div class="walker">
+            <img class="walker-shadow" src="assets/home/painted/walker-shadow.webp" width="618" height="900" alt="" loading="lazy" />
+            <div class="walker-figure">
+              <img class="walker-back" src="assets/home/painted/walker-back.webp" width="618" height="900" alt="" loading="lazy" />
+              <img class="walker-front" src="assets/home/painted/walker-front.webp" width="618" height="900" alt="" loading="lazy" />
+              <img class="walker-body" src="assets/home/painted/walker-body.webp" width="618" height="900" alt="The walker from my painting Night Walk: yellow beanie, blue jacket, red bag and red sneakers" loading="lazy" />
+            </div>
+          </div>
+          <p class="beyond-desc">Off the clock — canvas, homemade pasta, mountain runs, jiu-jitsu mat, and acoustic guitar.</p>
+          <nav class="beyond-nav" aria-label="Hobby sections">
+            <a href="#atelier">Atelier</a>
+            <a href="#pasta">Kitchen</a>
+            <a href="#sports">Sports</a>
+            <a href="#guitar">Guitar</a>
+          </nav>
+        </div>
+      </div>
+    </section>
 
     <!-- =====================================================================
-         7. SECTION 05 — ATELIER (THINGS I PAINTED)
+         7. ATELIER
          ===================================================================== -->
-    <section id="atelier" class="page-section beyond-section reveal-block">
-      <div class="container-wide">
+    <section id="atelier" class="section">
+      <div class="container">
         <div class="section-head">
-          <div>
-            <div class="section-index">Beyond Lab · 05 — Atelier</div>
-            <h2 class="section-title">Things I Painted</h2>
-            <p class="section-desc">Acrylic, palette-knife impasto, and ink studies. Click any piece to inspect brushwork and pigment palette.</p>
-          </div>
-
+          <h2>Things I Painted</h2>
+          <p class="section-desc">Acrylic, palette-knife impasto, and ink studies. Click any piece to inspect brushwork and pigment palette.</p>
           <div class="atelier-controls">
-            <div class="gallery-toolbar">
-              <button type="button" data-art-cat="all" class="art-filter-btn filter-pill active">All · 12</button>
-              <button type="button" data-art-cat="concept" class="art-filter-btn filter-pill">Figures &amp; Ink · 4</button>
-              <button type="button" data-art-cat="nature" class="art-filter-btn filter-pill">Landscapes · 8</button>
+            <div class="choices" role="group" aria-label="Filter paintings">
+              <button type="button" data-art-cat="all" class="art-filter-btn choice active" aria-pressed="true">All <span>12</span></button>
+              <button type="button" data-art-cat="concept" class="art-filter-btn choice" aria-pressed="false">Figures &amp; Ink <span>4</span></button>
+              <button type="button" data-art-cat="nature" class="art-filter-btn choice" aria-pressed="false">Landscapes <span>8</span></button>
             </div>
-            <div class="gallery-toolbar">
-              <button id="scatter-art-btn" type="button" class="icon-pill">Shuffle</button>
-              <button id="art-view-toggle" type="button" class="icon-pill"><span id="art-view-label">Grid</span></button>
+            <div class="btn-row">
+              <button id="scatter-art-btn" type="button" class="btn">Shuffle</button>
+              <button id="art-view-toggle" type="button" class="btn"><span id="art-view-label">Grid</span></button>
             </div>
           </div>
         </div>
 
-        <div id="atelier-spotlight" class="atelier-spotlight">
-          <div class="spotlight-card">
+        <div id="atelier-spotlight" class="spotlight">
+          <div class="spotlight-piece">
             <button id="spotlight-inspect-btn" type="button" class="spotlight-canvas" aria-label="Inspect painting fullscreen">
-              <img id="spotlight-img" src="" alt="" />
+              <img id="spotlight-img" src="data:," alt="" />
             </button>
-            <div class="spotlight-body">
-              <div class="spotlight-meta-row">
-                <span id="spotlight-idx" class="mono" style="font-size:0.68rem; color:var(--muted);">NO. 01 / 12</span>
-                <button id="spotlight-zoom-btn" type="button" class="icon-pill" style="height:26px; padding:0 0.6rem; font-size:0.65rem;">Inspect ↗</button>
+            <div class="spotlight-label">
+              <div aria-live="polite">
+                <h3 id="spotlight-title"></h3>
+                <p id="spotlight-medium" class="spotlight-medium"></p>
+                <p id="spotlight-note"></p>
               </div>
-              <h3 id="spotlight-title" class="spotlight-title"></h3>
-              <p id="spotlight-note" class="spotlight-note"></p>
               <div class="spotlight-foot">
-                <div id="spotlight-swatches" class="swatch-row"></div>
-                <div class="stack-nav-group">
-                  <button id="spotlight-prev-btn" type="button" class="stack-btn" aria-label="Previous painting">←</button>
-                  <button id="spotlight-next-btn" type="button" class="stack-btn" aria-label="Next painting">NEXT →</button>
+                <div id="spotlight-swatches" class="dabs" aria-hidden="true"></div>
+                <span id="spotlight-idx" class="spotlight-idx"></span>
+                <div class="btn-row">
+                  <button id="spotlight-prev-btn" type="button" class="btn is-square" aria-label="Previous painting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+                  <button id="spotlight-next-btn" type="button" class="btn is-square" aria-label="Next painting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                 </div>
               </div>
             </div>
           </div>
-          <div id="atelier-wall" class="atelier-wall" aria-label="Painting index"></div>
+          <div id="atelier-wall" class="wall" role="group" aria-label="All paintings"></div>
         </div>
 
-        <div id="atelier-grid" class="gallery-grid" style="display:none;"></div>
+        <div id="atelier-grid" class="wall is-grid" hidden></div>
       </div>
     </section>
 
     <!-- =====================================================================
-         8. SECTION 06 — KITCHEN (HOMEMADE PASTA)
+         8. KITCHEN
          ===================================================================== -->
-    <section id="pasta" class="page-section beyond-section reveal-block">
-      <div class="container-wide">
+    <section id="pasta" class="section">
+      <div class="container">
         <div class="section-head">
-          <div>
-            <div class="section-index">Beyond Lab · 06 — Kitchen</div>
-            <h2 class="section-title">Homemade Pasta</h2>
-            <p class="section-desc">Garlic, extra-virgin olive oil, starchy pasta water, and whatever protein is waiting in the fridge.</p>
-          </div>
+          <h2>Homemade Pasta</h2>
+          <p class="section-desc">Garlic, extra-virgin olive oil, starchy pasta water, and whatever protein is waiting in the fridge.</p>
         </div>
 
-        <div id="pasta-featured" class="pasta-featured"></div>
-        <div id="pasta-grid" class="gallery-grid pasta-grid"></div>
+        <div id="pasta-featured"></div>
+        <div id="pasta-grid" class="plates"></div>
       </div>
     </section>
 
     <!-- =====================================================================
-         9. SECTION 07 — OFF SCREEN (SNOWBOARDING & JIU-JITSU)
+         9. OFF SCREEN (SNOWBOARDING & JIU-JITSU)
          ===================================================================== -->
-    <section id="sports" class="page-section beyond-section reveal-block">
-      <div class="container-wide">
+    <section id="sports" class="section">
+      <div class="container">
         <div class="section-head">
-          <div>
-            <div class="section-index">Beyond Lab · 07 — Off Screen</div>
-            <h2 class="section-title">Snowboarding &amp; Jiu-Jitsu</h2>
-            <p class="section-desc">Winter carving lines on groomed runs and grip sequences on the mat.</p>
-          </div>
+          <h2>Snowboarding &amp; Jiu-Jitsu</h2>
+          <p class="section-desc">Winter carving lines on groomed runs and grip sequences on the mat.</p>
         </div>
 
-        <div class="split-12">
-          <div class="col-6 feature-panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-kicker">Snowboarding</div>
-                <h3 id="snow-title" class="panel-title">Carving Runs</h3>
-              </div>
-              <div class="mode-group">
-                <button type="button" data-snow-idx="0" class="snow-btn mode-btn active">Carving</button>
-                <button type="button" data-snow-idx="1" class="snow-btn mode-btn">Birch Run</button>
-                <button type="button" data-snow-idx="2" class="snow-btn mode-btn">Deck POV</button>
-              </div>
-            </div>
-            <div class="video-stage">
-              <video id="snow-video" controls playsinline preload="metadata" poster="assets/home/snow-preview.webp">
-                <source id="snow-source" src="assets/home/snow-carving.mp4" type="video/mp4" />
+        <div class="runs">
+          <figure class="clip" style="--ratio: 1">
+            <div class="clip-stage">
+              <video data-loop controls loop playsinline preload="none" poster="assets/home/snow-preview.webp" width="480" height="480" aria-label="Carving Runs">
+                <source src="assets/home/snow-carving.mp4" type="video/mp4" />
               </video>
             </div>
-            <p id="snow-desc" style="margin:0; font-size:0.78rem; color:var(--muted);">Linking carved turns down early-morning groomers.</p>
-          </div>
-
-          <div class="col-6 feature-panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-kicker blue">Brazilian Jiu-Jitsu</div>
-                <h3 class="panel-title">Time on the Mat</h3>
-              </div>
-              <span class="mono" style="font-size:0.66rem; color:var(--muted);">Gi · Sparring · Drills</span>
+            <figcaption><h3>Carving Runs</h3><p>Linking carved turns down early-morning groomers.</p></figcaption>
+          </figure>
+          <figure class="clip" style="--ratio: .75">
+            <div class="clip-stage">
+              <video data-loop controls loop playsinline preload="none" poster="assets/home/snow-tree-preview.webp" width="480" height="640" aria-label="Birch Tree Run">
+                <source src="assets/home/snow-tree-run.mp4" type="video/mp4" />
+              </video>
             </div>
-            <div id="bjj-grid" class="bjj-showcase"></div>
+            <figcaption><h3>Birch Tree Run</h3><p>Cruising quietly through snowy birch trees.</p></figcaption>
+          </figure>
+          <figure class="clip" style="--ratio: 1.048">
+            <div class="clip-stage">
+              <video data-loop controls loop playsinline preload="none" poster="assets/home/snow-deck-preview.webp" width="480" height="458" aria-label="Deck POV">
+                <source src="assets/home/snow-deck-pov.mp4#t=1.8" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption><h3>Deck POV</h3><p>First-person board perspective on fresh winter snow.</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="mat">
+          <div class="mat-text">
+            <h3>Time on the Mat</h3>
+            <p>Brazilian Jiu-Jitsu: Gi, sparring, drills.</p>
           </div>
+          <div id="bjj-grid" class="mat-photos"></div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         10. SECTION 08 — GUITAR CLIPS
+         10. GUITAR
          ===================================================================== -->
-    <section id="guitar" class="page-section beyond-section reveal-block">
-      <div class="container-wide">
+    <section id="guitar" class="section">
+      <div class="container">
         <div class="section-head">
-          <div>
-            <div class="section-index">Beyond Lab · 08 — Acoustic</div>
-            <h2 class="section-title">Guitar Clips</h2>
-            <p class="section-desc">Practice takes and acoustic arrangements recorded off the desk.</p>
-          </div>
+          <h2>Guitar Clips</h2>
+          <p class="section-desc">Practice takes and acoustic arrangements recorded off the desk.</p>
         </div>
 
-        <div class="split-12">
-          <div class="col-6 feature-panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-kicker">Clip 01 · Aug 2025</div>
-                <h3 class="panel-title">Practice Take</h3>
-              </div>
-              <a href="https://drive.google.com/file/d/1A7ymJIlprCseY65XeGhIU5oaaql1pHkN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="micro-link">Drive ↗</a>
+        <div class="tracks">
+          <figure class="clip">
+            <div id="guitar-drive-stage" class="clip-stage is-cover">
+              <img src="assets/home/guitar-cover-preview.webp" width="1280" height="799" alt="Close-up of an acoustic guitar body, preview of the J-POP cover" loading="lazy" />
+              <button type="button" class="btn play-btn" data-drive-embed="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/preview">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                Play J-POP Cover
+              </button>
             </div>
-            <div class="video-stage is-wide">
-              <video id="guitar-video" controls playsinline preload="metadata" poster="assets/home/guitar-preview.webp">
+            <figcaption>
+              <h3>J-POP Cover</h3>
+              <p>Full cover recording, Jun 2026. Plays from Google Drive, or <a href="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">open it there</a>.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="clip">
+            <div class="clip-stage">
+              <video id="guitar-video" controls playsinline preload="none" poster="assets/home/guitar-preview.webp" width="406" height="216" aria-label="Practice Take">
                 <source src="assets/home/guitar-practice.mp4" type="video/mp4" />
               </video>
             </div>
-            <div class="mono" style="font-size:0.68rem; color:var(--muted); display:flex; justify-content:space-between;">
-              <span>Acoustic Practice</span><span>Aug 2025</span>
-            </div>
-          </div>
-
-          <div class="col-6 feature-panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-kicker blue">Clip 02 · Jun 2026</div>
-                <h3 class="panel-title">J-POP Cover</h3>
-              </div>
-              <a href="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="micro-link">Open in Drive ↗</a>
-            </div>
-            <div id="guitar-drive-stage" class="video-stage is-wide">
-              <img class="drive-preview-img" src="assets/home/guitar-cover-preview.webp" alt="J-POP Acoustic Cover preview" />
-              <div class="drive-overlay">
-                <span class="drive-poster-badge mono">GOOGLE DRIVE · ACOUSTIC COVER</span>
-                <button type="button" class="drive-play-btn" data-drive-embed="https://drive.google.com/file/d/1ZADKW2_7VnpPKmcJIFnL2XzJf1G18DWw/preview">
-                  <span>▶</span>
-                  <span>Play J-POP Cover</span>
-                </button>
-              </div>
-            </div>
-            <div class="mono" style="font-size:0.68rem; color:var(--muted); display:flex; justify-content:space-between;">
-              <span>Full Cover Recording</span><span>Jun 2026</span>
-            </div>
-          </div>
+            <figcaption>
+              <h3>Practice Take</h3>
+              <p>Acoustic practice, Aug 2025. Also <a href="https://drive.google.com/file/d/1A7ymJIlprCseY65XeGhIU5oaaql1pHkN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">on Drive</a>.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- =====================================================================
-         7. FOOTER
-         ===================================================================== -->
-    <footer class="container site-footer">
-      <div class="mono">© 2026 Hyeonwoo Jung · junghw3333@gmail.com</div>
-      <div class="footer-links">
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Hyeonwoo Jung · <a href="mailto:junghw3333@gmail.com">junghw3333@gmail.com</a></p>
+      <p class="link-line">
         <a href="work/tcvp.html">TCVP Case Study</a>
         <a href="blog/index.html">Research Blog</a>
         <a href="knowledge.html">Knowledge Map</a>
         <a href="assets/cv.pdf?v=2" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
         <a href="https://github.com/jung0228" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
-  </main>
+      </p>
+    </div>
+  </footer>
 
   <!-- =======================================================================
-       8. LIGHTBOX MODAL
+       LIGHTBOX
        ======================================================================= -->
-  <div id="art-modal" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
-    <div class="lightbox-dialog">
+  <dialog id="art-modal" class="lightbox" aria-labelledby="art-modal-title">
+    <div class="lightbox-inner">
       <div class="lightbox-stage">
-        <img id="art-modal-img" src="" alt="" />
+        <img id="art-modal-img" src="data:," alt="" />
       </div>
       <div class="lightbox-aside">
-        <div>
-          <div class="lightbox-top">
-            <span id="art-modal-tag" class="mono" style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted);">ITEM</span>
-            <button id="art-modal-close" type="button" class="icon-pill" style="height:28px; padding:0 0.65rem;">Close ✕</button>
-          </div>
-          <h3 id="art-modal-title" class="lightbox-title"></h3>
-          <p id="art-modal-note" class="lightbox-note"></p>
-          <div style="margin-top:1.25rem;">
-            <div class="mono" style="font-size:0.66rem; letter-spacing:0.12em; color:var(--muted);">PALETTE</div>
+        <button id="art-modal-close" type="button" class="btn lightbox-close">Close</button>
+        <div class="lightbox-text">
+          <h3 id="art-modal-title"></h3>
+          <p id="art-modal-tag" class="lightbox-medium"></p>
+          <p id="art-modal-note"></p>
+          <div id="art-modal-palette-wrap">
+            <p class="lightbox-medium">Colours in this painting. Click one to copy it.</p>
             <div id="art-modal-palette" class="palette-chips"></div>
           </div>
         </div>
-
         <div class="lightbox-nav">
-          <button id="art-prev-btn" type="button" class="stack-btn">← PREV</button>
-          <span id="art-modal-idx" class="mono" style="font-size:0.72rem; color:var(--muted);">1 / 12</span>
-          <button id="art-next-btn" type="button" class="stack-btn">NEXT →</button>
+          <button id="art-prev-btn" type="button" class="btn">Previous</button>
+          <span id="art-modal-idx">1 / 12</span>
+          <button id="art-next-btn" type="button" class="btn">Next</button>
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <script src="assets/home/main.js?v=20"></script>
+  <script src="assets/home/main.js?v=21" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
