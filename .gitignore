@@ -1,2 +1,10 @@
 .claude/worktrees/
 blog/node_modules/
+
+# Personal files stay on the computer
+private/
+data/thought_analytics.json
+data/*contact*
+data/proposals/
+data/notes/대학원_*
+data/notes/grad_application_*

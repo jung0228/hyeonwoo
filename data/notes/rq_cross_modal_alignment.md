@@ -1,7 +1,6 @@
 # 🔭 [RQ] Fine-grained Cross-Modal Alignment
 - **Researcher**: 정현우 (Jeong Hyeonwoo)
 - **Domain**: Multimodal Representation / Vision-Language-Audio
-- **Target Labs**: 포스텍 손진희 교수님 연구실 / 서울대 AIDAS 도재영 교수님 연구실
 - **Connected**: [[contrastive_learning]], [[clip]], [[paper_llava]], [[rq_data_recipe_optimization]]
 
 ---

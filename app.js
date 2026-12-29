@@ -85,95 +85,6 @@ const CLUSTER_CONFIG = {
   'AI':       { color: '#a78bfa', label: '🤖  딥러닝',        cx: 0.88, cy: 0.48 }
 };
 
-// ==========================================
-// 📅 CALENDAR SCHEDULE DETAIL MODAL FUNCTIONS
-// ==========================================
-const scheduleDataMap = {
-  '2026-08-11': {
-    title: '🧹 맥북 저장 용량 대청소 & 백업',
-    content: '• 맥북 39GB 저장 공간 확보 (캐시/어플 삭제)<br>• 바탕화면 및 다운로드 150+개 파일 Google Drive로 자동 이사'
-  },
-  '2026-08-13': {
-    title: '🎯 2027 대학원 / 채용 병행 전략',
-    content: '• 2027 봄학기 대학원 서류 준비 및 채용 병행 일정 수립<br>• 포스텍/카이스트/서울대 타겟 연구실 1차 정리'
-  },
-  '2026-08-14': {
-    title: '📐 선형대수학 개념 맵 & MML 가이드',
-    content: '• CONTENT_GUIDE.md 작성 및 선형대수 전체 챕터 맵 설계<br>• 선형방정식계 및 행렬 대수 기본 노드 작성'
-  },
-  '2026-08-15': {
-    title: '✏️ 벡터공간 & 선형독립 수식 스케치',
-    content: '• 2.4 벡터공간과 2.5 선형독립 수식 노트 작성<br>• 4차원-2차원 사상 커널 스케치 이미지(sketch_4d_to_2d) 작성'
-  },
-  '2026-08-16': {
-    title: '🧠 선형사상, 기저, 어파인공간 & 연구실 탐색',
-    content: '• 2.6 기저/계수, 2.7 선형사상, 2.8 어파인공간 노트 작성<br>• 포스텍(손진희 랩 1지망) 및 서울대(도재영 랩) 타겟 연구실 조사'
-  },
-  '2026-08-17': {
-    title: '🌟 선형대수 3.1~3.8 전수 완수 & 투데이 리포트 연동',
-    content: '• <b>3.1~3.8 전수 집필</b>: Norms, Inner Products, Cauchy-Schwarz, Cosine Similarity, Gram-Schmidt, Projection 등 Eq 3.1~3.73 전수 정리<br>• hyeonwoo 사이트에 [투데이 리포트] & 캘린더 모달 배포 완료!'
-  },
-  '2026-08-18': {
-    title: '🌟 서울대 AIDAS 랩 도재영 교수님 사전 컨택 메일 최종 작성 & 발송!',
-    content: '• <b>컨택 대상</b>: 서울대학교 전기·정보공학부 / 데이터사이언스 AIDAS 연구실 (도재영 교수님)<br>• <b>핵심 어필 포인트</b>: 숭실대 AI융합학부 졸업(GPA 4.32/4.5 석차 2등), KAIST DAVIAN 랩 Video Moment Retrieval 1저자 평가 파이프라인 주도 경험, 9월 네이버 HyperCLOVA X Omni팀 인턴 입과 예정 강조<br>• <b>첨부 서류</b>: CV(이력서), 학부 성적증명서, 연구 포트폴리오 첨부하여 이메일 최종 제출 완료!'
-  },
-  '2026-08-19': {
-    title: '🌟 [오늘 (8/19)] 수신 이메일함 점검 & D-Day 차감 업데이트',
-    content: '• <b>이메일 점검</b>: Apple Mail 앱 연결 수신함 전수 점검 완료 (도재영 교수님 회신 대기 중)<br>• <b>D-Day 차감</b>: 네이버클라우드 그린팩토리 입과 (D-26), 포스텍 1지망 서류 마감 (D-20)<br>• <b>오늘 목표</b>: MML Chapter 4 Matrix Decompositions (Eigenvalues & SVD) 학습'
-  },
-  '2026-09-14': {
-    title: '🟢 네이버클라우드 체험형 인턴 첫 출근 (입과일)',
-    content: '• <b>근무 기간</b>: 2026. 09. 14(월) ~ 2026. 12. 11(금)<br>• <b>근무 시간</b>: 10:00 ~ 19:00 (주 5일 대면)<br>• <b>근무 장소</b>: 경기도 성남시 분당구 불정로 6 네이버 그린팩토리<br>• <b>제출 서류</b>: 학력, 경력, 어학 및 자격 증빙서류 지참'
-  }
-};
-
-function openCalendarModal(dateStr) {
-  const modal = document.getElementById('calendar-modal');
-  const dateLabel = document.getElementById('modal-date-label');
-  const titleLabel = document.getElementById('modal-title-label');
-  const contentEl = document.getElementById('modal-detail-content');
-
-  if (!modal) return;
-
-  dateLabel.textContent = dateStr;
-  const item = scheduleDataMap[dateStr];
-
-  if (item) {
-    titleLabel.textContent = item.title;
-    contentEl.innerHTML = item.content;
-  } else {
-    titleLabel.textContent = '등록된 일정 항목';
-    contentEl.innerHTML = `• <b>${dateStr}</b> 세부 일정 및 대화 기록이 준비되어 있습니다.<br>• 자유롭게 새로운 일정을 등록하거나 AI에 추가를 요청하실 수 있습니다.`;
-  }
-
-  modal.style.display = 'flex';
-}
-
-function closeCalendarModal() {
-  const modal = document.getElementById('calendar-modal');
-  if (modal) modal.style.display = 'none';
-}
-
-function toggleRecallCard(cardEl) {
-  if (!cardEl) return;
-  const ans = cardEl.querySelector('.recall-answer');
-  if (!ans) return;
-  const isHidden = ans.style.display === 'none' || !ans.style.display;
-  ans.style.display = isHidden ? 'block' : 'none';
-  cardEl.style.borderColor = isHidden ? 'rgba(245, 158, 11, 0.6)' : 'rgba(255, 255, 255, 0.08)';
-  cardEl.style.background = isHidden ? 'rgba(245, 158, 11, 0.08)' : 'rgba(30, 41, 59, 0.6)';
-}
-
-function refreshYesterdayQuiz() {
-  const cards = document.querySelectorAll('.recall-card');
-  cards.forEach(card => {
-    const ans = card.querySelector('.recall-answer');
-    if (ans) ans.style.display = 'none';
-    card.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-    card.style.background = 'rgba(30, 41, 59, 0.6)';
-  });
-}
-
 /* ============================================================
    BOOT
    ============================================================ */
@@ -390,8 +301,7 @@ const VIEW_LIFECYCLE = {
   research:       { onShow: () => { setTimeout(initResearchGraph, 50); } },
   'auto-research':{ onShow: () => { if (typeof initAutoResearch === 'function') initAutoResearch(); } },
   quiz:           { onShow: () => { if (typeof initQuiz === 'function') initQuiz(); } },
-  column:         { onShow: () => { if (typeof initColumn === 'function') initColumn(); } },
-  analytics:      { onShow: () => { if (typeof initAnalytics === 'function') initAnalytics(); } }
+  column:         { onShow: () => { if (typeof initColumn === 'function') initColumn(); } }
 };
 
 function switchView(viewName) {

@@ -1,6 +1,5 @@
 # 🔭 [RQ] Counterfactual Spatiotemporal Causal Reasoning in Long Videos
 - **Researcher**: 정현우 (Jeong Hyeonwoo)
-- **Target Labs**: 서울대학교 AIDAS Lab (도재영 교수님) / KAIST DAVIAN 랩
 - **Connected**: [[paper_virst]], [[paper_mevis]], [[long_video_understanding]], [[paper_momentseeker]]
 
 ---

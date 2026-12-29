@@ -30,9 +30,3 @@
 ## 3. Findings & Comparative Impact
 - 한국어-영어 멀티모달 및 음성-영상 동시 생성에서 기존 Autoregressive 모델 대비 **추론 속도 3.2배 향상 및 크로스모달 일관성 극대화**.
 - 로보틱스 및 의료(MEDIC-AD) 등 피지컬 AI 도메인으로의 무손실 전이 능력 입증.
-
----
-
-## 4. Hyeonwoo's Research Takeaway (도재영 교수님 연구실 컨택 & 연구 연계 포인트)
-- **연구 어필 포인트**:
-  - *"HCX SEED Omni 인턴십에서 분석한 8단계 SFT 파이프라인의 전이 손실과 MambaMia 1Hz 압축 한계를, 도재영 교수님의 Dynin-Omni 마스크드 디퓨전 공유 토큰 공간 및 VIRST 시공간 세그멘테이션 연구와 결합하여 극복하고 싶습니다."*

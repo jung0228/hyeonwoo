@@ -1,6 +1,5 @@
 # 🔭 [RQ] Physics-Grounded 4D Omnimodal World Model for Robotics
 - **Researcher**: 정현우 (Jeong Hyeonwoo)
-- **Target Labs**: 서울대학교 AIDAS Lab (도재영 교수님) / 포스텍
 - **Connected**: [[paper_cosmos]], [[paper_dynin_omni]], [[paper_virst]], [[paper_flow_matching]]
 
 ---
